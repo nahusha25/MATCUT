@@ -1,4 +1,10 @@
-import type { CatalogProduct, SiteBootstrap } from "../types";
+import type {
+  CatalogProduct,
+  InfrastructurePageData,
+  MatcutDownload,
+  ProductDetail,
+  SiteBootstrap,
+} from "../types";
 
 declare global {
   interface Window {
@@ -11,11 +17,7 @@ declare global {
 }
 
 function getCsrfToken(): string {
-  return (
-    window.frappe?.csrf_token ||
-    window.__MATCUT_BOOT__?.csrf_token ||
-    ""
-  );
+  return window.frappe?.csrf_token || window.__MATCUT_BOOT__?.csrf_token || "";
 }
 
 export async function fetchBootstrap(): Promise<SiteBootstrap> {
@@ -49,6 +51,34 @@ export async function fetchCatalog(params?: {
   return json.message;
 }
 
+export async function fetchProductDetail(slug: string): Promise<ProductDetail> {
+  const res = await fetch(
+    `/api/method/matcut_web.api.catalog.get_product_detail?slug=${encodeURIComponent(slug)}`,
+    { credentials: "same-origin" }
+  );
+  if (!res.ok) throw new Error("Failed to load product detail");
+  const json = await res.json();
+  return json.message;
+}
+
+export async function fetchInfrastructurePage(): Promise<InfrastructurePageData> {
+  const res = await fetch("/api/method/matcut_web.api.website.get_infrastructure_page", {
+    credentials: "same-origin",
+  });
+  if (!res.ok) throw new Error("Failed to load infrastructure data");
+  const json = await res.json();
+  return json.message;
+}
+
+export async function fetchDownloadsPage(): Promise<{ downloads: MatcutDownload[] }> {
+  const res = await fetch("/api/method/matcut_web.api.website.get_downloads_page", {
+    credentials: "same-origin",
+  });
+  if (!res.ok) throw new Error("Failed to load downloads");
+  const json = await res.json();
+  return json.message;
+}
+
 export async function submitQuoteRequest(formData: FormData): Promise<{
   ok: boolean;
   request_id: string;
@@ -64,10 +94,9 @@ export async function submitQuoteRequest(formData: FormData): Promise<{
   });
   const json = await res.json();
   if (!res.ok || json.exc) {
-    const msg =
-      json._server_messages
-        ? JSON.parse(JSON.parse(json._server_messages)[0]).message
-        : json.message || "Failed to submit quote request.";
+    const msg = json._server_messages
+      ? JSON.parse(JSON.parse(json._server_messages)[0]).message
+      : json.message || "Failed to submit quote request.";
     throw new Error(msg);
   }
   return json.message;

@@ -16,3 +16,24 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes matcut-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.matcut-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: matcut-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.matcut-marquee-track:hover {
+  animation-play-state: paused;
+}

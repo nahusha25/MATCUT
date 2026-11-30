@@ -170,3 +170,112 @@ def get_site_bootstrap():
 		"departments": departments,
 		"clients": clients,
 	}
+
+
+@frappe.whitelist(allow_guest=True)
+def get_infrastructure_page():
+	"""Return all published departments with grouped machines and technical specs."""
+	ws = frappe.get_single("Matcut Website Settings")
+	departments = frappe.get_all(
+		"Matcut Department",
+		filters={"is_published": 1},
+		fields=[
+			"name",
+			"department_name",
+			"slug",
+			"summary",
+			"machine_count_label",
+			"banner_image",
+			"display_order",
+		],
+		order_by="display_order asc",
+	)
+
+	machines = frappe.get_all(
+		"Matcut Machine",
+		filters={"is_published": 1},
+		fields=[
+			"name",
+			"machine_name",
+			"department",
+			"make",
+			"model",
+			"origin_country",
+			"quantity",
+			"serial_number",
+			"application",
+			"photo",
+			"display_order",
+		],
+		order_by="display_order asc, machine_name asc",
+	)
+
+	machine_names = [m["name"] for m in machines]
+	specs_by_machine: dict[str, list[dict]] = {}
+	if machine_names:
+		for row in frappe.get_all(
+			"Matcut Machine Spec",
+			filters={"parent": ["in", machine_names], "parenttype": "Matcut Machine"},
+			fields=["parent", "parameter", "value", "unit", "sort_order"],
+			order_by="sort_order asc, idx asc",
+		):
+			specs_by_machine.setdefault(row["parent"], []).append({
+				"parameter": row["parameter"],
+				"value": row["value"],
+				"unit": row["unit"] or "",
+				"sort_order": row["sort_order"] or 0,
+			})
+
+	machines_by_dept: dict[str, list[dict]] = {}
+	for m in machines:
+		m["specs"] = specs_by_machine.get(m["name"], [])
+		machines_by_dept.setdefault(m["department"], []).append(m)
+
+	for dept in departments:
+		dept["machines"] = machines_by_dept.get(dept["name"], [])
+
+	return {
+		"plant_summary": {
+			"plant_investment_text": ws.get("plant_investment_text") or "",
+			"construction_area_sqmtr": ws.get("construction_area_sqmtr") or "",
+			"rcc_area_sqft": ws.get("rcc_area_sqft") or "",
+		},
+		"departments": departments,
+		"total_machines": len(machines),
+	}
+
+
+@frappe.whitelist(allow_guest=True)
+def get_downloads_page():
+	"""Return all published downloads with linked category/product metadata."""
+	downloads = frappe.get_all(
+		"Matcut Download",
+		filters={"is_published": 1},
+		fields=[
+			"name",
+			"title",
+			"doc_type",
+			"file",
+			"category",
+			"product",
+			"display_order",
+		],
+		order_by="display_order asc, title asc",
+	)
+
+	cat_map = {
+		c["name"]: c["category_name"]
+		for c in frappe.get_all("Matcut Product Category", fields=["name", "category_name"])
+	}
+	prod_map = {
+		p["name"]: {"product_name": p["product_name"], "slug": p["slug"]}
+		for p in frappe.get_all("Matcut Product", fields=["name", "product_name", "slug"])
+	}
+
+	for dl in downloads:
+		dl["category_name"] = cat_map.get(dl.get("category"), "")
+		pinfo = prod_map.get(dl.get("product"), {})
+		dl["product_name"] = pinfo.get("product_name", "")
+		dl["product_slug"] = pinfo.get("slug", "")
+
+	return {"downloads": downloads}

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { fetchBootstrap, fetchCatalog } from "./api/client";
 import type { CatalogProduct, ShortlistItem, SiteBootstrap } from "./types";
 import { Header } from "./components/Header";
@@ -6,13 +7,27 @@ import { HomePage } from "./components/HomePage";
 import { Footer } from "./components/Footer";
 import { RfqDrawer } from "./components/RfqDrawer";
 import { QuickRfqModal } from "./components/QuickRfqModal";
+import { ProductsPage } from "./pages/ProductsPage";
+import { ProductDetailPage } from "./pages/ProductDetailPage";
+import { InfrastructurePage } from "./pages/InfrastructurePage";
+import { ServicesPage } from "./pages/ServicesPage";
+import { IndustriesPage } from "./pages/IndustriesPage";
+import { DownloadsPage } from "./pages/DownloadsPage";
+import { AboutContactPage } from "./pages/AboutContactPage";
 
 const SHORTLIST_KEY = "matcut_rfq_shortlist_v1";
 
-export function App() {
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function AppShell() {
   const [bootstrap, setBootstrap] = useState<SiteBootstrap | null>(null);
   const [products, setProducts] = useState<CatalogProduct[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [shortlist, setShortlist] = useState<ShortlistItem[]>(() => {
     try {
       const saved = localStorage.getItem(SHORTLIST_KEY);
@@ -84,48 +99,101 @@ export function App() {
     );
   }
 
+  const openQuickRfq = (type = "Product RFQ", product?: CatalogProduct) =>
+    setQuickModal({ open: true, type, product: product || null });
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F6F8] text-[#0F172A]">
+      <ScrollToTop />
       <Header
         settings={bootstrap.settings}
         categories={bootstrap.categories}
         shortlistCount={shortlist.length}
         onOpenShortlist={() => setDrawerOpen(true)}
-        onOpenQuickRfq={(type = "Product RFQ", product) =>
-          setQuickModal({ open: true, type, product: product || null })
-        }
-        onSelectCategory={(slug) => {
-          setSelectedCategory(slug);
-          document
-            .getElementById("featured-tools")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
+        onOpenQuickRfq={openQuickRfq}
       />
 
-      <HomePage
-        bootstrap={bootstrap}
-        products={products}
-        selectedCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
-        shortlist={shortlist}
-        onAddToShortlist={handleAddToShortlist}
-        onOpenQuickRfq={(type = "Product RFQ", product) =>
-          setQuickModal({ open: true, type, product: product || null })
-        }
-      />
+      <div className="flex-1">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                bootstrap={bootstrap}
+                products={products}
+                shortlist={shortlist}
+                onAddToShortlist={handleAddToShortlist}
+                onOpenQuickRfq={openQuickRfq}
+              />
+            }
+          />
+          <Route path="/matcut" element={<Navigate to="/" replace />} />
+          <Route
+            path="/products"
+            element={
+              <ProductsPage
+                bootstrap={bootstrap}
+                products={products}
+                shortlist={shortlist}
+                onAddToShortlist={handleAddToShortlist}
+                onOpenQuickRfq={openQuickRfq}
+              />
+            }
+          />
+          <Route
+            path="/products/:slug"
+            element={
+              <ProductDetailPage
+                shortlist={shortlist}
+                onAddToShortlist={handleAddToShortlist}
+                onOpenQuickRfq={openQuickRfq}
+              />
+            }
+          />
+          <Route path="/infrastructure" element={<InfrastructurePage />} />
+          <Route
+            path="/services"
+            element={<ServicesPage bootstrap={bootstrap} onOpenQuickRfq={openQuickRfq} />}
+          />
+          <Route
+            path="/industries"
+            element={
+              <IndustriesPage
+                bootstrap={bootstrap}
+                products={products}
+                onOpenQuickRfq={openQuickRfq}
+              />
+            }
+          />
+          <Route path="/downloads" element={<DownloadsPage />} />
+          <Route
+            path="/about"
+            element={<AboutContactPage bootstrap={bootstrap} mode="about" />}
+          />
+          <Route
+            path="/contact"
+            element={<AboutContactPage bootstrap={bootstrap} mode="contact" />}
+          />
+          <Route
+            path="/matcut/*"
+            element={
+              <HomePage
+                bootstrap={bootstrap}
+                products={products}
+                shortlist={shortlist}
+                onAddToShortlist={handleAddToShortlist}
+                onOpenQuickRfq={openQuickRfq}
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
 
       <Footer
         settings={bootstrap.settings}
         categories={bootstrap.categories}
-        onSelectCategory={(slug) => {
-          setSelectedCategory(slug);
-          document
-            .getElementById("featured-tools")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
-        onOpenQuickRfq={(type = "Product RFQ") =>
-          setQuickModal({ open: true, type, product: null })
-        }
+        onOpenQuickRfq={openQuickRfq}
       />
 
       <RfqDrawer
@@ -144,6 +212,14 @@ export function App() {
         onClose={() => setQuickModal({ open: false, type: "Product RFQ", product: null })}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
 

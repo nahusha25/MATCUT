@@ -103,6 +103,22 @@ def extract_pdf_media(pdf_path: str = PDF_PATH, out_dir: str = DEFAULT_MEDIA_DIR
 				"path": fpath,
 			})
 
+	# Render crisp composite of PCD Endmill group (5 tools on Page 6 top-right)
+	endmill_clip = pymupdf.Rect(728, 110, 926, 244)
+	endmill_pix = doc[5].get_pixmap(clip=endmill_clip, matrix=pymupdf.Matrix(3, 3), alpha=False)
+	endmill_path = os.path.join(out_dir, "p06_pcd_endmill.png")
+	endmill_pix.save(endmill_path)
+	extracted.append({
+		"page": 6,
+		"index": 99,
+		"xref": 0,
+		"width": endmill_pix.width,
+		"height": endmill_pix.height,
+		"filename": "p06_pcd_endmill.png",
+		"url": "/files/matcut_media/p06_pcd_endmill.png",
+		"path": endmill_path,
+	})
+
 	# Copy the Company Profile PDF into matcut_media
 	pdf_dest = os.path.join(out_dir, "MATCUT_Profile.pdf")
 	if os.path.exists(pdf_path):

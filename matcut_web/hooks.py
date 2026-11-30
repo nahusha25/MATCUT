@@ -61,6 +61,14 @@ home_page = "matcut"
 
 website_route_rules = [
 	{"from_route": "/matcut/<path:app_path>", "to_route": "matcut"},
+	{"from_route": "/products", "to_route": "matcut"},
+	{"from_route": "/products/<path:slug>", "to_route": "matcut"},
+	{"from_route": "/infrastructure", "to_route": "matcut"},
+	{"from_route": "/services", "to_route": "matcut"},
+	{"from_route": "/industries", "to_route": "matcut"},
+	{"from_route": "/downloads", "to_route": "matcut"},
+	{"from_route": "/about", "to_route": "matcut"},
+	{"from_route": "/contact", "to_route": "matcut"},
 ]
 
 # website user home page (by Role)

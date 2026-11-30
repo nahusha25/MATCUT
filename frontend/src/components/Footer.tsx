@@ -1,18 +1,17 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ShieldCheck, Phone, Mail, MapPin, Clock, MessageSquare } from "lucide-react";
 import type { ProductCategory, WebsiteSettings } from "../types";
 
 interface FooterProps {
   settings: WebsiteSettings;
   categories: ProductCategory[];
-  onSelectCategory: (slug: string) => void;
   onOpenQuickRfq: (type?: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   settings,
   categories,
-  onSelectCategory,
   onOpenQuickRfq,
 }) => {
   const hasAnyContact = Boolean(
@@ -24,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({
   );
 
   return (
-    <footer id="about" className="bg-[#1B365D] text-slate-200 border-t border-[#122643]">
+    <footer className="bg-[#1B365D] text-slate-200 border-t border-[#122643]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {/* Brand & Guarantee */}
         <div>
@@ -66,13 +65,12 @@ export const Footer: React.FC<FooterProps> = ({
           <ul className="space-y-1.5">
             {categories.map((cat) => (
               <li key={cat.slug}>
-                <button
-                  type="button"
-                  onClick={() => onSelectCategory(cat.slug)}
-                  className="text-xs text-slate-300 hover:text-white transition-colors text-left"
+                <Link
+                  to={`/products?category=${encodeURIComponent(cat.slug)}`}
+                  className="text-xs text-slate-300 hover:text-white transition-colors"
                 >
                   {cat.category_name}
-                </button>
+                </Link>
               </li>
             ))}
           </ul>
@@ -85,38 +83,42 @@ export const Footer: React.FC<FooterProps> = ({
           </h3>
           <ul className="space-y-2 text-xs text-slate-300">
             <li>
-              <a href="#infrastructure" className="hover:text-white transition-colors">
+              <Link to="/infrastructure" className="hover:text-white transition-colors">
                 Machinery & QC Lab
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#services" className="hover:text-white transition-colors">
+              <Link to="/services" className="hover:text-white transition-colors">
                 Re-lapping, Re-tipping & Re-grinding
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#industries" className="hover:text-white transition-colors">
+              <Link to="/industries" className="hover:text-white transition-colors">
                 Industries Served
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#clients" className="hover:text-white transition-colors">
-                Major Customers
-              </a>
+              <Link to="/downloads" className="hover:text-white transition-colors">
+                Technical Downloads & Profile PDF
+              </Link>
             </li>
             <li>
-              <button
-                type="button"
-                onClick={() => onOpenQuickRfq("Contact an Engineer")}
+              <Link to="/about" className="hover:text-white transition-colors">
+                About MAT-CUT SOLUTIONS
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/contact"
                 className="text-amber-400 hover:text-amber-300 font-semibold transition-colors"
               >
                 Contact an Application Engineer
-              </button>
+              </Link>
             </li>
           </ul>
         </div>
 
-        {/* Dynamic Contact Block (hides blank fields cleanly) */}
+        {/* Dynamic Contact Block */}
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wider text-white mb-3 pb-2 border-b border-slate-700">
             {hasAnyContact ? "Plant & Contact" : "Technical Inquiries"}

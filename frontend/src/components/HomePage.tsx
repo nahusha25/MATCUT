@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   ChevronLeft,
   ChevronRight,
@@ -25,12 +26,11 @@ import type {
   ShortlistItem,
   SiteBootstrap,
 } from "../types";
+import { ClientMarquee } from "./ClientMarquee";
 
 interface HomePageProps {
   bootstrap: SiteBootstrap;
   products: CatalogProduct[];
-  selectedCategory: string;
-  onSelectCategory: (slug: string) => void;
   shortlist: ShortlistItem[];
   onAddToShortlist: (product: CatalogProduct) => void;
   onOpenQuickRfq: (type?: string, product?: CatalogProduct) => void;
@@ -47,11 +47,17 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Award,
 };
 
+function resolveCtaRoute(route?: string): string {
+  if (!route) return "/products";
+  if (route === "/catalog") return "/products";
+  if (route === "/machinery") return "/infrastructure";
+  if (route === "/rfq") return "/contact";
+  return route;
+}
+
 export const HomePage: React.FC<HomePageProps> = ({
   bootstrap,
   products,
-  selectedCategory,
-  onSelectCategory,
   shortlist,
   onAddToShortlist,
   onOpenQuickRfq,
@@ -68,6 +74,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   } = bootstrap;
 
   const [slideIdx, setSlideIdx] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
@@ -102,7 +109,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const secondaryIndustries = industries.filter((i) => i.is_primary_sector !== 1);
 
   return (
-    <main id="top">
+    <main>
       {/* 1. PRECISION INDUSTRIAL HERO SLIDER */}
       {activeBanner && (
         <section className="relative bg-[#122643] border-b border-[#1B365D] overflow-hidden">
@@ -135,22 +142,21 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="flex flex-wrap items-center gap-3">
                 {activeBanner.cta_primary_label && (
-                  <a
-                    href="#categories"
+                  <Link
+                    to={resolveCtaRoute(activeBanner.cta_primary_route)}
                     className="inline-flex items-center gap-2 px-5 py-3 bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
                   >
                     <span>{activeBanner.cta_primary_label}</span>
                     <ArrowRight className="w-4 h-4" />
-                  </a>
+                  </Link>
                 )}
                 {activeBanner.cta_secondary_label && (
-                  <button
-                    type="button"
-                    onClick={() => onOpenQuickRfq("Product RFQ")}
+                  <Link
+                    to={resolveCtaRoute(activeBanner.cta_secondary_route)}
                     className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 border border-slate-400/50 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
                   >
                     <span>{activeBanner.cta_secondary_label}</span>
-                  </button>
+                  </Link>
                 )}
               </div>
             </div>
@@ -233,8 +239,27 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 3. TOOLING CATEGORIES GRID */}
-      <section id="categories" className="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+      {/* 3. SEAMLESS SCROLLING MAJOR CUSTOMERS MARQUEE */}
+      <section className="py-10 bg-white border-b border-slate-200 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-5 pb-2.5 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-widest text-[#264385]">
+              Proven Industrial Trust
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight mt-0.5">
+              Major Customers
+            </h2>
+          </div>
+          <span className="text-xs text-[#475569]">
+            Serving ~2,600 industrial clients across 23+ states
+          </span>
+        </div>
+
+        <ClientMarquee clients={clients} />
+      </section>
+
+      {/* 4. TOOLING CATEGORIES GRID */}
+      <section className="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#E2E8F0]">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-widest text-[#264385]">
@@ -244,78 +269,66 @@ export const HomePage: React.FC<HomePageProps> = ({
               Precision Tooling & Engineering Categories
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#475569] tabular-nums">
-            {categories.length} Categories • {products.length} Active SKUs
-          </span>
+          <Link
+            to="/products"
+            className="text-xs font-semibold text-[#264385] hover:underline inline-flex items-center gap-1 tabular-nums"
+          >
+            <span>Browse All {categories.length} Categories ({products.length} SKUs)</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {categories.map((cat) => {
-            const isActive = selectedCategory === cat.slug;
-            return (
-              <button
-                key={cat.slug}
-                type="button"
-                onClick={() => {
-                  onSelectCategory(isActive ? "" : cat.slug);
-                  document
-                    .getElementById("featured-tools")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className={`group text-left bg-white border rounded-sm overflow-hidden transition-colors flex flex-col ${
-                  isActive
-                    ? "border-[#1B365D] ring-1 ring-[#1B365D]"
-                    : "border-[#E2E8F0] hover:border-[#1B365D]"
-                }`}
-              >
-                <div className="h-36 bg-white border-b border-[#E2E8F0] p-3 flex items-center justify-center overflow-hidden">
-                  {cat.banner_image ? (
-                    <img
-                      src={cat.banner_image}
-                      alt={cat.category_name}
-                      className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <Layers className="w-8 h-8 text-slate-300" />
+          {categories.map((cat) => (
+            <Link
+              key={cat.slug}
+              to={`/products?category=${encodeURIComponent(cat.slug)}`}
+              className="group text-left bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm overflow-hidden transition-colors flex flex-col"
+            >
+              <div className="h-36 bg-white border-b border-[#E2E8F0] p-3 flex items-center justify-center overflow-hidden">
+                {cat.banner_image ? (
+                  <img
+                    src={cat.banner_image}
+                    alt={cat.category_name}
+                    className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <Layers className="w-8 h-8 text-slate-300" />
+                )}
+              </div>
+              <div className="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#1B365D]">
+                      {cat.category_name}
+                    </h3>
+                    <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-[#F4F6F8] border border-[#E2E8F0] text-[#1B365D] rounded-sm tabular-nums">
+                      {cat.product_count}
+                    </span>
+                  </div>
+                  {cat.diameter_range_label && (
+                    <div className="mt-1 inline-block text-[11px] font-mono font-medium text-[#264385] bg-slate-50 border border-[#E2E8F0] px-1.5 py-0.5 rounded-sm tabular-nums">
+                      {cat.diameter_range_label}
+                    </div>
+                  )}
+                  {cat.short_description && (
+                    <p className="mt-2 text-xs text-[#475569] line-clamp-2">
+                      {cat.short_description}
+                    </p>
                   )}
                 </div>
-                <div className="p-4 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#1B365D]">
-                        {cat.category_name}
-                      </h3>
-                      <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-[#F4F6F8] border border-[#E2E8F0] text-[#1B365D] rounded-sm tabular-nums">
-                        {cat.product_count}
-                      </span>
-                    </div>
-                    {cat.diameter_range_label && (
-                      <div className="mt-1 inline-block text-[11px] font-mono font-medium text-[#264385] bg-slate-50 border border-[#E2E8F0] px-1.5 py-0.5 rounded-sm tabular-nums">
-                        {cat.diameter_range_label}
-                      </div>
-                    )}
-                    {cat.short_description && (
-                      <p className="mt-2 text-xs text-[#475569] line-clamp-2">
-                        {cat.short_description}
-                      </p>
-                    )}
-                  </div>
-                  <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#1B365D]">
-                    <span>{isActive ? "Showing Category" : "Filter Tools"}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
+                <div className="mt-3 pt-2.5 border-t border-[#E2E8F0] flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#1B365D]">
+                  <span>View Category</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </div>
-              </button>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* 4. FEATURED PRECISION CUTTING TOOLS SHOWCASE */}
-      <section
-        id="featured-tools"
-        className="py-12 sm:py-14 bg-white border-y border-[#E2E8F0]"
-      >
+      <section className="py-12 sm:py-14 bg-white border-y border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#E2E8F0]">
             <div>
@@ -330,11 +343,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
             </div>
 
-            {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => onSelectCategory("")}
+                onClick={() => setSelectedCategory("")}
                 className={`px-2.5 py-1 text-xs font-semibold rounded-sm border transition-colors ${
                   selectedCategory === ""
                     ? "bg-[#1B365D] text-white border-[#1B365D]"
@@ -347,7 +359,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   key={cat.slug}
                   type="button"
-                  onClick={() => onSelectCategory(cat.slug)}
+                  onClick={() => setSelectedCategory(cat.slug)}
                   className={`px-2.5 py-1 text-xs font-medium rounded-sm border transition-colors ${
                     selectedCategory === cat.slug
                       ? "bg-[#1B365D] text-white border-[#1B365D]"
@@ -369,7 +381,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={p.slug}
                   className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-sm flex flex-col overflow-hidden hover:border-[#1B365D] transition-colors"
                 >
-                  <div className="h-44 bg-white border-b border-[#E2E8F0] p-4 flex items-center justify-center relative">
+                  <Link
+                    to={`/products/${p.slug}`}
+                    className="h-44 bg-white border-b border-[#E2E8F0] p-4 flex items-center justify-center relative"
+                  >
                     {p.primary_image ? (
                       <img
                         src={p.primary_image}
@@ -384,17 +399,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {p.tool_material}
                       </span>
                     )}
-                  </div>
+                  </Link>
 
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="text-[11px] font-medium text-[#264385] uppercase tracking-wider truncate">
                         {p.category_name}
                       </div>
-                      <h3 className="text-sm font-bold text-[#0F172A] mt-0.5">
+                      <Link
+                        to={`/products/${p.slug}`}
+                        className="block text-sm font-bold text-[#0F172A] hover:text-[#1B365D] mt-0.5"
+                      >
                         {p.product_name}
-                      </h3>
-                      {(p.min_diameter_mm || p.max_diameter_mm) ? (
+                      </Link>
+                      {p.min_diameter_mm || p.max_diameter_mm ? (
                         <div className="mt-1.5 text-xs font-mono text-[#0F172A] bg-white border border-[#E2E8F0] px-2 py-1 rounded-sm inline-block tabular-nums">
                           Ø {p.min_diameter_mm} – {p.max_diameter_mm} mm
                         </div>
@@ -405,7 +423,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                         </p>
                       )}
 
-                      {/* Mini Spec Table */}
                       {p.specs && p.specs.length > 0 && (
                         <div className="mt-3 border-t border-[#E2E8F0] pt-2 space-y-1">
                           {p.specs.slice(0, 2).map((s, idx) => (
@@ -484,7 +501,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 5. RECONDITIONING & TOOL LIFE EXTENSION STRIP */}
-      <section id="services" className="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#E2E8F0]">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-widest text-[#264385]">
@@ -494,13 +511,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               Precision Re-lapping, Re-tipping & Re-grinding Services
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenQuickRfq("Service Inquiry")}
-            className="text-xs font-semibold uppercase tracking-wider text-[#D97706] hover:underline"
+          <Link
+            to="/services"
+            className="text-xs font-semibold uppercase tracking-wider text-[#264385] hover:underline inline-flex items-center gap-1"
           >
-            Request Service Quote →
-          </button>
+            <span>Explore Process Details</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -564,10 +581,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 6. PLANT INFRASTRUCTURE & QUALITY LAB PREVIEW */}
-      <section
-        id="infrastructure"
-        className="py-12 sm:py-14 bg-[#1B365D] text-white border-y border-[#122643]"
-      >
+      <section className="py-12 sm:py-14 bg-[#1B365D] text-white border-y border-[#122643]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 pb-4 border-b border-slate-700">
             <div>
@@ -584,25 +598,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                 optical metrology.
               </p>
             </div>
-            <div className="flex items-center gap-3 text-xs font-mono tabular-nums">
-              <div className="px-3 py-2 bg-[#122643] border border-slate-700 rounded-sm">
-                <div className="text-[10px] text-slate-400 uppercase">Construction</div>
-                <div className="font-bold text-white">
-                  {settings.construction_area_sqmtr || "1,750 sq.mtr"}
-                </div>
-              </div>
-              <div className="px-3 py-2 bg-[#122643] border border-slate-700 rounded-sm">
-                <div className="text-[10px] text-slate-400 uppercase">Departments</div>
-                <div className="font-bold text-white">{departments.length} Sections</div>
-              </div>
-            </div>
+            <Link
+              to="/infrastructure"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors shrink-0"
+            >
+              <span>Explore Full Machinery Directory (26)</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {departments.map((dept) => (
-              <div
+              <Link
                 key={dept.slug}
-                className="bg-[#122643] border border-slate-700 rounded-sm overflow-hidden flex flex-col"
+                to={`/infrastructure?dept=${encodeURIComponent(dept.slug)}`}
+                className="bg-[#122643] border border-slate-700 hover:border-amber-400 rounded-sm overflow-hidden flex flex-col transition-colors"
               >
                 <div className="h-36 bg-slate-900 overflow-hidden">
                   {dept.banner_image ? (
@@ -632,14 +642,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                     )}
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* 7. INDUSTRIES SERVED STRIP */}
-      <section id="industries" className="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#E2E8F0]">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-widest text-[#264385]">
@@ -649,17 +659,24 @@ export const HomePage: React.FC<HomePageProps> = ({
               Industries & Machining Capabilities
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#475569] tabular-nums">
-            {primaryIndustries.length} Primary Sectors • {secondaryIndustries.length}{" "}
-            Specialties
-          </span>
+          <Link
+            to="/industries"
+            className="text-xs font-semibold text-[#264385] hover:underline inline-flex items-center gap-1 tabular-nums"
+          >
+            <span>
+              {primaryIndustries.length} Primary Sectors • {secondaryIndustries.length}{" "}
+              Specialties
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {industries.map((ind) => (
-            <div
+            <Link
               key={ind.slug}
-              className="bg-white border border-[#E2E8F0] rounded-sm p-4 flex items-start gap-3"
+              to={`/products?industry=${encodeURIComponent(ind.slug)}`}
+              className="bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm p-4 flex items-start gap-3 transition-colors"
             >
               <div className="p-2 bg-[#F4F6F8] border border-[#E2E8F0] rounded-sm text-[#1B365D] shrink-0">
                 <ShieldCheck className="w-4 h-4" />
@@ -679,55 +696,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="mt-1 text-xs text-[#475569]">{ind.summary}</p>
                 )}
               </div>
-            </div>
+            </Link>
           ))}
-        </div>
-      </section>
-
-      {/* 8. MAJOR CUSTOMERS LOGO WALL */}
-      <section
-        id="clients"
-        className="py-12 sm:py-14 bg-white border-t border-[#E2E8F0]"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#E2E8F0]">
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-widest text-[#264385]">
-                Proven Industrial Trust
-              </div>
-              <h2 className="text-2xl font-bold text-[#0F172A] tracking-tight mt-1">
-                Major Customers ({clients.length})
-              </h2>
-            </div>
-            <span className="text-xs text-[#475569]">
-              Serving ~2,600 industrial clients across 23+ states
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            {clients.map((client) => (
-              <div
-                key={client.name}
-                className="bg-white border border-[#E2E8F0] rounded-sm p-4 h-24 flex flex-col items-center justify-center gap-1.5 hover:border-[#1B365D] transition-colors"
-                title={client.client_name}
-              >
-                {client.logo ? (
-                  <img
-                    src={client.logo}
-                    alt={client.client_name}
-                    className="max-h-11 max-w-full object-contain"
-                  />
-                ) : (
-                  <span className="text-xs font-bold text-[#1B365D]">
-                    {client.client_name}
-                  </span>
-                )}
-                <span className="text-[10px] font-medium text-[#475569] truncate max-w-full">
-                  {client.client_name}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
