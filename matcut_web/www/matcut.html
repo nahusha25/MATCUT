@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ seo_title | e }}</title>
+    {% if seo_description %}
+    <meta name="description" content="{{ seo_description | e }}" />
+    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {% for css_url in entry_css %}
+    <link rel="stylesheet" href="{{ css_url }}" />
+    {% endfor %}
+  </head>
+  <body class="bg-[#F4F6F8] text-[#0F172A] antialiased">
+    <div id="root"></div>
+    <script>
+      window.frappe = window.frappe || {};
+      window.frappe.csrf_token = "{{ csrf_token }}";
+      window.__MATCUT_BOOT__ = {{ boot_json }};
+    </script>
+    {% if entry_js %}
+    <script type="module" src="{{ entry_js }}"></script>
+    {% endif %}
+  </body>
+</html>

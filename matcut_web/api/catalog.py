@@ -1,0 +1,283 @@
+import frappe
+from frappe.utils import cint, flt, strip_html
+from matcut_web.api.sync_engine import CATALOG_CACHE_KEY, slugify
+
+PUBLIC_PRODUCT_FIELDS = [
+	"name",
+	"product_name",
+	"slug",
+	"item_code",
+	"category",
+	"tool_material",
+	"short_summary",
+	"primary_image",
+	"datasheet_pdf",
+	"min_diameter_mm",
+	"max_diameter_mm",
+	"moq",
+	"lead_time",
+	"is_featured",
+]
+
+
+def _build_catalog_cache() -> list[dict]:
+	"""Build unified normalized catalog from Matcut Product + any enabled Matcut Catalog Sync Rule DocTypes."""
+	items: list[dict] = []
+
+	# Category lookup for labels
+	cat_map = {
+		c["name"]: c["category_name"]
+		for c in frappe.get_all(
+			"Matcut Product Category",
+			fields=["name", "category_name"],
+		)
+	}
+
+	products = frappe.get_all(
+		"Matcut Product",
+		filters={"is_published": 1},
+		fields=PUBLIC_PRODUCT_FIELDS,
+		order_by="is_featured desc, product_name asc",
+	)
+
+	product_names = [p["name"] for p in products]
+	specs_by_parent: dict[str, list[dict]] = {}
+	inds_by_parent: dict[str, list[str]] = {}
+	gallery_by_parent: dict[str, list[dict]] = {}
+
+	if product_names:
+		for row in frappe.get_all(
+			"Matcut Product Spec",
+			filters={"parent": ["in", product_names], "parenttype": "Matcut Product"},
+			fields=["parent", "parameter", "value", "unit", "sort_order"],
+			order_by="sort_order asc, idx asc",
+		):
+			specs_by_parent.setdefault(row["parent"], []).append({
+				"parameter": row["parameter"],
+				"value": row["value"],
+				"unit": row["unit"] or "",
+				"sort_order": row["sort_order"] or 0,
+			})
+
+		for row in frappe.get_all(
+			"Matcut Product Industry",
+			filters={"parent": ["in", product_names], "parenttype": "Matcut Product"},
+			fields=["parent", "industry"],
+		):
+			inds_by_parent.setdefault(row["parent"], []).append(row["industry"])
+
+		for row in frappe.get_all(
+			"Matcut Product Image",
+			filters={"parent": ["in", product_names], "parenttype": "Matcut Product"},
+			fields=["parent", "image", "caption"],
+			order_by="idx asc",
+		):
+			gallery_by_parent.setdefault(row["parent"], []).append({
+				"image": row["image"],
+				"caption": row["caption"] or "",
+			})
+
+	for p in products:
+		pname = p["name"]
+		items.append({
+			"source_doctype": "Matcut Product",
+			"name": pname,
+			"product_name": p["product_name"],
+			"slug": p["slug"],
+			"item_code": p["item_code"] or "",
+			"category": p["category"] or "",
+			"category_name": cat_map.get(p["category"], p["category"] or ""),
+			"tool_material": p["tool_material"] or "",
+			"short_summary": p["short_summary"] or "",
+			"primary_image": p["primary_image"] or "",
+			"datasheet_pdf": p["datasheet_pdf"] or "",
+			"min_diameter_mm": flt(p["min_diameter_mm"]),
+			"max_diameter_mm": flt(p["max_diameter_mm"]),
+			"moq": p["moq"] or "",
+			"lead_time": p["lead_time"] or "",
+			"is_featured": cint(p["is_featured"]),
+			"specs": specs_by_parent.get(pname, []),
+			"industries": inds_by_parent.get(pname, []),
+			"gallery": gallery_by_parent.get(pname, []),
+		})
+
+	# Zero-code future DocType support via Matcut Catalog Sync Rule
+	rules = frappe.get_all(
+		"Matcut Catalog Sync Rule",
+		filters={"enabled": 1},
+		fields=[
+			"source_doctype",
+			"published_field",
+			"category_field_or_label",
+			"title_field",
+			"slug_field",
+			"summary_field",
+			"image_field",
+			"datasheet_field",
+			"specs_child_table",
+			"specs_param_col",
+			"specs_value_col",
+			"specs_unit_col",
+		],
+	)
+
+	for rule in rules:
+		dt = rule["source_doctype"]
+		if not dt or not frappe.db.exists("DocType", dt):
+			continue
+		meta = frappe.get_meta(dt)
+		pub_field = rule["published_field"] or "is_published"
+		filters = {pub_field: 1} if meta.has_field(pub_field) else {}
+
+		# Only query explicitly mapped fields (never private/rate fields)
+		mapped_fields = ["name"]
+		for fkey in ("title_field", "slug_field", "summary_field", "image_field", "datasheet_field", "category_field_or_label"):
+			fname = rule.get(fkey)
+			if fname and meta.has_field(fname) and fname not in mapped_fields:
+				mapped_fields.append(fname)
+
+		rows = frappe.get_all(dt, filters=filters, fields=mapped_fields)
+		for row in rows:
+			title = row.get(rule["title_field"]) if rule.get("title_field") else row["name"]
+			slug_val = row.get(rule["slug_field"]) if rule.get("slug_field") else slugify(f"{dt}-{row['name']}")
+			cat_val = (
+				row.get(rule["category_field_or_label"])
+				if rule.get("category_field_or_label") and meta.has_field(rule["category_field_or_label"])
+				else (rule.get("category_field_or_label") or dt)
+			)
+
+			specs_list = []
+			child_field = rule.get("specs_child_table")
+			if child_field and meta.has_field(child_field):
+				child_dt = meta.get_field(child_field).options
+				p_col = rule.get("specs_param_col") or "parameter"
+				v_col = rule.get("specs_value_col") or "value"
+				u_col = rule.get("specs_unit_col") or "unit"
+				c_fields = [c for c in (p_col, v_col, u_col) if c]
+				for crow in frappe.get_all(
+					child_dt,
+					filters={"parent": row["name"], "parenttype": dt},
+					fields=c_fields,
+					order_by="idx asc",
+				):
+					specs_list.append({
+						"parameter": crow.get(p_col, ""),
+						"value": crow.get(v_col, ""),
+						"unit": crow.get(u_col, "") if u_col else "",
+						"sort_order": 0,
+					})
+
+			items.append({
+				"source_doctype": dt,
+				"name": row["name"],
+				"product_name": title or row["name"],
+				"slug": slug_val,
+				"item_code": "",
+				"category": slugify(str(cat_val)),
+				"category_name": str(cat_val),
+				"tool_material": "",
+				"short_summary": strip_html(row.get(rule.get("summary_field") or "") or "")[:240],
+				"primary_image": row.get(rule.get("image_field") or "") or "",
+				"datasheet_pdf": row.get(rule.get("datasheet_field") or "") or "",
+				"min_diameter_mm": 0.0,
+				"max_diameter_mm": 0.0,
+				"moq": "",
+				"lead_time": "",
+				"is_featured": 0,
+				"specs": specs_list,
+				"industries": [],
+				"gallery": [],
+			})
+
+	frappe.cache().set_value(CATALOG_CACHE_KEY, items, expires_in_sec=3600)
+	return items
+
+
+@frappe.whitelist(allow_guest=True)
+def get_catalog(
+	category: str | None = None,
+	industry: str | None = None,
+	min_dia: float | None = None,
+	max_dia: float | None = None,
+	search: str | None = None,
+	featured_only: int = 0,
+):
+	"""Return filtered public product catalog from Redis cache or rebuild."""
+	items = frappe.cache().get_value(CATALOG_CACHE_KEY)
+	if items is None:
+		items = _build_catalog_cache()
+
+	filtered = items
+	if category:
+		cat_norm = category.strip().lower()
+		filtered = [
+			i for i in filtered
+			if (i.get("category") or "").lower() == cat_norm
+			or (i.get("category_name") or "").lower() == cat_norm
+		]
+
+	if industry:
+		ind_norm = industry.strip().lower()
+		filtered = [
+			i for i in filtered
+			if any(ind.lower() == ind_norm for ind in (i.get("industries") or []))
+		]
+
+	if min_dia is not None and str(min_dia).strip() != "":
+		min_val = flt(min_dia)
+		filtered = [
+			i for i in filtered
+			if flt(i.get("max_diameter_mm")) == 0 or flt(i.get("max_diameter_mm")) >= min_val
+		]
+
+	if max_dia is not None and str(max_dia).strip() != "":
+		max_val = flt(max_dia)
+		filtered = [
+			i for i in filtered
+			if flt(i.get("min_diameter_mm")) == 0 or flt(i.get("min_diameter_mm")) <= max_val
+		]
+
+	if cint(featured_only):
+		filtered = [i for i in filtered if cint(i.get("is_featured")) == 1]
+
+	if search and search.strip():
+		q = search.strip().lower()
+		filtered = [
+			i for i in filtered
+			if q in (i.get("product_name") or "").lower()
+			or q in (i.get("short_summary") or "").lower()
+			or q in (i.get("category_name") or "").lower()
+			or q in (i.get("tool_material") or "").lower()
+			or q in (i.get("item_code") or "").lower()
+			or any(q in (s.get("parameter", "") + " " + s.get("value", "")).lower() for s in (i.get("specs") or []))
+		]
+
+	return {
+		"products": filtered,
+		"total": len(filtered),
+	}
+
+
+@frappe.whitelist(allow_guest=True)
+def get_product_detail(slug: str):
+	"""Return full public detail for a single product by slug."""
+	if not slug:
+		frappe.throw("Product slug is required.", frappe.ValidationError)
+
+	items = frappe.cache().get_value(CATALOG_CACHE_KEY)
+	if items is None:
+		items = _build_catalog_cache()
+
+	match = next((i for i in items if i.get("slug") == slug), None)
+	if not match:
+		frappe.throw("Product not found.", frappe.DoesNotExistError)
+
+	detail = dict(match)
+	if detail.get("source_doctype") == "Matcut Product":
+		detail["full_description"] = (
+			frappe.db.get_value("Matcut Product", detail["name"], "full_description") or ""
+		)
+	else:
+		detail["full_description"] = detail.get("short_summary", "")
+
+	return detail

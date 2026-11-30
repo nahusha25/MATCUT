@@ -57,7 +57,11 @@ app_license = "mit"
 # ----------
 
 # application home page (will override Website Settings)
-# home_page = "login"
+home_page = "matcut"
+
+website_route_rules = [
+	{"from_route": "/matcut/<path:app_path>", "to_route": "matcut"},
+]
 
 # website user home page (by Role)
 # role_home_page = {
