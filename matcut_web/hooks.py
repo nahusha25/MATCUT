@@ -144,13 +144,31 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Item": {
+		"after_insert": "matcut_web.api.sync_engine.on_item_save",
+		"on_update": "matcut_web.api.sync_engine.on_item_save",
+		"on_trash": "matcut_web.api.sync_engine.on_item_trash",
+	},
+	"Item Group": {
+		"on_update": "matcut_web.api.sync_engine.on_item_group_update",
+	},
+	"Matcut Quote Request": {
+		"after_insert": "matcut_web.api.sync_engine.on_quote_request_insert",
+	},
+	"*": {
+		"after_insert": "matcut_web.api.sync_engine.on_any_doc_change",
+		"on_update": "matcut_web.api.sync_engine.on_any_doc_change",
+		"on_trash": "matcut_web.api.sync_engine.on_any_doc_change",
+	},
+}
+
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [["module", "=", "Matcut Web"]],
+	}
+]
 
 # Scheduled Tasks
 # ---------------
@@ -207,7 +225,7 @@ app_license = "mit"
 # Ignore links to specified DocTypes when deleting documents
 # -----------------------------------------------------------
 
-# ignore_links_on_delete = ["Communication", "ToDo"]
+ignore_links_on_delete = ["Matcut Product"]
 
 # Request Events
 # ----------------

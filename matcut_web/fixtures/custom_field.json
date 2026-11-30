@@ -1,0 +1,115 @@
+[
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_section_break",
+  "fieldtype": "Section Break",
+  "insert_after": "description",
+  "label": "MAT-CUT Website",
+  "module": "Matcut Web",
+  "name": "Item-matcut_section_break"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_publish",
+  "fieldtype": "Check",
+  "insert_after": "matcut_section_break",
+  "label": "Publish on MAT-CUT Website",
+  "module": "Matcut Web",
+  "name": "Item-matcut_publish"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_category",
+  "fieldtype": "Link",
+  "insert_after": "matcut_publish",
+  "label": "MAT-CUT Category",
+  "module": "Matcut Web",
+  "name": "Item-matcut_category",
+  "options": "Matcut Product Category"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_min_dia",
+  "fieldtype": "Float",
+  "insert_after": "matcut_category",
+  "label": "Min Diameter (mm)",
+  "module": "Matcut Web",
+  "name": "Item-matcut_min_dia"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_max_dia",
+  "fieldtype": "Float",
+  "insert_after": "matcut_min_dia",
+  "label": "Max Diameter (mm)",
+  "module": "Matcut Web",
+  "name": "Item-matcut_max_dia"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_datasheet",
+  "fieldtype": "Attach",
+  "insert_after": "matcut_max_dia",
+  "label": "Datasheet PDF",
+  "module": "Matcut Web",
+  "name": "Item-matcut_datasheet"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_specs",
+  "fieldtype": "Table",
+  "insert_after": "matcut_datasheet",
+  "label": "Technical Specifications",
+  "module": "Matcut Web",
+  "name": "Item-matcut_specs",
+  "options": "Matcut Product Spec"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item",
+  "fieldname": "matcut_industries",
+  "fieldtype": "Table",
+  "insert_after": "matcut_specs",
+  "label": "Target Industries",
+  "module": "Matcut Web",
+  "name": "Item-matcut_industries",
+  "options": "Matcut Product Industry"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item Group",
+  "fieldname": "matcut_section_break",
+  "fieldtype": "Section Break",
+  "insert_after": "is_group",
+  "label": "MAT-CUT Website",
+  "module": "Matcut Web",
+  "name": "Item Group-matcut_section_break"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item Group",
+  "fieldname": "matcut_publish_category",
+  "fieldtype": "Check",
+  "insert_after": "matcut_section_break",
+  "label": "Publish Category on MAT-CUT Website",
+  "module": "Matcut Web",
+  "name": "Item Group-matcut_publish_category"
+ },
+ {
+  "doctype": "Custom Field",
+  "dt": "Item Group",
+  "fieldname": "matcut_category_order",
+  "fieldtype": "Int",
+  "insert_after": "matcut_publish_category",
+  "label": "Category Display Order",
+  "module": "Matcut Web",
+  "name": "Item Group-matcut_category_order"
+ }
+]

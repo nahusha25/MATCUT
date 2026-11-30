@@ -1,0 +1,124 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-30 13:55:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "slide_title",
+  "eyebrow_label",
+  "subtitle",
+  "background_image",
+  "col_cta",
+  "cta_primary_label",
+  "cta_primary_route",
+  "cta_secondary_label",
+  "cta_secondary_route",
+  "display_order",
+  "is_published"
+ ],
+ "fields": [
+  {
+   "fieldname": "slide_title",
+   "fieldtype": "Data",
+   "label": "Slide Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "eyebrow_label",
+   "fieldtype": "Data",
+   "label": "Eyebrow Label"
+  },
+  {
+   "fieldname": "subtitle",
+   "fieldtype": "Small Text",
+   "label": "Subtitle"
+  },
+  {
+   "fieldname": "background_image",
+   "fieldtype": "Attach Image",
+   "label": "Background Image"
+  },
+  {
+   "fieldname": "col_cta",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "cta_primary_label",
+   "fieldtype": "Data",
+   "label": "Primary CTA Label"
+  },
+  {
+   "fieldname": "cta_primary_route",
+   "fieldtype": "Data",
+   "label": "Primary CTA Route"
+  },
+  {
+   "fieldname": "cta_secondary_label",
+   "fieldtype": "Data",
+   "label": "Secondary CTA Label"
+  },
+  {
+   "fieldname": "cta_secondary_route",
+   "fieldtype": "Data",
+   "label": "Secondary CTA Route"
+  },
+  {
+   "fieldname": "display_order",
+   "fieldtype": "Int",
+   "label": "Display Order",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Is Published",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-11-30 13:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Matcut Web",
+ "name": "Matcut Hero Banner",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:MHB-{#####}",
+ "title_field": "slide_title"
+}

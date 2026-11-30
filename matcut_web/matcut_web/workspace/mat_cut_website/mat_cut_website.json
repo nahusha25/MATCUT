@@ -1,0 +1,227 @@
+{
+ "app": "matcut_web",
+ "charts": [],
+ "content": "[{\"id\": \"hdr_matcut\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>MAT-CUT Website Management</b></span>\", \"col\": 12}}, {\"id\": \"card_mc_0\", \"type\": \"card\", \"data\": {\"card_name\": \"Website & Brand\", \"col\": 6}}, {\"id\": \"card_mc_1\", \"type\": \"card\", \"data\": {\"card_name\": \"Product Catalogue\", \"col\": 6}}, {\"id\": \"card_mc_2\", \"type\": \"card\", \"data\": {\"card_name\": \"Plant, Services & Industries\", \"col\": 6}}, {\"id\": \"card_mc_3\", \"type\": \"card\", \"data\": {\"card_name\": \"Inquiries & RFQs\", \"col\": 6}}]",
+ "creation": "2026-11-30 13:55:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "globe",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "MAT-CUT Website",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Website & Brand",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Website Settings",
+   "link_count": 0,
+   "link_to": "Matcut Website Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Hero Banner",
+   "link_count": 0,
+   "link_to": "Matcut Hero Banner",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Company Highlight",
+   "link_count": 0,
+   "link_to": "Matcut Company Highlight",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Download",
+   "link_count": 0,
+   "link_to": "Matcut Download",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Product Catalogue",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Product Category",
+   "link_count": 0,
+   "link_to": "Matcut Product Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Product",
+   "link_count": 0,
+   "link_to": "Matcut Product",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Catalog Sync Rule",
+   "link_count": 0,
+   "link_to": "Matcut Catalog Sync Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Plant, Services & Industries",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Department",
+   "link_count": 0,
+   "link_to": "Matcut Department",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Machine",
+   "link_count": 0,
+   "link_to": "Matcut Machine",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Service",
+   "link_count": 0,
+   "link_to": "Matcut Service",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Industry",
+   "link_count": 0,
+   "link_to": "Matcut Industry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Client",
+   "link_count": 0,
+   "link_to": "Matcut Client",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inquiries & RFQs",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Matcut Quote Request",
+   "link_count": 0,
+   "link_to": "Matcut Quote Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-30 13:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Matcut Web",
+ "name": "MAT-CUT Website",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 10.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Matcut Products",
+   "link_to": "Matcut Product",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Quote Requests",
+   "link_to": "Matcut Quote Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Website Settings",
+   "link_to": "Matcut Website Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "MAT-CUT Website"
+}

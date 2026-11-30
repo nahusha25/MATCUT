@@ -1,0 +1,123 @@
+[
+  {
+    "client_name": "HL Mando",
+    "slug": "hl-mando",
+    "filename": "hl-mando.svg",
+    "format": "SVG",
+    "dimensions": "viewBox=0 0 164.34523 25.533985",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/HL_Mando_RGB.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "file_url": "/files/matcut_media/clients/hl-mando.svg",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/hl-mando.svg",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/hl-mando.svg"
+  },
+  {
+    "client_name": "Tata Electronics",
+    "slug": "tata-electronics-logo",
+    "filename": "tata-electronics-logo.svg",
+    "format": "SVG",
+    "dimensions": "viewBox=0 0 228 20",
+    "source_url": "https://www.tataelectronics.com/documents/60635/2186116/TEPL+logo+top+nav.svg/c5be7715-8a06-cfb9-d17e-ff7d32cf6a68?t=1750081906559",
+    "file_url": "/files/matcut_media/clients/tata-electronics-logo.svg",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/tata-electronics-logo.svg",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/tata-electronics-logo.svg"
+  },
+  {
+    "client_name": "Salcomp",
+    "slug": "salcomp",
+    "filename": "salcomp.png",
+    "format": "PNG",
+    "dimensions": "576x88",
+    "source_url": "https://salcomp.com/wp-content/uploads/2020/10/cropped-salcomp_logo.png",
+    "file_url": "/files/matcut_media/clients/salcomp.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/salcomp.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/salcomp.png"
+  },
+  {
+    "client_name": "PMI Engineering",
+    "slug": "pmi-engineering",
+    "filename": "pmi-engineering.png",
+    "format": "PNG",
+    "dimensions": "300x237",
+    "source_url": "https://www.pmieng.com/wp-content/uploads/sites/57/2023/02/logo-med.png",
+    "file_url": "/files/matcut_media/clients/pmi-engineering.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/pmi-engineering.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/pmi-engineering.png"
+  },
+  {
+    "client_name": "Eaton",
+    "slug": "eaton",
+    "filename": "eaton.svg",
+    "format": "SVG",
+    "dimensions": "892.91339x291.61417",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Eaton_Corporation_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "file_url": "/files/matcut_media/clients/eaton.svg",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/eaton.svg",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/eaton.svg"
+  },
+  {
+    "client_name": "ZF Rane",
+    "slug": "zf-rane",
+    "filename": "zf-rane.svg",
+    "format": "SVG",
+    "dimensions": "viewBox=0 0 566.9 566.9",
+    "source_url": "https://www.zf.com/master/media/toolbox/assets/img/ZF_logo_STD_Blue_3C.svg",
+    "file_url": "/files/matcut_media/clients/zf-rane.svg",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/zf-rane.svg",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/zf-rane.svg"
+  },
+  {
+    "client_name": "Delphi TVS",
+    "slug": "delphi-tvs-logo",
+    "filename": "delphi-tvs-logo.png",
+    "format": "PNG",
+    "dimensions": "152x38",
+    "source_url": "https://delphitvs.com/img/logo/logo.png",
+    "file_url": "/files/matcut_media/clients/delphi-tvs-logo.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/delphi-tvs-logo.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/delphi-tvs-logo.png"
+  },
+  {
+    "client_name": "SFL",
+    "slug": "sfl",
+    "filename": "sfl.png",
+    "format": "PNG",
+    "dimensions": "272x107",
+    "source_url": "https://www.sundram.com/images/logo.png",
+    "file_url": "/files/matcut_media/clients/sfl.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/sfl.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/sfl.png"
+  },
+  {
+    "client_name": "PSA Avtec",
+    "slug": "psa-avtec",
+    "filename": "psa-avtec.png",
+    "format": "PNG",
+    "dimensions": "1844x984",
+    "source_url": "https://www.avtec.in/images/logo-new.png",
+    "file_url": "/files/matcut_media/clients/psa-avtec.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/psa-avtec.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/psa-avtec.png"
+  },
+  {
+    "client_name": "Yamaha",
+    "slug": "yamaha",
+    "filename": "yamaha.png",
+    "format": "PNG",
+    "dimensions": "400x137",
+    "source_url": "https://www.yamaha-motor-india.com/theme/v4/images/yamaha_logo-black.webp?v=5",
+    "file_url": "/files/matcut_media/clients/yamaha.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/yamaha.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/yamaha.png"
+  },
+  {
+    "client_name": "Titan Aerospace",
+    "slug": "titan-aerospace",
+    "filename": "titan-aerospace.png",
+    "format": "PNG",
+    "dimensions": "1920x431",
+    "source_url": "https://www.titanteal.com/sites/default/files/Logo.png",
+    "file_url": "/files/matcut_media/clients/titan-aerospace.png",
+    "local_path": "/home/nahusha/Downloads/matcut_web/reference_assets/client_logos/titan-aerospace.png",
+    "site_path": "/home/nahusha/frappe-bench/sites/matcut.localhost/public/files/matcut_media/clients/titan-aerospace.png"
+  }
+]

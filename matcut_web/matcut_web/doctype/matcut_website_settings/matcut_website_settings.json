@@ -1,0 +1,228 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-30 13:55:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "brand_section",
+  "company_name",
+  "former_name",
+  "founded_year",
+  "rebranded_year",
+  "col_brand",
+  "tagline",
+  "brand_logo",
+  "iso_certification_label",
+  "iso_certificate_pdf",
+  "about_section",
+  "about_intro",
+  "quality_guarantee_text",
+  "infra_section",
+  "plant_investment_text",
+  "construction_area_sqmtr",
+  "rcc_area_sqft",
+  "contact_section",
+  "contact_phone",
+  "whatsapp_number",
+  "contact_email",
+  "working_hours",
+  "col_contact",
+  "factory_address",
+  "google_maps_embed_url",
+  "seo_section",
+  "footer_tagline",
+  "seo_title",
+  "seo_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "brand_section",
+   "fieldtype": "Section Break",
+   "label": "Brand & Identity"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "default": "MAT-CUT SOLUTIONS"
+  },
+  {
+   "fieldname": "former_name",
+   "fieldtype": "Data",
+   "label": "Former Name",
+   "default": "SV Tools"
+  },
+  {
+   "fieldname": "founded_year",
+   "fieldtype": "Int",
+   "label": "Founded Year",
+   "default": "2006"
+  },
+  {
+   "fieldname": "rebranded_year",
+   "fieldtype": "Int",
+   "label": "Rebranded Year",
+   "default": "2021"
+  },
+  {
+   "fieldname": "col_brand",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "label": "Brand Logo"
+  },
+  {
+   "fieldname": "iso_certification_label",
+   "fieldtype": "Data",
+   "label": "ISO Certification Label"
+  },
+  {
+   "fieldname": "iso_certificate_pdf",
+   "fieldtype": "Attach",
+   "label": "ISO Certificate PDF"
+  },
+  {
+   "fieldname": "about_section",
+   "fieldtype": "Section Break",
+   "label": "About & Quality"
+  },
+  {
+   "fieldname": "about_intro",
+   "fieldtype": "Text Editor",
+   "label": "About Intro"
+  },
+  {
+   "fieldname": "quality_guarantee_text",
+   "fieldtype": "Small Text",
+   "label": "Quality Guarantee Text"
+  },
+  {
+   "fieldname": "infra_section",
+   "fieldtype": "Section Break",
+   "label": "Plant & Infrastructure"
+  },
+  {
+   "fieldname": "plant_investment_text",
+   "fieldtype": "Data",
+   "label": "Plant Investment Text"
+  },
+  {
+   "fieldname": "construction_area_sqmtr",
+   "fieldtype": "Data",
+   "label": "Construction Area (sq.mtr)"
+  },
+  {
+   "fieldname": "rcc_area_sqft",
+   "fieldtype": "Data",
+   "label": "RCC Area (sq.ft)"
+  },
+  {
+   "fieldname": "contact_section",
+   "fieldtype": "Section Break",
+   "label": "Contact & Location"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone"
+  },
+  {
+   "fieldname": "whatsapp_number",
+   "fieldtype": "Data",
+   "label": "WhatsApp Number"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email"
+  },
+  {
+   "fieldname": "working_hours",
+   "fieldtype": "Data",
+   "label": "Working Hours"
+  },
+  {
+   "fieldname": "col_contact",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "factory_address",
+   "fieldtype": "Small Text",
+   "label": "Factory Address"
+  },
+  {
+   "fieldname": "google_maps_embed_url",
+   "fieldtype": "Small Text",
+   "label": "Google Maps Embed URL"
+  },
+  {
+   "fieldname": "seo_section",
+   "fieldtype": "Section Break",
+   "label": "Footer & SEO"
+  },
+  {
+   "fieldname": "footer_tagline",
+   "fieldtype": "Data",
+   "label": "Footer Tagline"
+  },
+  {
+   "fieldname": "seo_title",
+   "fieldtype": "Data",
+   "label": "SEO Title"
+  },
+  {
+   "fieldname": "seo_description",
+   "fieldtype": "Small Text",
+   "label": "SEO Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-30 13:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Matcut Web",
+ "name": "Matcut Website Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

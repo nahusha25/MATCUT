@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-30 13:55:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "product_name",
+  "slug",
+  "item_code",
+  "category",
+  "tool_material",
+  "col_prod",
+  "min_diameter_mm",
+  "max_diameter_mm",
+  "moq",
+  "lead_time",
+  "is_featured",
+  "is_published",
+  "sec_media",
+  "primary_image",
+  "datasheet_pdf",
+  "short_summary",
+  "full_description",
+  "sec_tables",
+  "specs",
+  "gallery",
+  "industries"
+ ],
+ "fields": [
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "label": "Product Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "unique": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Matcut Product Category",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tool_material",
+   "fieldtype": "Data",
+   "label": "Tool Material",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "col_prod",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "min_diameter_mm",
+   "fieldtype": "Float",
+   "label": "Min Diameter (mm)"
+  },
+  {
+   "fieldname": "max_diameter_mm",
+   "fieldtype": "Float",
+   "label": "Max Diameter (mm)"
+  },
+  {
+   "fieldname": "moq",
+   "fieldtype": "Data",
+   "label": "MOQ"
+  },
+  {
+   "fieldname": "lead_time",
+   "fieldtype": "Data",
+   "label": "Lead Time"
+  },
+  {
+   "fieldname": "is_featured",
+   "fieldtype": "Check",
+   "label": "Is Featured",
+   "default": "0",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Is Published",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sec_media",
+   "fieldtype": "Section Break",
+   "label": "Media & Content"
+  },
+  {
+   "fieldname": "primary_image",
+   "fieldtype": "Attach Image",
+   "label": "Primary Image"
+  },
+  {
+   "fieldname": "datasheet_pdf",
+   "fieldtype": "Attach",
+   "label": "Datasheet PDF"
+  },
+  {
+   "fieldname": "short_summary",
+   "fieldtype": "Small Text",
+   "label": "Short Summary"
+  },
+  {
+   "fieldname": "full_description",
+   "fieldtype": "Text Editor",
+   "label": "Full Description"
+  },
+  {
+   "fieldname": "sec_tables",
+   "fieldtype": "Section Break",
+   "label": "Specifications, Gallery & Industries"
+  },
+  {
+   "fieldname": "specs",
+   "fieldtype": "Table",
+   "label": "Specifications",
+   "options": "Matcut Product Spec"
+  },
+  {
+   "fieldname": "gallery",
+   "fieldtype": "Table",
+   "label": "Gallery Images",
+   "options": "Matcut Product Image"
+  },
+  {
+   "fieldname": "industries",
+   "fieldtype": "Table",
+   "label": "Industries",
+   "options": "Matcut Product Industry"
+  }
+ ],
+ "image_field": "primary_image",
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-11-30 13:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Matcut Web",
+ "name": "Matcut Product",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Website Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:slug",
+ "title_field": "product_name"
+}
