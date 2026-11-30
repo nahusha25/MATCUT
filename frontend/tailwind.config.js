@@ -4,22 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
+        graphite: {
+          950: "#0F1620",
+          900: "#111827",
+          850: "#141B24",
+          800: "#161D27",
+          700: "#1C2533",
+        },
         navy: {
-          DEFAULT: "#1B365D",
-          dark: "#122643",
-          light: "#264385",
+          DEFAULT: "#1E3A6E",
+          dark: "#162C54",
+          light: "#254785",
+        },
+        gold: {
+          DEFAULT: "#F5C542",
+          hover: "#EAB308",
         },
         steel: {
           50: "#F8FAFC",
-          100: "#F4F6F8",
-          200: "#E2E8F0",
+          100: "#F3F5F8",
+          200: "#D8E0EA",
           300: "#CBD5E1",
           600: "#475569",
-          900: "#0F172A",
-        },
-        safety: {
-          DEFAULT: "#D97706",
-          hover: "#B45309",
+          900: "#111827",
         },
       },
       fontFamily: {

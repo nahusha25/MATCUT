@@ -74,7 +74,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50">
       <div className="w-full max-w-lg bg-white h-full flex flex-col border-l border-[#E2E8F0] shadow-xl">
-        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between bg-[#1B365D] text-white">
+        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-[#161D27] text-white">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider">
               RFQ Shortlist ({items.length})
@@ -295,7 +295,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
+                  className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
                 >
                   {submitting ? "Submitting RFQ..." : "Submit Quote Request"}
                 </button>

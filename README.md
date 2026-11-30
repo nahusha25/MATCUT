@@ -26,14 +26,13 @@ All website content is managed from the **MAT-CUT Website** workspace in ERPNext
    - Add key-value rows to **Technical Specifications** (`parameter`, `value`, `unit`, `sort_order`) and **Target Industries**.
 3. Save the **Item** — `matcut_web` automatically upserts the linked **Matcut Product** and clears the catalog cache immediately. Unchecking `matcut_publish` unpublishes it from the website.
 
-### 4. Managing Datasheets, Machines, Services & Client Logos
+### 4. Managing Machines, Services & Client Logos
 Use the **MAT-CUT Website** workspace cards:
 - **Hero Banners** (`Matcut Hero Banner`): Update homepage slider copy, images, and CTAs.
 - **Product Categories** (`Matcut Product Category`): Manage the 8 tooling categories and banner images.
 - **Machines & QC Lab** (`Matcut Department` & `Matcut Machine`): Add or update plant machinery, quantities, photos, and technical specs.
 - **Services** (`Matcut Service`): Manage Re-lapping, Re-tipping, and Re-grinding descriptions, diagrams, and process steps.
 - **Clients** (`Matcut Client`): Add new customers and upload their logos; they appear automatically in the scrolling Major Customers marquee.
-- **Downloads** (`Matcut Download`): Upload new Product Datasheets, ISO Certificates, or Technical Guides.
 - **Quote Requests** (`Matcut Quote Request`): Review incoming RFQs, CAD/drawing attachments, and auto-created ERPNext **Leads**.
 
 ### 5. Zero-Code Future Custom Product DocTypes (`Matcut Catalog Sync Rule`)

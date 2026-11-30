@@ -192,16 +192,3 @@ export interface InfrastructurePageData {
   departments: InfrastructureDepartment[];
   total_machines: number;
 }
-
-export interface MatcutDownload {
-  name: string;
-  title: string;
-  doc_type: string;
-  file: string;
-  category?: string;
-  category_name?: string;
-  product?: string;
-  product_name?: string;
-  product_slug?: string;
-  display_order: number;
-}

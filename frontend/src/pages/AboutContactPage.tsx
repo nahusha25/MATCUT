@@ -129,11 +129,11 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           </div>
 
           {settings.quality_guarantee_text && (
-            <div className="bg-[#1B365D] text-white rounded-sm p-5 border border-[#122643]">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+            <div className="bg-[#161D27] text-white rounded-sm p-5 border border-slate-800">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#F5C542]">
                 MAT-CUT Quality Guarantee
               </div>
-              <p className="text-sm mt-1">{settings.quality_guarantee_text}</p>
+              <p className="text-sm mt-1 text-slate-200">{settings.quality_guarantee_text}</p>
             </div>
           )}
 
@@ -198,8 +198,8 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             </div>
           )}
 
-          <div className="bg-white border border-[#E2E8F0] rounded-sm overflow-hidden">
-            <div className="px-5 py-4 bg-[#1B365D] text-white">
+          <div className="bg-white border border-[#D8E0EA] rounded-sm overflow-hidden">
+            <div className="px-5 py-4 bg-[#161D27] text-white border-b border-slate-800">
               <h2 className="text-sm font-bold uppercase tracking-wider">
                 Contact an Application Engineer / Technical RFQ
               </h2>
@@ -344,7 +344,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-2.5 bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
+                    className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
                   >
                     {submitting ? "Submitting..." : "Submit Technical Inquiry"}
                   </button>

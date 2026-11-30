@@ -25,7 +25,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenQuickRfq("Service Inquiry")}
-          className="px-4 py-2.5 bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold uppercase tracking-wider rounded-sm inline-flex items-center gap-2 shrink-0"
+          className="px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm inline-flex items-center gap-2 shrink-0"
         >
           <span>Request Service Quote</span>
           <ArrowRight className="w-4 h-4" />

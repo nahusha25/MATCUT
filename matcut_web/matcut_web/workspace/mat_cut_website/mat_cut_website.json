@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Website & Brand",
-   "link_count": 4,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -50,17 +50,6 @@
    "label": "Matcut Company Highlight",
    "link_count": 0,
    "link_to": "Matcut Company Highlight",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Matcut Download",
-   "link_count": 0,
-   "link_to": "Matcut Download",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

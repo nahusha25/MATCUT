@@ -16,7 +16,6 @@ MATCUT_CATALOG_DOCTYPES = {
 	"Matcut Service",
 	"Matcut Industry",
 	"Matcut Client",
-	"Matcut Download",
 	"Matcut Catalog Sync Rule",
 }
 

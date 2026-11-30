@@ -243,39 +243,3 @@ def get_infrastructure_page():
 		"departments": departments,
 		"total_machines": len(machines),
 	}
-
-
-@frappe.whitelist(allow_guest=True)
-def get_downloads_page():
-	"""Return all published downloads with linked category/product metadata."""
-	downloads = frappe.get_all(
-		"Matcut Download",
-		filters={"is_published": 1},
-		fields=[
-			"name",
-			"title",
-			"doc_type",
-			"file",
-			"category",
-			"product",
-			"display_order",
-		],
-		order_by="display_order asc, title asc",
-	)
-
-	cat_map = {
-		c["name"]: c["category_name"]
-		for c in frappe.get_all("Matcut Product Category", fields=["name", "category_name"])
-	}
-	prod_map = {
-		p["name"]: {"product_name": p["product_name"], "slug": p["slug"]}
-		for p in frappe.get_all("Matcut Product", fields=["name", "product_name", "slug"])
-	}
-
-	for dl in downloads:
-		dl["category_name"] = cat_map.get(dl.get("category"), "")
-		pinfo = prod_map.get(dl.get("product"), {})
-		dl["product_name"] = pinfo.get("product_name", "")
-		dl["product_slug"] = pinfo.get("slug", "")
-
-	return {"downloads": downloads}

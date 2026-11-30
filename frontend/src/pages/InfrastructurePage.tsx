@@ -35,13 +35,14 @@ export const InfrastructurePage: React.FC = () => {
   return (
     <div>
       {/* Plant Overview Banner */}
-      <section className="bg-[#1B365D] text-white border-b border-[#122643] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-amber-400">
-            Manufacturing & Quality Assurance Infrastructure
+      <section className="relative bg-gradient-to-br from-[#141B24] to-[#1C2533] text-white border-b border-slate-800 py-12 overflow-hidden">
+        <div className="absolute inset-0 bg-cad-grid pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="border-l-2 border-[#F5C542] pl-3 text-[11px] font-bold uppercase tracking-widest text-[#F5C542]">
+            Manufacturing &amp; Quality Assurance Infrastructure
           </div>
-          <h1 className="text-3xl font-bold tracking-tight mt-1">
-            Machinery & Quality Check Lab ({data.total_machines} Systems)
+          <h1 className="text-3xl font-bold tracking-tight mt-2">
+            Machinery &amp; Quality Check Lab ({data.total_machines} Systems)
           </h1>
           <p className="text-sm text-slate-300 mt-2 max-w-3xl">
             All-new precision CNC grinding, wire-cut EDM, 5-axis VMC, and German/Japanese
@@ -49,19 +50,19 @@ export const InfrastructurePage: React.FC = () => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 max-w-2xl">
-            <div className="p-3.5 bg-[#122643] border border-slate-700 rounded-sm">
+            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-sm">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">Plant Investment</div>
-              <div className="text-base font-bold font-mono tabular-nums mt-0.5">
+              <div className="text-base font-bold font-mono text-[#F5C542] tabular-nums mt-0.5">
                 {data.plant_summary.plant_investment_text || "Approx. 20 Cr INR"}
               </div>
             </div>
-            <div className="p-3.5 bg-[#122643] border border-slate-700 rounded-sm">
+            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-sm">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">Construction Area</div>
               <div className="text-base font-bold font-mono tabular-nums mt-0.5">
                 {data.plant_summary.construction_area_sqmtr || "1,750 sq.mtr"}
               </div>
             </div>
-            <div className="p-3.5 bg-[#122643] border border-slate-700 rounded-sm">
+            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-sm">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">RCC Facility</div>
               <div className="text-base font-bold font-mono tabular-nums mt-0.5">
                 {data.plant_summary.rcc_area_sqft || "28,500 sq.ft"}
@@ -72,7 +73,7 @@ export const InfrastructurePage: React.FC = () => {
       </section>
 
       {/* Department Tabs */}
-      <div className="bg-white border-b border-[#E2E8F0] sticky top-24 z-30">
+      <div className="bg-white border-b border-[#D8E0EA] sticky top-[136px] z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-nowrap sm:flex-wrap overflow-x-auto items-center gap-2">
           <button
             type="button"

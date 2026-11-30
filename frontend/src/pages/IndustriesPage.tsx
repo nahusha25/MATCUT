@@ -28,7 +28,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenQuickRfq("Product RFQ")}
-          className="px-4 py-2 bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold uppercase tracking-wider rounded-sm shrink-0"
+          className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm shrink-0"
         >
           Request Sector Tooling Consultation
         </button>

@@ -66,7 +66,6 @@ website_route_rules = [
 	{"from_route": "/infrastructure", "to_route": "matcut"},
 	{"from_route": "/services", "to_route": "matcut"},
 	{"from_route": "/industries", "to_route": "matcut"},
-	{"from_route": "/downloads", "to_route": "matcut"},
 	{"from_route": "/about", "to_route": "matcut"},
 	{"from_route": "/contact", "to_route": "matcut"},
 ]

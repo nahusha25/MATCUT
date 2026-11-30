@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { MessageSquarePlus } from "lucide-react";
 import { fetchBootstrap, fetchCatalog } from "./api/client";
 import type { CatalogProduct, ShortlistItem, SiteBootstrap } from "./types";
 import { Header } from "./components/Header";
@@ -12,7 +13,6 @@ import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { InfrastructurePage } from "./pages/InfrastructurePage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { IndustriesPage } from "./pages/IndustriesPage";
-import { DownloadsPage } from "./pages/DownloadsPage";
 import { AboutContactPage } from "./pages/AboutContactPage";
 
 const SHORTLIST_KEY = "matcut_rfq_shortlist_v1";
@@ -165,7 +165,6 @@ function AppShell() {
               />
             }
           />
-          <Route path="/downloads" element={<DownloadsPage />} />
           <Route
             path="/about"
             element={<AboutContactPage bootstrap={bootstrap} mode="about" />}
@@ -211,6 +210,16 @@ function AppShell() {
         product={quickModal.product}
         onClose={() => setQuickModal({ open: false, type: "Product RFQ", product: null })}
       />
+
+      {/* Persistent Floating Quick Quote Button */}
+      <button
+        type="button"
+        onClick={() => openQuickRfq("Product RFQ")}
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm shadow-lg border border-[#EAB308] transition-colors"
+      >
+        <MessageSquarePlus className="w-4 h-4" />
+        <span>Quick Quote</span>
+      </button>
     </div>
   );
 }

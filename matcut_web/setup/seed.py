@@ -82,14 +82,14 @@ def _seed_website_settings():
 def _seed_hero_banners():
 	banners = [
 		{
-			"slide_title": "Precision Cutting Tools & Custom Engineering",
-			"eyebrow_label": "ISO 9001:2015 Certified • Established 2006",
-			"subtitle": "PCD, Solid Carbide, HSS, CBN tooling, special gauges, jigs & fixtures engineered for tight-tolerance manufacturing.",
-			"cta_primary_label": "Explore Product Catalogue",
-			"cta_primary_route": "/catalog",
-			"cta_secondary_label": "Request a Quote",
-			"cta_secondary_route": "/rfq",
-			"background_image": "/files/matcut_media/p01_img01_1807x820.jpeg",
+			"slide_title": "Engineered for Micron-Level Precision.",
+			"eyebrow_label": "ISO 9001:2015 CERTIFIED • EST. 2006",
+			"subtitle": "From SV Tools (2006) to MAT-CUT SOLUTIONS—we manufacture PCD, Solid Carbide (Φ0.1–25 mm), HSS, CBN, Tool Holders, Special Gauges & Fixtures backed by a ₹20 Cr CNC facility.",
+			"cta_primary_label": "Explore 8 Product Lines",
+			"cta_primary_route": "/products",
+			"cta_secondary_label": "Request Technical Quote",
+			"cta_secondary_route": "/contact",
+			"background_image": "/files/matcut_media/hero_tools_studio.jpg",
 			"display_order": 1,
 			"is_published": 1,
 		},
@@ -111,8 +111,8 @@ def _seed_hero_banners():
 			"subtitle": "Restore original cutting geometry and edge accuracy on PCD, CBN, and Carbide tooling.",
 			"cta_primary_label": "Explore Services",
 			"cta_primary_route": "/services",
-			"cta_secondary_label": "Download Company Profile",
-			"cta_secondary_route": "/downloads",
+			"cta_secondary_label": "Request Service Quote",
+			"cta_secondary_route": "/contact",
 			"background_image": "/files/matcut_media/p14_img02_938x426.jpeg",
 			"display_order": 3,
 			"is_published": 1,
@@ -637,24 +637,13 @@ def _seed_clients(inds: dict[str, str]):
 		doc.save(ignore_permissions=True)
 
 
-def _seed_downloads(pdf_url: str):
-	title = "MAT-CUT SOLUTIONS Company Profile"
-	existing = frappe.db.get_value("Matcut Download", {"title": title}, "name")
-	doc = frappe.get_doc("Matcut Download", existing) if existing else frappe.new_doc("Matcut Download")
-	doc.update({
-		"title": title,
-		"doc_type": "Company Profile",
-		"file": pdf_url,
-		"display_order": 1,
-		"is_published": 1,
-	})
-	doc.save(ignore_permissions=True)
-
-
 def run():
 	"""Idempotent seed script for MAT-CUT SOLUTIONS (Gate 2)."""
 	media_dir = frappe.get_site_path("public", "files", "matcut_media")
 	media_res = extract_pdf_media(out_dir=media_dir)
+	hero_src = os.path.join(os.path.dirname(LOCAL_LOGOS_DIR), "hero_tools_studio.jpg")
+	if os.path.exists(hero_src):
+		shutil.copy2(hero_src, os.path.join(media_dir, "hero_tools_studio.jpg"))
 
 	_seed_website_settings()
 	_seed_hero_banners()
@@ -665,7 +654,6 @@ def run():
 	_seed_services()
 	_seed_departments_and_machines()
 	_seed_clients(inds)
-	_seed_downloads(media_res["pdf_url"])
 
 	clear_catalog_cache()
 	frappe.db.commit()

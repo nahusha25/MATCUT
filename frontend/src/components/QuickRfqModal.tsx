@@ -69,7 +69,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
       <div className="w-full max-w-lg bg-white border border-[#E2E8F0] rounded-sm shadow-xl overflow-hidden">
-        <div className="px-5 py-4 bg-[#1B365D] text-white flex items-center justify-between">
+        <div className="px-5 py-4 bg-[#161D27] text-white flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider">
               {requestType}
@@ -236,7 +236,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 bg-[#D97706] hover:bg-[#B45309] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
+                className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
               >
                 {submitting ? "Submitting..." : "Submit Request"}
               </button>

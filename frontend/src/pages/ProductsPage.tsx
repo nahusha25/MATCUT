@@ -129,7 +129,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenQuickRfq("Product RFQ")}
-          className="px-4 py-2 bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold uppercase tracking-wider rounded-sm shrink-0"
+          className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm shrink-0"
         >
           Custom Tool / Drawing RFQ
         </button>
@@ -385,10 +385,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onAddToShortlist(p)}
-                          className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 text-[11px] font-semibold uppercase tracking-wider rounded-sm transition-colors ${
+                          className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 text-[11px] font-bold uppercase tracking-wider rounded-sm transition-colors ${
                             inShortlist
                               ? "bg-emerald-700 text-white"
-                              : "bg-[#D97706] hover:bg-[#B45309] text-white"
+                              : "bg-[#1E3A6E] hover:bg-[#254785] text-white"
                           }`}
                         >
                           {inShortlist ? <Check className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}

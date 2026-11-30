@@ -1,7 +1,6 @@
 import type {
   CatalogProduct,
   InfrastructurePageData,
-  MatcutDownload,
   ProductDetail,
   SiteBootstrap,
 } from "../types";
@@ -66,15 +65,6 @@ export async function fetchInfrastructurePage(): Promise<InfrastructurePageData>
     credentials: "same-origin",
   });
   if (!res.ok) throw new Error("Failed to load infrastructure data");
-  const json = await res.json();
-  return json.message;
-}
-
-export async function fetchDownloadsPage(): Promise<{ downloads: MatcutDownload[] }> {
-  const res = await fetch("/api/method/matcut_web.api.website.get_downloads_page", {
-    credentials: "same-origin",
-  });
-  if (!res.ok) throw new Error("Failed to load downloads");
   const json = await res.json();
   return json.message;
 }
