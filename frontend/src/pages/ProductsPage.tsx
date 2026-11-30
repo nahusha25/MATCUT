@@ -34,6 +34,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [sortBy, setSortBy] = useState<"featured" | "name" | "diameter">("featured");
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const activeCategory = searchParams.get("category") || "";
   const activeIndustry = searchParams.get("industry") || "";
@@ -135,8 +136,27 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+        {/* Mobile Filter Toggle */}
+        <div className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((v) => !v)}
+            className="w-full py-2.5 px-4 bg-white border border-[#E2E8F0] rounded-sm flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1B365D]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4" />
+              <span>Filter Catalogue</span>
+            </span>
+            <span>{mobileFiltersOpen ? "Hide" : "Show"}</span>
+          </button>
+        </div>
+
         {/* Left Sticky Filter Sidebar */}
-        <aside className="lg:sticky lg:top-28 bg-white border border-[#E2E8F0] rounded-sm p-4 space-y-5">
+        <aside
+          className={`${
+            mobileFiltersOpen ? "block" : "hidden"
+          } lg:block lg:sticky lg:top-28 bg-white border border-[#E2E8F0] rounded-sm p-4 space-y-5`}
+        >
           <div className="flex items-center justify-between pb-2.5 border-b border-[#E2E8F0]">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1B365D]">
               <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -455,7 +475,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
       {/* Compare Bar & Modal */}
       {compareProducts.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#1B365D] text-white border border-slate-600 shadow-xl rounded-sm px-4 py-2.5 flex items-center gap-4">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] sm:w-auto max-w-md bg-[#1B365D] text-white border border-slate-600 shadow-xl rounded-sm px-4 py-2.5 flex items-center justify-between gap-4">
           <span className="text-xs font-semibold tabular-nums">
             {compareProducts.length} selected for Compare
           </span>

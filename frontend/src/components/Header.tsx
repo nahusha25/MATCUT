@@ -267,7 +267,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             {searchOpen && (
-              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white border border-[#E2E8F0] shadow-lg rounded-sm p-3 z-50">
+              <div className="absolute right-0 top-full mt-2 w-80 sm:w-96 max-w-[calc(100vw-2rem)] bg-white border border-[#E2E8F0] shadow-lg rounded-sm p-3 z-50">
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();

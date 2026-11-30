@@ -73,11 +73,11 @@ export const InfrastructurePage: React.FC = () => {
 
       {/* Department Tabs */}
       <div className="bg-white border-b border-[#E2E8F0] sticky top-24 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-nowrap sm:flex-wrap overflow-x-auto items-center gap-2">
           <button
             type="button"
             onClick={() => setSearchParams({})}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${
+            className={`shrink-0 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${
               activeDept === "all"
                 ? "bg-[#1B365D] text-white border-[#1B365D]"
                 : "bg-[#F4F6F8] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
@@ -90,7 +90,7 @@ export const InfrastructurePage: React.FC = () => {
               key={dept.slug}
               type="button"
               onClick={() => setSearchParams({ dept: dept.slug })}
-              className={`px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
+              className={`shrink-0 px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
                 activeDept === dept.slug
                   ? "bg-[#1B365D] text-white border-[#1B365D]"
                   : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
