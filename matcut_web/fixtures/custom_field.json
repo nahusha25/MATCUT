@@ -3,8 +3,8 @@
   "doctype": "Custom Field",
   "dt": "Item",
   "fieldname": "matcut_section_break",
-  "fieldtype": "Section Break",
-  "insert_after": "description",
+  "fieldtype": "Tab Break",
+  "insert_after": "prices_html",
   "label": "MAT-CUT Website",
   "module": "Matcut Web",
   "name": "Item-matcut_section_break"
