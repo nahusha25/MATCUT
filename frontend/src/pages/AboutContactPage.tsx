@@ -11,7 +11,6 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { submitQuoteRequest } from "../api/client";
-import { ClientMarquee } from "../components/ClientMarquee";
 import type { SiteBootstrap } from "../types";
 
 interface AboutContactPageProps {
@@ -23,7 +22,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
   bootstrap,
   mode,
 }) => {
-  const { settings, highlights, clients } = bootstrap;
+  const { settings, highlights } = bootstrap;
 
   const [requestType, setRequestType] = useState("Contact an Engineer");
   const [contactName, setContactName] = useState("");
@@ -353,19 +352,6 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Major Customers Scrolling Marquee */}
-      <section className="pt-8 border-t border-[#E2E8F0] bg-white p-6 rounded-sm border">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 pb-3 border-b border-[#E2E8F0]">
-          <h2 className="text-xl font-bold text-[#0F172A]">
-            Major Customers
-          </h2>
-          <span className="text-xs text-[#475569]">
-            Serving ~2,600 industrial clients across 23+ states
-          </span>
-        </div>
-        <ClientMarquee clients={clients} />
       </section>
     </div>
   );
