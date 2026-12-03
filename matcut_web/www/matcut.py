@@ -42,10 +42,18 @@ def get_context(context):
 	context.entry_css = assets["entry_css"]
 	context.seo_title = settings.get("seo_title") or "MAT-CUT SOLUTIONS | Precision Cutting Tools"
 	context.seo_description = settings.get("seo_description") or ""
-	context.boot_json = json.dumps(
+	raw_json = json.dumps(
 		{
 			"csrf_token": csrf_token,
 			"bootstrap": bootstrap,
 		},
 		default=str,
+	)
+	# Escape script-breaking characters for safe embedding inside <script>
+	context.boot_json = (
+		raw_json.replace("&", "\\u0026")
+		.replace("<", "\\u003c")
+		.replace(">", "\\u003e")
+		.replace("\u2028", "\\u2028")
+		.replace("\u2029", "\\u2029")
 	)

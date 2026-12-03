@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { X, Trash2, Upload, CheckCircle2, AlertCircle } from "lucide-react";
 import type { ShortlistItem } from "../types";
-import { submitQuoteRequest } from "../api/client";
+import { generateIdempotencyKey, submitQuoteRequest } from "../api/client";
 
 interface RfqDrawerProps {
   open: boolean;
@@ -27,9 +27,19 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
   const [cityState, setCityState] = useState("");
   const [message, setMessage] = useState("");
   const [drawing, setDrawing] = useState<File | null>(null);
+  const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [successId, setSuccessId] = useState("");
+  const idempotencyKeyRef = useRef<string>(generateIdempotencyKey());
+
+  useEffect(() => {
+    if (open) {
+      idempotencyKeyRef.current = generateIdempotencyKey();
+      setError("");
+      setSuccessId("");
+    }
+  }, [open]);
 
   if (!open) return null;
 
@@ -61,8 +71,11 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
       if (drawing) {
         fd.append("drawing", drawing);
       }
+      fd.append("idempotency_key", idempotencyKeyRef.current);
+      fd.append("website", website);
       const res = await submitQuoteRequest(fd);
       setSuccessId(res.request_id);
+      idempotencyKeyRef.current = generateIdempotencyKey();
       onClearAll();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to submit RFQ.");
@@ -187,6 +200,16 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
 
               {/* Contact Form */}
               <form onSubmit={handleSubmit} className="space-y-3">
+                <input
+                  type="text"
+                  name="website"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 {error && (
                   <div className="p-3 bg-red-50 border border-red-200 rounded-sm flex items-start gap-2 text-xs text-red-700">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />

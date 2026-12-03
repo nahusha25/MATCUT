@@ -5,4 +5,8 @@ from frappe.model.document import Document
 
 
 class MatcutQuoteRequest(Document):
-	pass
+	def before_validate(self):
+		if not self.idempotency_key or not str(self.idempotency_key).strip():
+			self.idempotency_key = None
+		else:
+			self.idempotency_key = str(self.idempotency_key).strip()

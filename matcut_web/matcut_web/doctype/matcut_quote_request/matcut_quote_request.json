@@ -18,6 +18,7 @@
   "sec_msg",
   "message",
   "drawing_attachment",
+  "idempotency_key",
   "items"
  ],
  "fields": [
@@ -93,6 +94,14 @@
    "fieldname": "drawing_attachment",
    "fieldtype": "Attach",
    "label": "Drawing Attachment"
+  },
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "label": "Idempotency Key",
+   "unique": 1,
+   "read_only": 1,
+   "hidden": 1
   },
   {
    "fieldname": "items",

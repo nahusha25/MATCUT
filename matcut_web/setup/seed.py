@@ -498,10 +498,10 @@ def _seed_departments_and_machines():
 		 "/files/matcut_media/p21_img01_640x720.jpeg", 4,
 		 [("Swing Dia", "350", "mm", 1), ("Admit Between Centres", "500/800/1200 (ABC 630)", "mm", 2), ("Max Wheel x Width", "400(500) x 50(80)", "mm", 3), ("Wheel Surface Speed", "33(45)", "m/sec", 4), ("OD / ID Range", "6 - 160 OD / 6 - 140 ID", "mm", 5)]),
 		("EWAG RS15", "PCD Department", "EWAG", "RS15", "Switzerland", 1, "",
-		 "Precision PCD Tool Grinding.", None, 5,
+		 "Precision PCD Tool Grinding.", "/files/matcut_media/machines/ewag_rs15.jpg", 5,
 		 [("Origin", "Switzerland", "", 1)]),
 		("OD Grinding Machine", "PCD Department", "Standard", "OD Grinder", "", 1, "",
-		 "Outer diameter precision grinding in PCD Department.", None, 6, []),
+		 "Outer diameter precision grinding in PCD Department.", "/files/matcut_media/machines/od_grinding_machine.jpg", 6, []),
 
 		# Carbide Section (7-14)
 		("ANCA MX5 Linear", "Carbide Section", "ANCA", "MX5 Linear", "Australia", 2, "152429",
@@ -509,9 +509,9 @@ def _seed_departments_and_machines():
 		 "/files/matcut_media/p23_img01_598x724.jpeg", 7,
 		 [("Serial No", "152429", "", 1), ("Accessories", "Robocut Accessories", "", 2), ("Capabilities", "Facet, Radial relief, Multi-facet, Multiple flutes", "", 3)]),
 		("Rollomatic CNC Grinding Machine", "Carbide Section", "Rollomatic", "CNC Grinder", "Switzerland", 4, "",
-		 "High-precision Swiss CNC tool grinding.", None, 8, [("Quantity", "4", "Units", 1)]),
+		 "High-precision Swiss CNC tool grinding.", "/files/matcut_media/machines/rollomatic_cnc_grinder.jpg", 8, [("Quantity", "4", "Units", 1)]),
 		("Widma CNC Grinding Machine", "Carbide Section", "Widma", "CNC Grinder", "India", 1, "",
-		 "CNC tool and cutter grinding in Carbide Section.", None, 9, []),
+		 "CNC tool and cutter grinding in Carbide Section.", "/files/matcut_media/machines/widma_cnc_grinder.jpg", 9, []),
 		("CNC TGT 6-Axis Genius", "Carbide Section", "TGT", "6-Axis Genius", "", 1, "",
 		 "6-Axis CNC tool grinding.",
 		 "/files/matcut_media/p24_img01_640x720.jpeg", 10,
@@ -529,7 +529,7 @@ def _seed_departments_and_machines():
 		 "/files/matcut_media/p26_img02_572x343.jpeg", 13,
 		 [("Diameter Range", "1.0 - 50", "mm", 1), ("Length Range", "5 - 300", "mm", 2)]),
 		("Optical Profile Grinder", "Carbide Section", "Standard", "Optical Profile", "", 1, "",
-		 "Precision optical profile grinding.", None, 14, []),
+		 "Precision optical profile grinding.", "/files/matcut_media/machines/optical_profile_grinder.jpg", 14, []),
 
 		# Tool Holder Section (15-16)
 		("BFW Agni+ BMV 45 TC 24 (5-Axis VMC)", "Tool Holder Section", "BFW", "Agni+ BMV 45 TC 24", "India", 1, "",
@@ -537,32 +537,32 @@ def _seed_departments_and_machines():
 		 "/files/matcut_media/p27_img01_656x437.jpeg", 15,
 		 [("5-Axis Rotary Make", "U Cam", "", 1), ("Table Size", "800 x 500", "mm", 2), ("X-Axis Travel", "600", "mm", 3), ("Y-Axis Travel", "500", "mm", 4), ("Z-Axis Travel", "500", "mm", 5), ("A-Axis", "360", "Degrees", 6), ("B-Axis", "-90 to +15", "Degrees", 7)]),
 		("Bharat Fritz Werner (BFW) Universal Milling Machine", "Tool Holder Section", "BFW", "Universal Milling", "India", 1, "",
-		 "Universal milling machine for tool holder and fixture bodies.", None, 16, []),
+		 "Universal milling machine for tool holder and fixture bodies.", "/files/matcut_media/machines/bfw_universal_milling.jpg", 16, []),
 
 		# Quality Check Lab (17-26)
 		("ZOLLER smartCheck 450", "Quality Check Lab", "ZOLLER", "smartCheck 450", "Germany", 1, "",
 		 "Universal tool inspection, presetting & high-precision measurement.",
-		 "/files/matcut_media/p30_img01_690x960.jpeg", 17,
+		 "/files/matcut_media/p30_img02_850x960.jpeg", 17,
 		 [("Application", "Universal tool inspection & presetting", "", 1)]),
 		("DynaScan Horizontal Profile Projector", "Quality Check Lab", "DynaScan", "Horizontal", "India", 1, "",
 		 "Optical horizontal profile inspection.", "/files/matcut_media/p29_img01_960x1280.jpeg", 18, []),
 		("Nikon Profile Projector", "Quality Check Lab", "Nikon", "Profile Projector", "Japan", 1, "",
 		 "Precision optical profile measurement.", "/files/matcut_media/p29_img02_728x960.jpeg", 19, []),
 		("Nikon E-Max", "Quality Check Lab", "Nikon", "E-Max", "Japan", 1, "",
-		 "Optical measurement system.", "/files/matcut_media/p29_img03_697x709.jpeg", 20, []),
+		 "Optical measurement system.", "/files/matcut_media/p29_img01_960x1280.jpeg", 20, []),
 		("Nikon Measuring Microscope", "Quality Check Lab", "Nikon", "Measuring Microscope", "Japan", 1, "",
-		 "High-magnification cutting edge inspection.", "/files/matcut_media/p30_img02_850x960.jpeg", 21, []),
+		 "High-magnification cutting edge inspection.", "/files/matcut_media/p30_img01_690x960.jpeg", 21, []),
 		("Keyence Optical Micrometer Suite", "Quality Check Lab", "Keyence", "LS-7601 / LS-7070M / LS-C3A / LS-C3AM / LS-H1W CCD", "Japan", 1, "",
-		 "High-speed optical laser micrometer suite.", "/files/matcut_media/p30_img03_248x172.jpeg", 22,
+		 "High-speed optical laser micrometer suite.", "/files/matcut_media/p29_img01_960x1280.jpeg", 22,
 		 [("Models", "LS-7601, LS-7070M, LS-C3A, LS-C3AM, LS-H1W CCD", "", 1)]),
 		("Angel Fibre Laser Marking Machine", "Quality Check Lab", "Angel Machines", "Fibre Laser", "India", 1, "",
-		 "Permanent precision tool marking & traceability.", "/files/matcut_media/p30_img04_585x469.jpeg", 23, []),
+		 "Permanent precision tool marking & traceability.", "/files/matcut_media/p29_img03_697x709.jpeg", 23, []),
 		("Dial & Carbide Slip Gauge Set", "Quality Check Lab", "Standard", "Slip Gauge Set", "", 1, "",
-		 "Dimensional verification.", None, 24, []),
+		 "Dimensional verification.", "/files/matcut_media/machines/slip_gauge_set.jpg", 24, []),
 		("Bench Center", "Quality Check Lab", "Standard", "Bench Center", "", 1, "",
-		 "Runout and concentricity inspection.", None, 25, []),
+		 "Runout and concentricity inspection.", "/files/matcut_media/p30_img04_585x469.jpeg", 25, []),
 		("Hardness Tester", "Quality Check Lab", "Standard", "Hardness Tester", "", 1, "",
-		 "Material and carbide/HSS hardness validation.", None, 26, []),
+		 "Material and carbide/HSS hardness validation.", "/files/matcut_media/p30_img03_248x172.jpeg", 26, []),
 	]
 
 	for m_name, dept, make, model, origin, qty, serial, app, photo, order, specs in machines:
@@ -644,6 +644,12 @@ def run():
 	hero_src = os.path.join(os.path.dirname(LOCAL_LOGOS_DIR), "hero_tools_studio.jpg")
 	if os.path.exists(hero_src):
 		shutil.copy2(hero_src, os.path.join(media_dir, "hero_tools_studio.jpg"))
+	machines_src = os.path.join(os.path.dirname(LOCAL_LOGOS_DIR), "machines")
+	if os.path.isdir(machines_src):
+		machines_dst = os.path.join(media_dir, "machines")
+		os.makedirs(machines_dst, exist_ok=True)
+		for fname in os.listdir(machines_src):
+			shutil.copy2(os.path.join(machines_src, fname), os.path.join(machines_dst, fname))
 
 	_seed_website_settings()
 	_seed_hero_banners()

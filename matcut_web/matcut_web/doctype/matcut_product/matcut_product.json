@@ -100,7 +100,7 @@
    "fieldname": "is_published",
    "fieldtype": "Check",
    "label": "Is Published",
-   "default": "1",
+   "default": "0",
    "in_list_view": 1
   },
   {

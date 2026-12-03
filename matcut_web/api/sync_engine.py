@@ -1,6 +1,6 @@
 import re
 import frappe
-from frappe.utils import cint, strip_html
+from frappe.utils import cint, escape_html, strip_html
 
 CATALOG_CACHE_KEY = "matcut_catalog_v1"
 SYNC_RULES_CACHE_KEY = "matcut_sync_rule_doctypes_v1"
@@ -214,7 +214,14 @@ def on_any_doc_change(doc, method=None):
 
 
 def on_quote_request_insert(doc, method=None):
-	"""Auto-create an ERPNext Lead from a Matcut Quote Request."""
+	"""Auto-create an ERPNext Lead from a Matcut Quote Request unless deferred."""
+	if frappe.flags.get("defer_lead_creation"):
+		return
+	create_lead_for_quote_request(doc)
+
+
+def create_lead_for_quote_request(doc):
+	"""Create an ERPNext Lead linked to a Matcut Quote Request with escaped HTML notes."""
 	if doc.lead:
 		return
 
@@ -232,24 +239,24 @@ def on_quote_request_insert(doc, method=None):
 		lead.city = doc.city_state
 	lead.status = "Lead"
 
-	# Build structured inquiry summary
+	# Build structured inquiry summary with all guest text HTML-escaped
 	lines = [
-		f"<b>MAT-CUT Website Inquiry ({doc.request_type})</b>",
-		f"<b>Quote Request:</b> {doc.name}",
+		f"<b>MAT-CUT Website Inquiry ({escape_html(doc.request_type or '')})</b>",
+		f"<b>Quote Request:</b> {escape_html(doc.name or '')}",
 	]
 	if doc.city_state:
-		lines.append(f"<b>Location:</b> {doc.city_state}")
+		lines.append(f"<b>Location:</b> {escape_html(doc.city_state)}")
 	if doc.message:
-		lines.append(f"<b>Message:</b> {doc.message}")
+		lines.append(f"<b>Message:</b> {escape_html(doc.message)}")
 	if doc.drawing_attachment:
-		lines.append(f"<b>Drawing Attachment:</b> {doc.drawing_attachment}")
+		lines.append(f"<b>Drawing Attachment:</b> {escape_html(doc.drawing_attachment)}")
 
 	if doc.items:
 		lines.append("<b>Requested Items:</b>")
 		for item in doc.items:
-			title = item.product_title or item.product or item.item_code or "Item"
-			qty = item.quantity or 1
-			note_txt = f" — {item.notes}" if item.notes else ""
+			title = escape_html(item.product_title or item.product or item.item_code or "Item")
+			qty = cint(item.quantity or 1)
+			note_txt = f" — {escape_html(item.notes)}" if item.notes else ""
 			lines.append(f"• {title} (Qty: {qty}){note_txt}")
 
 	note_html = "<br>".join(lines)
@@ -258,3 +265,5 @@ def on_quote_request_insert(doc, method=None):
 
 	doc.db_set("lead", lead.name, update_modified=False)
 	doc.db_set("status", "Lead Created", update_modified=False)
+	doc.lead = lead.name
+	doc.status = "Lead Created"

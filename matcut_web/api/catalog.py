@@ -1,6 +1,10 @@
 import frappe
 from frappe.utils import cint, flt, strip_html
 from matcut_web.api.sync_engine import CATALOG_CACHE_KEY, slugify
+from matcut_web.matcut_web.doctype.matcut_catalog_sync_rule.matcut_catalog_sync_rule import (
+	is_field_allowed_for_sync,
+	validate_sync_rule_safety,
+)
 
 PUBLIC_PRODUCT_FIELDS = [
 	"name",
@@ -123,49 +127,63 @@ def _build_catalog_cache() -> list[dict]:
 
 	for rule in rules:
 		dt = rule["source_doctype"]
-		if not dt or not frappe.db.exists("DocType", dt):
-			continue
-		meta = frappe.get_meta(dt)
-		pub_field = rule["published_field"] or "is_published"
-		filters = {pub_field: 1} if meta.has_field(pub_field) else {}
+		pub_field = (rule.get("published_field") or "").strip()
+		mapped_candidates = []
+		for fkey in ("title_field", "slug_field", "summary_field", "image_field", "datasheet_field"):
+			fname = rule.get(fkey)
+			if fname:
+				mapped_candidates.append(fname)
 
-		# Only query explicitly mapped fields (never private/rate fields)
+		if not validate_sync_rule_safety(dt, pub_field, mapped_candidates, raise_error=False):
+			continue
+
+		meta = frappe.get_meta(dt)
+		filters = {pub_field: 1}
+
+		# Only query explicitly mapped & allowlisted fields (never private/rate fields)
 		mapped_fields = ["name"]
 		for fkey in ("title_field", "slug_field", "summary_field", "image_field", "datasheet_field", "category_field_or_label"):
 			fname = rule.get(fkey)
-			if fname and meta.has_field(fname) and fname not in mapped_fields:
+			if fname and meta.has_field(fname) and is_field_allowed_for_sync(fname) and fname not in mapped_fields:
 				mapped_fields.append(fname)
 
 		rows = frappe.get_all(dt, filters=filters, fields=mapped_fields)
 		for row in rows:
 			title = row.get(rule["title_field"]) if rule.get("title_field") else row["name"]
 			slug_val = row.get(rule["slug_field"]) if rule.get("slug_field") else slugify(f"{dt}-{row['name']}")
+			cat_field = rule.get("category_field_or_label")
 			cat_val = (
-				row.get(rule["category_field_or_label"])
-				if rule.get("category_field_or_label") and meta.has_field(rule["category_field_or_label"])
-				else (rule.get("category_field_or_label") or dt)
+				row.get(cat_field)
+				if cat_field and meta.has_field(cat_field) and is_field_allowed_for_sync(cat_field)
+				else (cat_field or dt)
 			)
 
 			specs_list = []
 			child_field = rule.get("specs_child_table")
 			if child_field and meta.has_field(child_field):
 				child_dt = meta.get_field(child_field).options
-				p_col = rule.get("specs_param_col") or "parameter"
-				v_col = rule.get("specs_value_col") or "value"
-				u_col = rule.get("specs_unit_col") or "unit"
-				c_fields = [c for c in (p_col, v_col, u_col) if c]
-				for crow in frappe.get_all(
-					child_dt,
-					filters={"parent": row["name"], "parenttype": dt},
-					fields=c_fields,
-					order_by="idx asc",
-				):
-					specs_list.append({
-						"parameter": crow.get(p_col, ""),
-						"value": crow.get(v_col, ""),
-						"unit": crow.get(u_col, "") if u_col else "",
-						"sort_order": 0,
-					})
+				if child_dt and frappe.db.exists("DocType", child_dt):
+					child_meta = frappe.get_meta(child_dt)
+					p_col = rule.get("specs_param_col") or "parameter"
+					v_col = rule.get("specs_value_col") or "value"
+					u_col = rule.get("specs_unit_col") or "unit"
+					c_fields = [
+						c for c in (p_col, v_col, u_col)
+						if c and child_meta.has_field(c) and is_field_allowed_for_sync(c)
+					]
+					if c_fields:
+						for crow in frappe.get_all(
+							child_dt,
+							filters={"parent": row["name"], "parenttype": dt},
+							fields=c_fields,
+							order_by="idx asc",
+						):
+							specs_list.append({
+								"parameter": crow.get(p_col, ""),
+								"value": crow.get(v_col, ""),
+								"unit": crow.get(u_col, "") if u_col in c_fields else "",
+								"sort_order": 0,
+							})
 
 			items.append({
 				"source_doctype": dt,

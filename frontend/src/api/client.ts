@@ -91,3 +91,10 @@ export async function submitQuoteRequest(formData: FormData): Promise<{
   }
   return json.message;
 }
+
+export function generateIdempotencyKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `rfq-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
