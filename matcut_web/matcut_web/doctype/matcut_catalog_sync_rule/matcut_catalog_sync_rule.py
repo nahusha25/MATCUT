@@ -27,6 +27,7 @@ BLOCKED_SYNC_DOCTYPES = frozenset({
 	"Website Settings",
 	"Matcut Website Settings",
 	"Matcut Catalog Sync Rule",
+	"Matcut Product",
 	"Matcut Quote Request",
 	"Matcut Quote Item",
 	"Lead",
@@ -130,6 +131,7 @@ def validate_sync_rule_safety(
 	published_field: str | None,
 	mapped_fields: list[str] | None = None,
 	*,
+	child_mappings: list[tuple[str, list[str]]] | None = None,
 	raise_error: bool = True,
 ) -> bool:
 	def _fail(msg: str) -> bool:
@@ -171,6 +173,35 @@ def validate_sync_rule_safety(
 				_("Mapped field '{0}' does not exist on DocType '{1}'.").format(fname, source_doctype)
 			)
 
+	for table_field, cols in child_mappings or []:
+		if not table_field:
+			continue
+		if not is_field_allowed_for_sync(table_field):
+			return _fail(
+				_("Child table field '{0}' is blocked from public catalog sync.").format(table_field)
+			)
+		tdf = meta.get_field(table_field)
+		if not tdf or tdf.fieldtype not in ("Table", "Table MultiSelect") or not tdf.options:
+			return _fail(
+				_("Child table '{0}' does not exist or is not a Table field on '{1}'.").format(
+					table_field, source_doctype
+				)
+			)
+		if not frappe.db.exists("DocType", tdf.options):
+			return _fail(_("Child DocType '{0}' does not exist.").format(tdf.options))
+		cmeta = frappe.get_meta(tdf.options)
+		for col in cols:
+			if not col:
+				continue
+			if not is_field_allowed_for_sync(col):
+				return _fail(
+					_("Child column '{0}' is blocked from public catalog sync.").format(col)
+				)
+			if not cmeta.has_field(col):
+				return _fail(
+					_("Child column '{0}' does not exist on '{1}'.").format(col, tdf.options)
+				)
+
 	return True
 
 
@@ -178,17 +209,60 @@ class MatcutCatalogSyncRule(Document):
 	def validate(self):
 		if not self.enabled:
 			return
+
+		dup = frappe.db.exists(
+			"Matcut Catalog Sync Rule",
+			{
+				"source_doctype": self.source_doctype,
+				"enabled": 1,
+				"name": ["!=", self.name],
+			},
+		)
+		if dup:
+			frappe.throw(
+				_("An active Catalog Sync Rule ('{0}') already exists for DocType '{1}'.").format(
+					dup, self.source_doctype
+				),
+				frappe.ValidationError,
+			)
+
 		mapped = [
 			self.title_field,
 			self.slug_field,
 			self.summary_field,
 			self.image_field,
 			self.datasheet_field,
-			self.category_field_or_label,
+			self.get("tool_material_field"),
+			self.get("min_dia_field"),
+			self.get("max_dia_field"),
 		]
+		cat_val = (self.category_field_or_label or "").strip()
+		if cat_val and self.source_doctype and frappe.db.exists("DocType", self.source_doctype):
+			smeta = frappe.get_meta(self.source_doctype)
+			if smeta.has_field(cat_val):
+				mapped.append(cat_val)
+
+		child_mappings = []
+		if self.get("specs_child_table"):
+			child_mappings.append((
+				self.specs_child_table,
+				[c for c in (self.specs_param_col, self.specs_value_col, self.specs_unit_col) if c],
+			))
+		if self.get("industries_child_table"):
+			child_mappings.append((
+				self.industries_child_table,
+				[c for c in (self.get("industries_col"),) if c],
+			))
+		if self.get("gallery_child_table"):
+			child_mappings.append((
+				self.gallery_child_table,
+				[c for c in (self.get("gallery_image_col"), self.get("gallery_caption_col")) if c],
+			))
+
 		validate_sync_rule_safety(
 			self.source_doctype,
 			self.published_field,
 			[f for f in mapped if f],
+			child_mappings=child_mappings,
 			raise_error=True,
 		)

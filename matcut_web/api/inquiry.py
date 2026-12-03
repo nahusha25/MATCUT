@@ -115,56 +115,56 @@ def _validate_uploaded_file(file_name: str, file_bytes: bytes) -> None:
 			frappe.throw("Invalid DXF file content.", frappe.ValidationError)
 
 
+def _is_product_category_published(category: str | None) -> bool:
+	if not category:
+		return True
+	return frappe.db.get_value("Matcut Product Category", category, "is_published") == 1
+
+
 def _resolve_published_catalog_item(row: dict) -> dict | None:
 	"""Validate an RFQ item against live published Matcut Product or active Sync Rule records."""
-	prod_id = str(row.get("product") or "").strip()
+	source_doctype = str(row.get("source_doctype") or "").strip()
+	source_name = str(row.get("source_name") or "").strip()
+	prod_id = source_name or str(row.get("product") or "").strip()
 	item_code = str(row.get("item_code") or "").strip()
 	title = str(row.get("product_title") or "").strip()
 
-	# 1. Check live published Matcut Product
-	if prod_id:
-		match = frappe.db.get_value(
-			"Matcut Product",
-			{"name": prod_id, "is_published": 1},
-			["name", "product_name", "item_code"],
-			as_dict=True,
-		) or frappe.db.get_value(
-			"Matcut Product",
-			{"slug": prod_id, "is_published": 1},
-			["name", "product_name", "item_code"],
-			as_dict=True,
-		)
+	# 1. Check live published Matcut Product (when source_doctype is Matcut Product or unspecified)
+	if not source_doctype or source_doctype == "Matcut Product":
+		match = None
+		if prod_id:
+			match = frappe.db.get_value(
+				"Matcut Product",
+				{"name": prod_id, "is_published": 1},
+				["name", "product_name", "item_code", "category"],
+				as_dict=True,
+			) or frappe.db.get_value(
+				"Matcut Product",
+				{"slug": prod_id, "is_published": 1},
+				["name", "product_name", "item_code", "category"],
+				as_dict=True,
+			)
+		elif item_code:
+			match = frappe.db.get_value(
+				"Matcut Product",
+				{"item_code": item_code, "is_published": 1},
+				["name", "product_name", "item_code", "category"],
+				as_dict=True,
+			)
+		elif title:
+			match = frappe.db.get_value(
+				"Matcut Product",
+				{"product_name": title, "is_published": 1},
+				["name", "product_name", "item_code", "category"],
+				as_dict=True,
+			)
 		if match:
+			if not _is_product_category_published(match.get("category")):
+				return None
 			return {
 				"product": match.name,
-				"item_code": match.item_code or item_code,
-				"product_title": match.product_name,
-			}
-
-	if item_code:
-		match = frappe.db.get_value(
-			"Matcut Product",
-			{"item_code": item_code, "is_published": 1},
-			["name", "product_name", "item_code"],
-			as_dict=True,
-		)
-		if match:
-			return {
-				"product": match.name,
-				"item_code": match.item_code,
-				"product_title": match.product_name,
-			}
-
-	if title and not prod_id:
-		match = frappe.db.get_value(
-			"Matcut Product",
-			{"product_name": title, "is_published": 1},
-			["name", "product_name", "item_code"],
-			as_dict=True,
-		)
-		if match:
-			return {
-				"product": match.name,
+				"source_doctype": "Matcut Product",
+				"source_name": match.name,
 				"item_code": match.item_code or item_code,
 				"product_title": match.product_name,
 			}
@@ -177,6 +177,8 @@ def _resolve_published_catalog_item(row: dict) -> dict | None:
 	)
 	for rule in rules:
 		dt = rule.get("source_doctype")
+		if source_doctype and source_doctype != "Matcut Product" and dt != source_doctype:
+			continue
 		pub_field = (rule.get("published_field") or "").strip()
 		if not validate_sync_rule_safety(
 			dt,
@@ -203,6 +205,8 @@ def _resolve_published_catalog_item(row: dict) -> dict | None:
 			if found:
 				return {
 					"product": None,
+					"source_doctype": dt,
+					"source_name": found.name,
 					"item_code": item_code or found.name,
 					"product_title": (found.get(title_field) if title_field else None) or found.name,
 				}
@@ -316,6 +320,8 @@ def submit_quote_request(
 
 		validated_items.append({
 			"product": resolved["product"],
+			"source_doctype": resolved["source_doctype"],
+			"source_name": resolved["source_name"],
 			"item_code": (resolved["item_code"] or "")[:140],
 			"product_title": (resolved["product_title"] or "Custom Tool")[:140],
 			"quantity": qty,

@@ -28,11 +28,12 @@ def _build_catalog_cache() -> list[dict]:
 	"""Build unified normalized catalog from Matcut Product + any enabled Matcut Catalog Sync Rule DocTypes."""
 	items: list[dict] = []
 
-	# Category lookup for labels
+	# Only published categories are exposed on the public website
 	cat_map = {
 		c["name"]: c["category_name"]
 		for c in frappe.get_all(
 			"Matcut Product Category",
+			filters={"is_published": 1},
 			fields=["name", "category_name"],
 		)
 	}
@@ -81,8 +82,13 @@ def _build_catalog_cache() -> list[dict]:
 				"caption": row["caption"] or "",
 			})
 
+	seen_slugs: set[str] = set()
 	for p in products:
+		if p.get("category") and p["category"] not in cat_map:
+			continue
 		pname = p["name"]
+		if p.get("slug"):
+			seen_slugs.add(p["slug"])
 		items.append({
 			"source_doctype": "Matcut Product",
 			"name": pname,
@@ -110,6 +116,7 @@ def _build_catalog_cache() -> list[dict]:
 		"Matcut Catalog Sync Rule",
 		filters={"enabled": 1},
 		fields=[
+			"name",
 			"source_doctype",
 			"published_field",
 			"category_field_or_label",
@@ -118,94 +125,200 @@ def _build_catalog_cache() -> list[dict]:
 			"summary_field",
 			"image_field",
 			"datasheet_field",
+			"tool_material_field",
+			"min_dia_field",
+			"max_dia_field",
 			"specs_child_table",
 			"specs_param_col",
 			"specs_value_col",
 			"specs_unit_col",
+			"industries_child_table",
+			"industries_col",
+			"gallery_child_table",
+			"gallery_image_col",
+			"gallery_caption_col",
 		],
 	)
 
 	for rule in rules:
-		dt = rule["source_doctype"]
-		pub_field = (rule.get("published_field") or "").strip()
-		mapped_candidates = []
-		for fkey in ("title_field", "slug_field", "summary_field", "image_field", "datasheet_field"):
-			fname = rule.get(fkey)
-			if fname:
-				mapped_candidates.append(fname)
+		try:
+			dt = rule["source_doctype"]
+			pub_field = (rule.get("published_field") or "").strip()
+			mapped_candidates = []
+			for fkey in (
+				"title_field",
+				"slug_field",
+				"summary_field",
+				"image_field",
+				"datasheet_field",
+				"tool_material_field",
+				"min_dia_field",
+				"max_dia_field",
+			):
+				fname = rule.get(fkey)
+				if fname:
+					mapped_candidates.append(fname)
 
-		if not validate_sync_rule_safety(dt, pub_field, mapped_candidates, raise_error=False):
-			continue
+			child_mappings = []
+			if rule.get("specs_child_table"):
+				child_mappings.append((
+					rule["specs_child_table"],
+					[c for c in (rule.get("specs_param_col"), rule.get("specs_value_col"), rule.get("specs_unit_col")) if c],
+				))
+			if rule.get("industries_child_table"):
+				child_mappings.append((
+					rule["industries_child_table"],
+					[c for c in (rule.get("industries_col"),) if c],
+				))
+			if rule.get("gallery_child_table"):
+				child_mappings.append((
+					rule["gallery_child_table"],
+					[c for c in (rule.get("gallery_image_col"), rule.get("gallery_caption_col")) if c],
+				))
 
-		meta = frappe.get_meta(dt)
-		filters = {pub_field: 1}
+			if not validate_sync_rule_safety(
+				dt,
+				pub_field,
+				mapped_candidates,
+				child_mappings=child_mappings,
+				raise_error=False,
+			):
+				continue
 
-		# Only query explicitly mapped & allowlisted fields (never private/rate fields)
-		mapped_fields = ["name"]
-		for fkey in ("title_field", "slug_field", "summary_field", "image_field", "datasheet_field", "category_field_or_label"):
-			fname = rule.get(fkey)
-			if fname and meta.has_field(fname) and is_field_allowed_for_sync(fname) and fname not in mapped_fields:
-				mapped_fields.append(fname)
+			meta = frappe.get_meta(dt)
+			filters = {pub_field: 1}
 
-		rows = frappe.get_all(dt, filters=filters, fields=mapped_fields)
-		for row in rows:
-			title = row.get(rule["title_field"]) if rule.get("title_field") else row["name"]
-			slug_val = row.get(rule["slug_field"]) if rule.get("slug_field") else slugify(f"{dt}-{row['name']}")
-			cat_field = rule.get("category_field_or_label")
-			cat_val = (
-				row.get(cat_field)
-				if cat_field and meta.has_field(cat_field) and is_field_allowed_for_sync(cat_field)
-				else (cat_field or dt)
+			# Only query explicitly mapped & allowlisted fields (never private/rate fields)
+			mapped_fields = ["name"]
+			for fkey in (
+				"title_field",
+				"slug_field",
+				"summary_field",
+				"image_field",
+				"datasheet_field",
+				"tool_material_field",
+				"min_dia_field",
+				"max_dia_field",
+				"category_field_or_label",
+			):
+				fname = rule.get(fkey)
+				if fname and meta.has_field(fname) and is_field_allowed_for_sync(fname) and fname not in mapped_fields:
+					mapped_fields.append(fname)
+
+			rows = frappe.get_all(dt, filters=filters, fields=mapped_fields)
+			for row in rows:
+				title = row.get(rule["title_field"]) if rule.get("title_field") else row["name"]
+				base_slug = row.get(rule["slug_field"]) if rule.get("slug_field") else slugify(f"{dt}-{row['name']}")
+				base_slug = slugify(str(base_slug or f"{dt}-{row['name']}"))
+				slug_val = base_slug
+				idx = 2
+				while slug_val in seen_slugs:
+					slug_val = f"{base_slug}-{idx}"
+					idx += 1
+				seen_slugs.add(slug_val)
+
+				cat_field = rule.get("category_field_or_label")
+				cat_val = (
+					row.get(cat_field)
+					if cat_field and meta.has_field(cat_field) and is_field_allowed_for_sync(cat_field)
+					else (cat_field or dt)
+				)
+
+				specs_list = []
+				child_field = rule.get("specs_child_table")
+				if child_field and meta.has_field(child_field):
+					child_dt = meta.get_field(child_field).options
+					if child_dt and frappe.db.exists("DocType", child_dt):
+						child_meta = frappe.get_meta(child_dt)
+						p_col = rule.get("specs_param_col") or "parameter"
+						v_col = rule.get("specs_value_col") or "value"
+						u_col = rule.get("specs_unit_col") or "unit"
+						c_fields = [
+							c for c in (p_col, v_col, u_col)
+							if c and child_meta.has_field(c) and is_field_allowed_for_sync(c)
+						]
+						if c_fields:
+							for crow in frappe.get_all(
+								child_dt,
+								filters={"parent": row["name"], "parenttype": dt},
+								fields=c_fields,
+								order_by="idx asc",
+							):
+								specs_list.append({
+									"parameter": crow.get(p_col, ""),
+									"value": crow.get(v_col, ""),
+									"unit": crow.get(u_col, "") if u_col in c_fields else "",
+									"sort_order": 0,
+								})
+
+				industries_list = []
+				ind_field = rule.get("industries_child_table")
+				if ind_field and meta.has_field(ind_field):
+					ind_dt = meta.get_field(ind_field).options
+					ind_col = rule.get("industries_col") or "industry"
+					if ind_dt and frappe.db.exists("DocType", ind_dt):
+						ind_meta = frappe.get_meta(ind_dt)
+						if ind_meta.has_field(ind_col) and is_field_allowed_for_sync(ind_col):
+							for irow in frappe.get_all(
+								ind_dt,
+								filters={"parent": row["name"], "parenttype": dt},
+								fields=[ind_col],
+								order_by="idx asc",
+							):
+								if irow.get(ind_col):
+									industries_list.append(str(irow[ind_col]))
+
+				gallery_list = []
+				gal_field = rule.get("gallery_child_table")
+				if gal_field and meta.has_field(gal_field):
+					gal_dt = meta.get_field(gal_field).options
+					img_col = rule.get("gallery_image_col") or "image"
+					cap_col = rule.get("gallery_caption_col") or "caption"
+					if gal_dt and frappe.db.exists("DocType", gal_dt):
+						gal_meta = frappe.get_meta(gal_dt)
+						g_fields = [
+							c for c in (img_col, cap_col)
+							if c and gal_meta.has_field(c) and is_field_allowed_for_sync(c)
+						]
+						if img_col in g_fields:
+							for grow in frappe.get_all(
+								gal_dt,
+								filters={"parent": row["name"], "parenttype": dt},
+								fields=g_fields,
+								order_by="idx asc",
+							):
+								if grow.get(img_col):
+									gallery_list.append({
+										"image": grow[img_col],
+										"caption": grow.get(cap_col, "") if cap_col in g_fields else "",
+									})
+
+				items.append({
+					"source_doctype": dt,
+					"name": row["name"],
+					"product_name": title or row["name"],
+					"slug": slug_val,
+					"item_code": "",
+					"category": slugify(str(cat_val)),
+					"category_name": str(cat_val),
+					"tool_material": str(row.get(rule.get("tool_material_field") or "") or ""),
+					"short_summary": strip_html(row.get(rule.get("summary_field") or "") or "")[:240],
+					"primary_image": row.get(rule.get("image_field") or "") or "",
+					"datasheet_pdf": row.get(rule.get("datasheet_field") or "") or "",
+					"min_diameter_mm": flt(row.get(rule.get("min_dia_field") or "")),
+					"max_diameter_mm": flt(row.get(rule.get("max_dia_field") or "")),
+					"moq": "",
+					"lead_time": "",
+					"is_featured": 0,
+					"specs": specs_list,
+					"industries": industries_list,
+					"gallery": gallery_list,
+				})
+		except Exception:
+			frappe.log_error(
+				title=f"Matcut Catalog Sync Rule Error: {rule.get('name') or rule.get('source_doctype')}",
+				message=frappe.get_traceback(),
 			)
-
-			specs_list = []
-			child_field = rule.get("specs_child_table")
-			if child_field and meta.has_field(child_field):
-				child_dt = meta.get_field(child_field).options
-				if child_dt and frappe.db.exists("DocType", child_dt):
-					child_meta = frappe.get_meta(child_dt)
-					p_col = rule.get("specs_param_col") or "parameter"
-					v_col = rule.get("specs_value_col") or "value"
-					u_col = rule.get("specs_unit_col") or "unit"
-					c_fields = [
-						c for c in (p_col, v_col, u_col)
-						if c and child_meta.has_field(c) and is_field_allowed_for_sync(c)
-					]
-					if c_fields:
-						for crow in frappe.get_all(
-							child_dt,
-							filters={"parent": row["name"], "parenttype": dt},
-							fields=c_fields,
-							order_by="idx asc",
-						):
-							specs_list.append({
-								"parameter": crow.get(p_col, ""),
-								"value": crow.get(v_col, ""),
-								"unit": crow.get(u_col, "") if u_col in c_fields else "",
-								"sort_order": 0,
-							})
-
-			items.append({
-				"source_doctype": dt,
-				"name": row["name"],
-				"product_name": title or row["name"],
-				"slug": slug_val,
-				"item_code": "",
-				"category": slugify(str(cat_val)),
-				"category_name": str(cat_val),
-				"tool_material": "",
-				"short_summary": strip_html(row.get(rule.get("summary_field") or "") or "")[:240],
-				"primary_image": row.get(rule.get("image_field") or "") or "",
-				"datasheet_pdf": row.get(rule.get("datasheet_field") or "") or "",
-				"min_diameter_mm": 0.0,
-				"max_diameter_mm": 0.0,
-				"moq": "",
-				"lead_time": "",
-				"is_featured": 0,
-				"specs": specs_list,
-				"industries": [],
-				"gallery": [],
-			})
 
 	frappe.cache().set_value(CATALOG_CACHE_KEY, items, expires_in_sec=3600)
 	return items

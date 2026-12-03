@@ -59,6 +59,8 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
           JSON.stringify([
             {
               product: product.name,
+              source_doctype: product.source_doctype || "Matcut Product",
+              source_name: product.name,
               item_code: product.item_code || "",
               product_title: product.product_name,
               quantity,

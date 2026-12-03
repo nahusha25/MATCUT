@@ -88,15 +88,37 @@ def get_site_bootstrap():
 		order_by="display_order asc",
 	)
 
-	# Attach published product counts per category
-	product_cats = frappe.get_all(
-		"Matcut Product",
-		filters={"is_published": 1},
-		pluck="category",
-	)
-	count_map = Counter(product_cats)
+	# Attach published product counts & merge dynamic categories from Catalog Sync Rules
+	from matcut_web.api.catalog import get_catalog
+
+	catalog_items = get_catalog().get("products", [])
+	count_map = Counter(p.get("category") for p in catalog_items if p.get("category"))
+	existing_cat_keys = set()
 	for cat in categories:
 		cat["product_count"] = count_map.get(cat["name"], 0)
+		existing_cat_keys.add((cat["name"] or "").lower())
+		existing_cat_keys.add((cat["slug"] or "").lower())
+
+	dynamic_cats: dict[str, dict] = {}
+	for p in catalog_items:
+		if p.get("source_doctype") == "Matcut Product":
+			continue
+		cat_key = (p.get("category") or "").strip()
+		cat_label = (p.get("category_name") or cat_key).strip()
+		if not cat_key or cat_key.lower() in existing_cat_keys:
+			continue
+		if cat_key not in dynamic_cats:
+			dynamic_cats[cat_key] = {
+				"name": cat_key,
+				"category_name": cat_label,
+				"slug": cat_key,
+				"diameter_range_label": "",
+				"short_description": "",
+				"banner_image": "",
+				"display_order": 999,
+				"product_count": count_map.get(cat_key, 0),
+			}
+	categories.extend(sorted(dynamic_cats.values(), key=lambda c: c["category_name"]))
 
 	services_raw = frappe.get_all(
 		"Matcut Service",

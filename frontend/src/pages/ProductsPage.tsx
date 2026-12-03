@@ -12,7 +12,7 @@ import {
   X,
   Wrench,
 } from "lucide-react";
-import type { CatalogProduct, ShortlistItem, SiteBootstrap } from "../types";
+import { getShortlistItemKey, type CatalogProduct, type ShortlistItem, type SiteBootstrap } from "../types";
 
 interface ProductsPageProps {
   bootstrap: SiteBootstrap;
@@ -101,7 +101,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
     return list;
   }, [products, activeCategory, activeIndustry, minDiaParam, maxDiaParam, searchQuery, sortBy]);
 
-  const shortlistSet = new Set(shortlist.map((s) => s.product));
+  const shortlistSet = new Set(shortlist.map((s) => getShortlistItemKey(s)));
   const compareProducts = products.filter((p) => compareSlugs.includes(p.slug));
 
   const toggleCompare = (slug: string) => {
@@ -331,7 +331,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           ) : viewMode === "grid" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {filtered.map((p) => {
-                const inShortlist = shortlistSet.has(p.name);
+                const inShortlist = shortlistSet.has(getShortlistItemKey(p));
                 const inCompare = compareSlugs.includes(p.slug);
                 return (
                   <div
@@ -426,7 +426,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 </thead>
                 <tbody className="divide-y divide-[#E2E8F0]">
                   {filtered.map((p) => {
-                    const inShortlist = shortlistSet.has(p.name);
+                    const inShortlist = shortlistSet.has(getShortlistItemKey(p));
                     return (
                       <tr key={p.slug} className="hover:bg-[#F8FAFC]">
                         <td className="p-3 font-semibold text-[#0F172A]">

@@ -157,12 +157,19 @@ website_route_rules = [
 
 doc_events = {
 	"Item": {
+		"validate": "matcut_web.api.sync_engine.validate_item_matcut_fields",
 		"after_insert": "matcut_web.api.sync_engine.on_item_save",
 		"on_update": "matcut_web.api.sync_engine.on_item_save",
 		"on_trash": "matcut_web.api.sync_engine.on_item_trash",
+		"after_rename": "matcut_web.api.sync_engine.on_item_rename",
 	},
 	"Item Group": {
 		"on_update": "matcut_web.api.sync_engine.on_item_group_update",
+		"on_trash": "matcut_web.api.sync_engine.on_item_group_trash",
+		"after_rename": "matcut_web.api.sync_engine.on_item_group_rename",
+	},
+	"Matcut Product Category": {
+		"after_rename": "matcut_web.api.sync_engine.on_category_rename",
 	},
 	"Matcut Quote Request": {
 		"after_insert": "matcut_web.api.sync_engine.on_quote_request_insert",
@@ -171,6 +178,7 @@ doc_events = {
 		"after_insert": "matcut_web.api.sync_engine.on_any_doc_change",
 		"on_update": "matcut_web.api.sync_engine.on_any_doc_change",
 		"on_trash": "matcut_web.api.sync_engine.on_any_doc_change",
+		"after_rename": "matcut_web.api.sync_engine.on_any_doc_change",
 	},
 }
 

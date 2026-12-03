@@ -49,6 +49,7 @@
    "fieldtype": "Link",
    "label": "Item Code",
    "options": "Item",
+   "unique": 1,
    "in_list_view": 1
   },
   {

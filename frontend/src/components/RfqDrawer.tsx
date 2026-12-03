@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { X, Trash2, Upload, CheckCircle2, AlertCircle } from "lucide-react";
-import type { ShortlistItem } from "../types";
+import { getShortlistItemKey, type ShortlistItem } from "../types";
 import { generateIdempotencyKey, submitQuoteRequest } from "../api/client";
 
 interface RfqDrawerProps {
@@ -61,6 +61,8 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
         JSON.stringify(
           items.map((i) => ({
             product: i.product,
+            source_doctype: i.source_doctype || "Matcut Product",
+            source_name: i.source_name || i.product,
             item_code: i.item_code || "",
             product_title: i.product_title,
             quantity: i.quantity,
@@ -155,9 +157,11 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                   </div>
                 ) : (
                   <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-sm">
-                    {items.map((item) => (
+                    {items.map((item) => {
+                      const itemKey = getShortlistItemKey(item);
+                      return (
                       <div
-                        key={item.product}
+                        key={itemKey}
                         className="p-3 flex items-center justify-between gap-3"
                       >
                         <div className="min-w-0 flex-1">
@@ -177,7 +181,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                             value={item.quantity}
                             onChange={(e) =>
                               onUpdateQty(
-                                item.product,
+                                itemKey,
                                 Math.max(1, parseInt(e.target.value || "1", 10))
                               )
                             }
@@ -185,7 +189,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                           />
                           <button
                             type="button"
-                            onClick={() => onRemoveItem(item.product)}
+                            onClick={() => onRemoveItem(itemKey)}
                             className="p-1 text-slate-400 hover:text-red-600"
                             aria-label="Remove item"
                           >
@@ -193,7 +197,8 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                           </button>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>

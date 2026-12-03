@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { MessageSquarePlus } from "lucide-react";
 import { fetchBootstrap, fetchCatalog } from "./api/client";
-import type { CatalogProduct, ShortlistItem, SiteBootstrap } from "./types";
+import { getShortlistItemKey, type CatalogProduct, type ShortlistItem, type SiteBootstrap } from "./types";
 import { Header } from "./components/Header";
 import { HomePage } from "./components/HomePage";
 import { Footer } from "./components/Footer";
@@ -31,7 +31,14 @@ function AppShell() {
   const [shortlist, setShortlist] = useState<ShortlistItem[]>(() => {
     try {
       const saved = localStorage.getItem(SHORTLIST_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map((item: ShortlistItem) => ({
+        ...item,
+        source_doctype: item.source_doctype || "Matcut Product",
+        source_name: item.source_name || item.product,
+      }));
     } catch {
       return [];
     }
@@ -63,14 +70,17 @@ function AppShell() {
   }, []);
 
   const handleAddToShortlist = (product: CatalogProduct) => {
+    const targetKey = getShortlistItemKey(product);
     setShortlist((prev) => {
-      if (prev.some((i) => i.product === product.name)) {
+      if (prev.some((i) => getShortlistItemKey(i) === targetKey)) {
         return prev;
       }
       return [
         ...prev,
         {
           product: product.name,
+          source_doctype: product.source_doctype || "Matcut Product",
+          source_name: product.name,
           item_code: product.item_code,
           product_title: product.product_name,
           category_name: product.category_name,
@@ -81,14 +91,14 @@ function AppShell() {
     });
   };
 
-  const handleUpdateQty = (product: string, qty: number) => {
+  const handleUpdateQty = (itemKey: string, qty: number) => {
     setShortlist((prev) =>
-      prev.map((i) => (i.product === product ? { ...i, quantity: qty } : i))
+      prev.map((i) => (getShortlistItemKey(i) === itemKey ? { ...i, quantity: qty } : i))
     );
   };
 
-  const handleRemoveItem = (product: string) => {
-    setShortlist((prev) => prev.filter((i) => i.product !== product));
+  const handleRemoveItem = (itemKey: string) => {
+    setShortlist((prev) => prev.filter((i) => getShortlistItemKey(i) !== itemKey));
   };
 
   if (!bootstrap) {

@@ -7,6 +7,8 @@
  "engine": "InnoDB",
  "field_order": [
   "product",
+  "source_doctype",
+  "source_name",
   "item_code",
   "product_title",
   "quantity",
@@ -19,6 +21,18 @@
    "label": "Product",
    "options": "Matcut Product",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Data",
+   "label": "Source DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_name",
+   "fieldtype": "Data",
+   "label": "Source Name",
+   "read_only": 1
   },
   {
    "fieldname": "item_code",

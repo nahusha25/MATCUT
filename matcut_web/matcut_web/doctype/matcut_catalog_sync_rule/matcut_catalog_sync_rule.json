@@ -18,11 +18,20 @@
   "summary_field",
   "image_field",
   "datasheet_field",
+  "tool_material_field",
+  "min_dia_field",
+  "max_dia_field",
   "sec_specs",
   "specs_child_table",
   "specs_param_col",
   "specs_value_col",
-  "specs_unit_col"
+  "specs_unit_col",
+  "sec_extra_tables",
+  "industries_child_table",
+  "industries_col",
+  "gallery_child_table",
+  "gallery_image_col",
+  "gallery_caption_col"
  ],
  "fields": [
   {
@@ -95,6 +104,21 @@
    "label": "Datasheet Field"
   },
   {
+   "fieldname": "tool_material_field",
+   "fieldtype": "Data",
+   "label": "Tool Material Field"
+  },
+  {
+   "fieldname": "min_dia_field",
+   "fieldtype": "Data",
+   "label": "Min Diameter Field"
+  },
+  {
+   "fieldname": "max_dia_field",
+   "fieldtype": "Data",
+   "label": "Max Diameter Field"
+  },
+  {
    "fieldname": "sec_specs",
    "fieldtype": "Section Break",
    "label": "Dynamic Specs Child Table Mapping"
@@ -121,6 +145,39 @@
    "fieldtype": "Data",
    "label": "Specs Unit Column",
    "default": "unit"
+  },
+  {
+   "fieldname": "sec_extra_tables",
+   "fieldtype": "Section Break",
+   "label": "Dynamic Industries & Gallery Mapping"
+  },
+  {
+   "fieldname": "industries_child_table",
+   "fieldtype": "Data",
+   "label": "Industries Child Table"
+  },
+  {
+   "fieldname": "industries_col",
+   "fieldtype": "Data",
+   "label": "Industries Column",
+   "default": "industry"
+  },
+  {
+   "fieldname": "gallery_child_table",
+   "fieldtype": "Data",
+   "label": "Gallery Child Table"
+  },
+  {
+   "fieldname": "gallery_image_col",
+   "fieldtype": "Data",
+   "label": "Gallery Image Column",
+   "default": "image"
+  },
+  {
+   "fieldname": "gallery_caption_col",
+   "fieldtype": "Data",
+   "label": "Gallery Caption Column",
+   "default": "caption"
   }
  ],
  "index_web_pages_for_search": 0,

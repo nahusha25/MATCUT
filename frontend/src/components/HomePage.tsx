@@ -21,10 +21,11 @@ import {
   ShieldCheck,
   Layers,
 } from "lucide-react";
-import type {
-  CatalogProduct,
-  ShortlistItem,
-  SiteBootstrap,
+import {
+  getShortlistItemKey,
+  type CatalogProduct,
+  type ShortlistItem,
+  type SiteBootstrap,
 } from "../types";
 import { ClientMarquee } from "./ClientMarquee";
 
@@ -129,7 +130,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   const compareProducts = products.filter((p) => compareSlugs.includes(p.slug));
-  const shortlistSet = new Set(shortlist.map((s) => s.product));
+  const shortlistSet = new Set(shortlist.map((s) => getShortlistItemKey(s)));
 
   const primaryIndustries = industries.filter((i) => i.is_primary_sector === 1);
   const secondaryIndustries = industries.filter((i) => i.is_primary_sector !== 1);
@@ -480,7 +481,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {displayedProducts.map((p) => {
-              const inShortlist = shortlistSet.has(p.name);
+              const inShortlist = shortlistSet.has(getShortlistItemKey(p));
               const inCompare = compareSlugs.includes(p.slug);
               return (
                 <div

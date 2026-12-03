@@ -145,12 +145,25 @@ export interface SiteBootstrap {
 
 export interface ShortlistItem {
   product: string;
+  source_doctype?: string;
+  source_name?: string;
   item_code?: string;
   product_title: string;
   category_name?: string;
   primary_image?: string;
   quantity: number;
   notes?: string;
+}
+
+export function getShortlistItemKey(item: {
+  source_doctype?: string;
+  source_name?: string;
+  product?: string;
+  name?: string;
+}): string {
+  const dt = item.source_doctype || "Matcut Product";
+  const nm = item.source_name || item.name || item.product || "";
+  return `${dt}::${nm}`;
 }
 
 export interface ProductDetail extends CatalogProduct {

@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { fetchProductDetail } from "../api/client";
-import type { CatalogProduct, ProductDetail, ShortlistItem } from "../types";
+import { getShortlistItemKey, type CatalogProduct, type ProductDetail, type ShortlistItem } from "../types";
 
 interface ProductDetailPageProps {
   shortlist: ShortlistItem[];
@@ -67,7 +67,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     ...(detail.primary_image ? [{ image: detail.primary_image, caption: detail.product_name }] : []),
     ...(detail.gallery || []),
   ];
-  const inShortlist = shortlist.some((s) => s.product === detail.name);
+  const inShortlist = shortlist.some((s) => getShortlistItemKey(s) === getShortlistItemKey(detail));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
