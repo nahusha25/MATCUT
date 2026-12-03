@@ -13,6 +13,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { getShortlistItemKey, type CatalogProduct, type ShortlistItem, type SiteBootstrap } from "../types";
+import { SafeImage } from "../components/SafeImage";
 
 interface ProductsPageProps {
   bootstrap: SiteBootstrap;
@@ -87,7 +88,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           (p.item_code || "").toLowerCase().includes(q) ||
           (p.short_summary || "").toLowerCase().includes(q) ||
           (p.category_name || "").toLowerCase().includes(q) ||
-          (p.tool_material || "").toLowerCase().includes(q)
+          (p.tool_material || "").toLowerCase().includes(q) ||
+          (p.specs || []).some((s) =>
+            `${s.parameter} ${s.value}`.toLowerCase().includes(q)
+          )
       );
     }
 
@@ -342,15 +346,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                       to={`/products/${p.slug}`}
                       className="h-44 bg-white border-b border-[#E2E8F0] p-4 flex items-center justify-center relative"
                     >
-                      {p.primary_image ? (
-                        <img
-                          src={p.primary_image}
-                          alt={p.product_name}
-                          className="max-h-full max-w-full object-contain"
-                        />
-                      ) : (
-                        <Wrench className="w-8 h-8 text-slate-300" />
-                      )}
+                      <SafeImage
+                        src={p.primary_image}
+                        alt={p.product_name}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain"
+                        fallbackClassName="flex items-center justify-center text-slate-300"
+                      />
                       {p.tool_material && (
                         <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-[#1B365D] text-white rounded-sm">
                           {p.tool_material}

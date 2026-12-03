@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /desk
+Disallow: /app
+Disallow: /api
+Disallow: /private
+
+Sitemap: {{ sitemap_url }}

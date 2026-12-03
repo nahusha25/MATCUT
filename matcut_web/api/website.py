@@ -1,5 +1,6 @@
 from collections import Counter
 import frappe
+from frappe.utils import sanitize_html
 
 PUBLIC_SETTING_FIELDS = [
 	"company_name",
@@ -128,6 +129,7 @@ def get_site_bootstrap():
 			"service_name",
 			"slug",
 			"summary",
+			"full_description",
 			"primary_image",
 			"process_diagram_image",
 			"display_order",
@@ -136,6 +138,7 @@ def get_site_bootstrap():
 	)
 	services = []
 	for srv in services_raw:
+		srv["full_description"] = sanitize_html(srv.get("full_description") or "")
 		steps = frappe.get_all(
 			"Matcut Service Step",
 			filters={"parent": srv["name"], "parenttype": "Matcut Service"},
@@ -153,12 +156,15 @@ def get_site_bootstrap():
 			"industry_name",
 			"slug",
 			"summary",
+			"full_description",
 			"banner_image",
 			"is_primary_sector",
 			"display_order",
 		],
 		order_by="display_order asc",
 	)
+	for ind in industries:
+		ind["full_description"] = sanitize_html(ind.get("full_description") or "")
 
 	departments = frappe.get_all(
 		"Matcut Department",

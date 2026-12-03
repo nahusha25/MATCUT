@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { MessageSquarePlus } from "lucide-react";
+import { AlertCircle, MessageSquarePlus, RefreshCw } from "lucide-react";
 import { fetchBootstrap, fetchCatalog } from "./api/client";
 import { getShortlistItemKey, type CatalogProduct, type ShortlistItem, type SiteBootstrap } from "./types";
 import { Header } from "./components/Header";
@@ -14,6 +14,7 @@ import { InfrastructurePage } from "./pages/InfrastructurePage";
 import { ServicesPage } from "./pages/ServicesPage";
 import { IndustriesPage } from "./pages/IndustriesPage";
 import { AboutContactPage } from "./pages/AboutContactPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 const SHORTLIST_KEY = "matcut_rfq_shortlist_v1";
 
@@ -28,6 +29,7 @@ function ScrollToTop() {
 function AppShell() {
   const [bootstrap, setBootstrap] = useState<SiteBootstrap | null>(null);
   const [products, setProducts] = useState<CatalogProduct[]>([]);
+  const [loadError, setLoadError] = useState("");
   const [shortlist, setShortlist] = useState<ShortlistItem[]>(() => {
     try {
       const saved = localStorage.getItem(SHORTLIST_KEY);
@@ -58,16 +60,32 @@ function AppShell() {
     }
   }, [shortlist]);
 
-  useEffect(() => {
+  const loadPortalData = useCallback(() => {
+    setLoadError("");
     Promise.all([fetchBootstrap(), fetchCatalog()])
       .then(([boot, cat]) => {
         setBootstrap(boot);
         setProducts(cat.products);
+        // Silently drop deleted/unpublished items from saved shortlist
+        const validKeys = new Set(cat.products.map((p) => getShortlistItemKey(p)));
+        setShortlist((prev) => {
+          const next = prev.filter((item) => validKeys.has(getShortlistItemKey(item)));
+          return next.length === prev.length ? prev : next;
+        });
       })
       .catch((err) => {
         console.error("Failed to initialize MAT-CUT portal:", err);
+        setLoadError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load MAT-CUT SOLUTIONS catalogue. Please try again."
+        );
       });
   }, []);
+
+  useEffect(() => {
+    loadPortalData();
+  }, [loadPortalData]);
 
   const handleAddToShortlist = (product: CatalogProduct) => {
     const targetKey = getShortlistItemKey(product);
@@ -100,6 +118,30 @@ function AppShell() {
   const handleRemoveItem = (itemKey: string) => {
     setShortlist((prev) => prev.filter((i) => getShortlistItemKey(i) !== itemKey));
   };
+
+  if (loadError && !bootstrap) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F4F6F8] px-4">
+        <div className="max-w-md w-full bg-white border border-[#E2E8F0] rounded-sm p-6 text-center space-y-4 shadow-sm">
+          <div className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-red-50 text-red-600 border border-red-200">
+            <AlertCircle className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <h1 className="text-base font-bold text-[#0F172A]">Catalogue Unavailable</h1>
+            <p className="text-xs text-[#475569]">{loadError}</p>
+          </div>
+          <button
+            type="button"
+            onClick={loadPortalData}
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B365D] hover:bg-[#264385] text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Retry</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (!bootstrap) {
     return (
@@ -195,7 +237,7 @@ function AppShell() {
               />
             }
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
 

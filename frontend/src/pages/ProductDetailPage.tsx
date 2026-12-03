@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   ChevronRight,
@@ -7,9 +7,12 @@ import {
   FileText,
   Wrench,
   ShieldCheck,
+  RefreshCw,
 } from "lucide-react";
 import { fetchProductDetail } from "../api/client";
 import { getShortlistItemKey, type CatalogProduct, type ProductDetail, type ShortlistItem } from "../types";
+import { SafeImage } from "../components/SafeImage";
+import { useDocumentSeo } from "../utils/seo";
 
 interface ProductDetailPageProps {
   shortlist: ShortlistItem[];
@@ -28,7 +31,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  const loadDetail = useCallback(() => {
     if (!slug) return;
     setLoading(true);
     setError("");
@@ -37,9 +40,48 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         setDetail(res);
         setActiveImg(res.primary_image || res.gallery?.[0]?.image || "");
       })
-      .catch(() => setError("Product not found."))
+      .catch(() => {
+        setDetail(null);
+        setError("Product not found.");
+      })
       .finally(() => setLoading(false));
   }, [slug]);
+
+  useEffect(() => {
+    loadDetail();
+  }, [loadDetail]);
+
+  const jsonLd = useMemo(() => {
+    if (!detail) return null;
+    const data: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: detail.product_name,
+      description: detail.short_summary || detail.product_name,
+      category: detail.category_name,
+      brand: { "@type": "Brand", name: "MAT-CUT SOLUTIONS" },
+      url: `${window.location.origin}/products/${detail.slug}`,
+    };
+    if (detail.item_code) data.sku = detail.item_code;
+    if (detail.primary_image) {
+      data.image = new URL(detail.primary_image, window.location.origin).toString();
+    }
+    return data;
+  }, [detail]);
+
+  useDocumentSeo({
+    title: detail
+      ? `${detail.product_name} | MAT-CUT SOLUTIONS`
+      : error
+        ? "Product Not Found | MAT-CUT SOLUTIONS"
+        : "Loading Tool Specifications | MAT-CUT SOLUTIONS",
+    description: detail?.short_summary || undefined,
+    canonicalPath: detail ? `/products/${detail.slug}` : undefined,
+    ogType: detail ? "product" : "website",
+    ogImage: detail?.primary_image,
+    noindex: Boolean(!loading && (error || !detail)),
+    jsonLd,
+  });
 
   if (loading) {
     return (
@@ -53,12 +95,22 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 text-center space-y-3">
         <p className="text-base font-bold text-[#0F172A]">{error || "Product not found."}</p>
-        <Link
-          to="/products"
-          className="inline-block px-4 py-2 bg-[#1B365D] text-white text-xs font-semibold uppercase rounded-sm"
-        >
-          Back to Catalogue
-        </Link>
+        <div className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={loadDetail}
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-[#CBD5E1] hover:border-[#1B365D] text-[#0F172A] text-xs font-semibold uppercase rounded-sm"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Retry</span>
+          </button>
+          <Link
+            to="/products"
+            className="inline-block px-4 py-2 bg-[#1B365D] text-white text-xs font-semibold uppercase rounded-sm"
+          >
+            Back to Catalogue
+          </Link>
+        </div>
       </div>
     );
   }
@@ -91,15 +143,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         {/* Left Image Gallery */}
         <div className="lg:col-span-5 space-y-3">
           <div className="bg-white border border-[#E2E8F0] rounded-sm h-80 sm:h-96 p-6 flex items-center justify-center">
-            {activeImg ? (
-              <img
-                src={activeImg}
-                alt={detail.product_name}
-                className="max-h-full max-w-full object-contain"
-              />
-            ) : (
-              <Wrench className="w-12 h-12 text-slate-300" />
-            )}
+            <SafeImage
+              src={activeImg}
+              alt={detail.product_name}
+              loading="eager"
+              className="max-h-full max-w-full object-contain"
+              fallbackClassName="flex items-center justify-center text-slate-300"
+            />
           </div>
           {allImages.length > 1 && (
             <div className="flex items-center gap-2 overflow-x-auto">
@@ -112,7 +162,13 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     activeImg === img.image ? "border-[#1B365D] ring-1 ring-[#1B365D]" : "border-[#E2E8F0]"
                   }`}
                 >
-                  <img src={img.image} alt="" className="w-full h-full object-contain" />
+                  <SafeImage
+                    src={img.image}
+                    alt={`${detail.product_name} view ${i + 1}`}
+                    loading="lazy"
+                    className="w-full h-full object-contain"
+                    fallbackClassName="flex items-center justify-center text-slate-300 w-full h-full"
+                  />
                 </button>
               ))}
             </div>

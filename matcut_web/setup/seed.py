@@ -7,7 +7,7 @@ from matcut_web.setup.extract_media import extract_pdf_media
 from matcut_web.setup.fetch_client_logos import LOCAL_LOGOS_DIR, fetch_and_sync_logos
 
 
-def _ensure_item_group(name: str, publish: int = 1, order: int = 0) -> str:
+def _ensure_item_group(name: str, publish: int = 1, order: int = 0, overwrite: bool = False) -> str:
 	parent_group = "All Item Groups"
 	if not frappe.db.exists("Item Group", parent_group):
 		parent_group = frappe.db.get_value("Item Group", {"is_group": 1}, "name") or "All Item Groups"
@@ -20,12 +20,13 @@ def _ensure_item_group(name: str, publish: int = 1, order: int = 0) -> str:
 		doc.matcut_publish_category = publish
 		doc.matcut_category_order = order
 		doc.insert(ignore_permissions=True)
-	else:
+		return doc.name
+	if overwrite:
 		doc = frappe.get_doc("Item Group", name)
 		doc.matcut_publish_category = publish
 		doc.matcut_category_order = order
 		doc.save(ignore_permissions=True)
-	return doc.name
+	return name
 
 
 def _ensure_uom(uom: str = "Nos") -> str:
@@ -36,50 +37,55 @@ def _ensure_uom(uom: str = "Nos") -> str:
 	return uom
 
 
-def _seed_website_settings():
+def _seed_website_settings(overwrite: bool = False):
 	ws = frappe.get_single("Matcut Website Settings")
-	ws.company_name = "MAT-CUT SOLUTIONS"
-	ws.former_name = "SV Tools"
-	ws.founded_year = 2006
-	ws.rebranded_year = 2021
-	ws.tagline = "Precision Cutting Tools, Special Gauges, Jigs & Fixtures — ISO 9001:2015 Certified"
-	ws.about_intro = (
-		"<p>Founded in 2006 under the name <strong>SV Tools</strong> and rebranded as "
-		"<strong>MAT-CUT SOLUTIONS</strong> in 2021, we are an ISO 9001:2015 certified precision "
-		"cutting tool, special gauge, and fixture manufacturer serving over 2,600 industrial "
-		"customers across 23+ Indian states.</p>"
-		"<p>With approximately 20 Cr INR invested in plant installation, building infrastructure, "
-		"and all-new CNC machinery across our 1,750 sq.mtr (28,500 sq.ft RCC) facility, we deliver "
-		"high-accuracy PCD, Solid Carbide, HSS, CBN, and brazed tooling backed by a full "
-		"quality-check metrology lab.</p>"
-	)
-	ws.quality_guarantee_text = (
-		"All services and products provided are always sold as advertised, backed by technical support."
-	)
-	ws.iso_certification_label = "ISO 9001:2015 Certified Standardized Management System"
-	ws.brand_logo = "/files/matcut_media/matcut_logo.png"
-	ws.plant_investment_text = "Approx. 20 Cr INR"
-	ws.construction_area_sqmtr = "1,750 sq.mtr"
-	ws.rcc_area_sqft = "28,500 sq.ft"
+	defaults = {
+		"company_name": "MAT-CUT SOLUTIONS",
+		"former_name": "SV Tools",
+		"founded_year": 2006,
+		"rebranded_year": 2021,
+		"tagline": "Precision Cutting Tools, Special Gauges, Jigs & Fixtures — ISO 9001:2015 Certified",
+		"about_intro": (
+			"<p>Founded in 2006 under the name <strong>SV Tools</strong> and rebranded as "
+			"<strong>MAT-CUT SOLUTIONS</strong> in 2021, we are an ISO 9001:2015 certified precision "
+			"cutting tool, special gauge, and fixture manufacturer serving over 2,600 industrial "
+			"customers across 23+ Indian states.</p>"
+			"<p>With approximately 20 Cr INR invested in plant installation, building infrastructure, "
+			"and all-new CNC machinery across our 1,750 sq.mtr (28,500 sq.ft RCC) facility, we deliver "
+			"high-accuracy PCD, Solid Carbide, HSS, CBN, and brazed tooling backed by a full "
+			"quality-check metrology lab.</p>"
+		),
+		"quality_guarantee_text": (
+			"All services and products provided are always sold as advertised, backed by technical support."
+		),
+		"iso_certification_label": "ISO 9001:2015 Certified Standardized Management System",
+		"brand_logo": "/files/matcut_media/matcut_logo.png",
+		"plant_investment_text": "Approx. 20 Cr INR",
+		"construction_area_sqmtr": "1,750 sq.mtr",
+		"rcc_area_sqft": "28,500 sq.ft",
+		"footer_tagline": "Precision Cutting Tooling & Engineering Solutions Since 2006",
+		"seo_title": "MAT-CUT SOLUTIONS | Precision PCD, Solid Carbide, HSS, CBN Cutting Tools & Gauges",
+		"seo_description": (
+			"ISO 9001:2015 certified manufacturer of PCD, Solid Carbide, HSS, CBN cutting tools, "
+			"tool holders, special gauges, jigs & fixtures."
+		),
+	}
+	changed = False
+	for k, v in defaults.items():
+		if overwrite or not ws.get(k):
+			ws.set(k, v)
+			changed = True
 
-	# Intentionally leave contact fields blank until populated in Desk
-	ws.contact_phone = ""
-	ws.whatsapp_number = ""
-	ws.contact_email = ""
-	ws.factory_address = ""
-	ws.working_hours = ""
-	ws.google_maps_embed_url = ""
+	if overwrite:
+		for cfield in ("contact_phone", "whatsapp_number", "contact_email", "factory_address", "working_hours", "google_maps_embed_url"):
+			ws.set(cfield, "")
+		changed = True
 
-	ws.footer_tagline = "Precision Cutting Tooling & Engineering Solutions Since 2006"
-	ws.seo_title = "MAT-CUT SOLUTIONS | Precision PCD, Solid Carbide, HSS, CBN Cutting Tools & Gauges"
-	ws.seo_description = (
-		"ISO 9001:2015 certified manufacturer of PCD, Solid Carbide, HSS, CBN cutting tools, "
-		"tool holders, special gauges, jigs & fixtures."
-	)
-	ws.save(ignore_permissions=True)
+	if changed:
+		ws.save(ignore_permissions=True)
 
 
-def _seed_hero_banners():
+def _seed_hero_banners(overwrite: bool = False):
 	banners = [
 		{
 			"slide_title": "Engineered for Micron-Level Precision.",
@@ -120,12 +126,14 @@ def _seed_hero_banners():
 	]
 	for b in banners:
 		existing = frappe.db.get_value("Matcut Hero Banner", {"slide_title": b["slide_title"]}, "name")
+		if existing and not overwrite:
+			continue
 		doc = frappe.get_doc("Matcut Hero Banner", existing) if existing else frappe.new_doc("Matcut Hero Banner")
 		doc.update(b)
 		doc.save(ignore_permissions=True)
 
 
-def _seed_highlights():
+def _seed_highlights(overwrite: bool = False):
 	highlights = [
 		("Year Founded", "2006", "As SV Tools (Rebranded 2021)", "Milestone", "Calendar", 1, 1),
 		("Products", "~1,000", "Precision Tooling SKUs", "Metric", "Wrench", 2, 1),
@@ -137,6 +145,8 @@ def _seed_highlights():
 	]
 	for label, val, sub, htype, icon, order, pub in highlights:
 		existing = frappe.db.get_value("Matcut Company Highlight", {"label": label}, "name")
+		if existing and not overwrite:
+			continue
 		doc = (
 			frappe.get_doc("Matcut Company Highlight", existing)
 			if existing
@@ -154,7 +164,7 @@ def _seed_highlights():
 		doc.save(ignore_permissions=True)
 
 
-def _seed_industries() -> dict[str, str]:
+def _seed_industries(overwrite: bool = False) -> dict[str, str]:
 	industries = [
 		("Automotive Industry", 1, 1, "Precision PCD, CBN, and Solid Carbide tooling for powertrain, braking, and chassis components."),
 		("Defence Sector", 1, 2, "High-reliability custom cutting tools and gauges for defence manufacturing."),
@@ -169,6 +179,9 @@ def _seed_industries() -> dict[str, str]:
 	out = {}
 	for name, is_primary, order, summary in industries:
 		slug = slugify(name)
+		if frappe.db.exists("Matcut Industry", slug) and not overwrite:
+			out[name] = slug
+			continue
 		doc = (
 			frappe.get_doc("Matcut Industry", slug)
 			if frappe.db.exists("Matcut Industry", slug)
@@ -187,7 +200,7 @@ def _seed_industries() -> dict[str, str]:
 	return out
 
 
-def _seed_categories() -> dict[str, str]:
+def _seed_categories(overwrite: bool = False) -> dict[str, str]:
 	categories = [
 		("PCD - Poly-Crystalline Diamond", "Custom Profiles", "High-wear PCD reamers, inserts, endmills, drills, and VSR-Bite tools.", "/files/matcut_media/p06_img01_431x431.jpeg", 1),
 		("Solid Carbide", "Min Dia 0.1 to Max 25 mm", "Precision solid carbide drills, endmills, dovetail and T-slot cutters.", "/files/matcut_media/p07_img01_883x542.jpeg", 2),
@@ -200,8 +213,11 @@ def _seed_categories() -> dict[str, str]:
 	]
 	out = {}
 	for name, dia_label, desc, img, order in categories:
-		ig_name = _ensure_item_group(name, publish=1, order=order)
+		ig_name = _ensure_item_group(name, publish=1, order=order, overwrite=overwrite)
 		slug = slugify(name)
+		if frappe.db.exists("Matcut Product Category", slug) and not overwrite:
+			out[name] = slug
+			continue
 		doc = (
 			frappe.get_doc("Matcut Product Category", slug)
 			if frappe.db.exists("Matcut Product Category", slug)
@@ -222,7 +238,7 @@ def _seed_categories() -> dict[str, str]:
 	return out
 
 
-def _seed_products(cats: dict[str, str], inds: dict[str, str]):
+def _seed_products(cats: dict[str, str], inds: dict[str, str], overwrite: bool = False):
 	uom = _ensure_uom("Nos")
 	auto_ind = inds["Automotive Industry"]
 	aero_ind = inds["Aerospace Industry"]
@@ -341,6 +357,8 @@ def _seed_products(cats: dict[str, str], inds: dict[str, str]):
 
 	for code, name, cat_name, material, min_d, max_d, img, featured, summary, specs, ind_list in products:
 		cat_docname = cats[cat_name]
+		if frappe.db.exists("Item", code) and not overwrite:
+			continue
 		if not frappe.db.exists("Item", code):
 			item = frappe.new_doc("Item")
 			item.item_code = code
@@ -384,7 +402,7 @@ def _seed_products(cats: dict[str, str], inds: dict[str, str]):
 			)
 
 
-def _seed_services():
+def _seed_services(overwrite: bool = False):
 	services = [
 		{
 			"service_name": "Re-lapping",
@@ -428,6 +446,8 @@ def _seed_services():
 	]
 	for s in services:
 		slug = s["slug"]
+		if frappe.db.exists("Matcut Service", slug) and not overwrite:
+			continue
 		doc = (
 			frappe.get_doc("Matcut Service", slug)
 			if frappe.db.exists("Matcut Service", slug)
@@ -446,7 +466,7 @@ def _seed_services():
 		doc.save(ignore_permissions=True)
 
 
-def _seed_departments_and_machines():
+def _seed_departments_and_machines(overwrite: bool = False):
 	depts = [
 		("PCD Department", "6 Machines", "/files/matcut_media/p18_img01_640x731.jpeg", 1,
 		 "Wire-cut EDM, surface, cylindrical, and precision PCD/CBN tool grinding infrastructure."),
@@ -462,6 +482,9 @@ def _seed_departments_and_machines():
 	dept_map = {}
 	for name, cnt, img, order, summary in depts:
 		slug = slugify(name)
+		if frappe.db.exists("Matcut Department", slug) and not overwrite:
+			dept_map[name] = slug
+			continue
 		doc = (
 			frappe.get_doc("Matcut Department", slug)
 			if frappe.db.exists("Matcut Department", slug)
@@ -567,6 +590,8 @@ def _seed_departments_and_machines():
 
 	for m_name, dept, make, model, origin, qty, serial, app, photo, order, specs in machines:
 		existing = frappe.db.get_value("Matcut Machine", {"machine_name": m_name}, "name")
+		if existing and not overwrite:
+			continue
 		doc = frappe.get_doc("Matcut Machine", existing) if existing else frappe.new_doc("Matcut Machine")
 		doc.update({
 			"machine_name": m_name,
@@ -606,7 +631,7 @@ def _ensure_client_logos() -> dict[str, str]:
 	return {row["client_name"]: row["file_url"] for row in rows}
 
 
-def _seed_clients(inds: dict[str, str]):
+def _seed_clients(inds: dict[str, str], overwrite: bool = False):
 	logo_map = _ensure_client_logos()
 	clients = [
 		("HL Mando", "Automotive Industry"),
@@ -622,6 +647,8 @@ def _seed_clients(inds: dict[str, str]):
 		("Titan Aerospace", "Aerospace Industry"),
 	]
 	for idx, (name, ind_name) in enumerate(clients, start=1):
+		if frappe.db.exists("Matcut Client", name) and not overwrite:
+			continue
 		doc = (
 			frappe.get_doc("Matcut Client", name)
 			if frappe.db.exists("Matcut Client", name)
@@ -637,8 +664,9 @@ def _seed_clients(inds: dict[str, str]):
 		doc.save(ignore_permissions=True)
 
 
-def run():
-	"""Idempotent seed script for MAT-CUT SOLUTIONS (Gate 2)."""
+def run(overwrite: int = 0):
+	"""Idempotent seed script for MAT-CUT SOLUTIONS (non-destructive by default)."""
+	is_overwrite = bool(frappe.utils.cint(overwrite))
 	media_dir = frappe.get_site_path("public", "files", "matcut_media")
 	media_res = extract_pdf_media(out_dir=media_dir)
 	hero_src = os.path.join(os.path.dirname(LOCAL_LOGOS_DIR), "hero_tools_studio.jpg")
@@ -651,19 +679,25 @@ def run():
 		for fname in os.listdir(machines_src):
 			shutil.copy2(os.path.join(machines_src, fname), os.path.join(machines_dst, fname))
 
-	_seed_website_settings()
-	_seed_hero_banners()
-	_seed_highlights()
-	inds = _seed_industries()
-	cats = _seed_categories()
-	_seed_products(cats, inds)
-	_seed_services()
-	_seed_departments_and_machines()
-	_seed_clients(inds)
+	_seed_website_settings(overwrite=is_overwrite)
+	_seed_hero_banners(overwrite=is_overwrite)
+	_seed_highlights(overwrite=is_overwrite)
+	inds = _seed_industries(overwrite=is_overwrite)
+	cats = _seed_categories(overwrite=is_overwrite)
+	_seed_products(cats, inds, overwrite=is_overwrite)
+	_seed_services(overwrite=is_overwrite)
+	_seed_departments_and_machines(overwrite=is_overwrite)
+	_seed_clients(inds, overwrite=is_overwrite)
 
 	clear_catalog_cache()
 	frappe.db.commit()
 	return {
 		"status": "ok",
+		"overwrite": is_overwrite,
 		"extracted_images": media_res["count"],
 	}
+
+
+def seed_all(overwrite: int = 0):
+	"""Alias for run(overwrite=...)."""
+	return run(overwrite=overwrite)

@@ -61,6 +61,12 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                     {ind.summary}
                   </p>
                 )}
+                {ind.full_description && (
+                  <div
+                    className="mt-1.5 prose prose-xs max-w-none text-[#475569] leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: ind.full_description }}
+                  />
+                )}
 
                 {matchedTools.length > 0 && (
                   <div className="mt-4 pt-3 border-t border-[#E2E8F0]">

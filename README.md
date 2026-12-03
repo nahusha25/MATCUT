@@ -45,15 +45,31 @@ If you add a new custom product DocType in the future:
 
 ## Developer Quick Commands
 ```bash
-# Migrate DocTypes & fixtures
-cd ~/frappe-bench && bench --site matcut.localhost migrate
+# Fresh app install on a new ERPNext v16 site
+cd ~/frappe-bench
+bench get-app https://github.com/<your-org>/matcut_web.git
+bench --site <your-site> install-app matcut_web
+bench --site <your-site> migrate
 
-# Re-run idempotent seed & PDF media extraction
-cd ~/frappe-bench && bench --site matcut.localhost execute matcut_web.setup.seed.run
+# Non-destructive initial seed (safe to re-run; pass overwrite=1 only to reset defaults)
+bench --site matcut.localhost execute matcut_web.setup.seed.run
+# bench --site matcut.localhost execute matcut_web.setup.seed.run --kwargs "{'overwrite': 1}"
 
 # Build React + Vite frontend
 cd ~/frappe-bench/apps/matcut_web/frontend && npm run build
 
-# Clear Frappe & Redis cache
-cd ~/frappe-bench && bench --site matcut.localhost clear-cache
+# Migrate DocTypes & clear Frappe/Redis cache
+cd ~/frappe-bench && bench --site matcut.localhost migrate && bench --site matcut.localhost clear-cache
+
+# Run automated security & sync test suite
+cd ~/frappe-bench && bench --site matcut.localhost run-tests --app matcut_web
+
+# Reconcile ERPNext Item <-> Matcut Product drift (dry_run=1 first, then dry_run=0)
+cd ~/frappe-bench && bench --site matcut.localhost execute matcut_web.api.sync_engine.reconcile_catalog --kwargs "{'dry_run': 1}"
+cd ~/frappe-bench && bench --site matcut.localhost execute matcut_web.api.sync_engine.reconcile_catalog --kwargs "{'dry_run': 0}"
 ```
+
+## Frappe Cloud Deployment Notes
+- `matcut_web` declares `required_apps = ["erpnext"]` in `hooks.py` and targets Python `>=3.14` / Frappe v16.
+- Commit the compiled `matcut_web/public/frontend/` assets (via `npm run build` inside `frontend/`) before pushing to your deployment branch so Frappe Cloud serves the latest bundle immediately after `bench migrate`.
+- After deploying to a fresh site, run `bench --site <site> execute matcut_web.setup.seed.run` once to populate initial website records and media.

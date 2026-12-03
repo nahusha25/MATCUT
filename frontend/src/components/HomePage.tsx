@@ -28,6 +28,7 @@ import {
   type SiteBootstrap,
 } from "../types";
 import { ClientMarquee } from "./ClientMarquee";
+import { SafeImage } from "./SafeImage";
 
 interface HomePageProps {
   bootstrap: SiteBootstrap;
@@ -226,10 +227,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="bg-[#0F1620] border border-white/15 rounded-md shadow-2xl overflow-hidden">
                 <div className="relative h-64 sm:h-72 bg-[#0F1620] flex items-center justify-center overflow-hidden">
                   {activeBanner.background_image && (
-                    <img
+                    <SafeImage
                       src={activeBanner.background_image}
                       alt={activeBanner.slide_title}
+                      loading="eager"
                       className="w-full h-full object-cover object-right contrast-110 brightness-90"
+                      fallbackClassName="w-full h-full flex items-center justify-center text-slate-600 bg-[#0F1620]"
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F1620]/80 via-transparent to-transparent pointer-events-none" />
@@ -492,15 +495,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                     to={`/products/${p.slug}`}
                     className="h-44 bg-[#F8FAFC] border-b border-[#D8E0EA] p-4 flex items-center justify-center relative"
                   >
-                    {p.primary_image ? (
-                      <img
-                        src={p.primary_image}
-                        alt={p.product_name}
-                        className="max-h-full max-w-full object-contain"
-                      />
-                    ) : (
-                      <Wrench className="w-8 h-8 text-slate-300" />
-                    )}
+                    <SafeImage
+                      src={p.primary_image}
+                      alt={p.product_name}
+                      loading="lazy"
+                      className="max-h-full max-w-full object-contain"
+                      fallbackClassName="flex items-center justify-center text-slate-300"
+                    />
                     {p.tool_material && (
                       <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-[#161D27] text-[#F5C542] rounded-sm">
                         {p.tool_material}

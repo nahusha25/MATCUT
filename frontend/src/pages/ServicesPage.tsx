@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, Wrench } from "lucide-react";
 import type { SiteBootstrap } from "../types";
+import { SafeImage } from "../components/SafeImage";
 
 interface ServicesPageProps {
   bootstrap: SiteBootstrap;
@@ -39,20 +40,20 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             className="bg-white border border-[#E2E8F0] rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
           >
             <div className="lg:col-span-5 bg-[#F8FAFC] border-b lg:border-b-0 lg:border-r border-[#E2E8F0] p-6 flex flex-col items-center justify-center gap-4">
-              {srv.primary_image ? (
-                <img
-                  src={srv.primary_image}
-                  alt={srv.service_name}
-                  className="max-h-52 object-contain"
-                />
-              ) : (
-                <Wrench className="w-10 h-10 text-slate-300" />
-              )}
+              <SafeImage
+                src={srv.primary_image}
+                alt={srv.service_name}
+                loading="lazy"
+                className="max-h-52 object-contain"
+                fallbackClassName="flex items-center justify-center text-slate-300 h-32"
+              />
               {srv.process_diagram_image && srv.process_diagram_image !== srv.primary_image && (
-                <img
+                <SafeImage
                   src={srv.process_diagram_image}
                   alt={`${srv.service_name} process`}
+                  loading="lazy"
                   className="max-h-40 object-contain border border-[#E2E8F0] bg-white p-2 rounded-sm"
+                  fallbackClassName="hidden"
                 />
               )}
             </div>
@@ -66,6 +67,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   <p className="mt-2 text-sm text-[#475569] leading-relaxed">
                     {srv.summary}
                   </p>
+                )}
+                {srv.full_description && (
+                  <div
+                    className="mt-2 prose prose-sm max-w-none text-[#475569] leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: srv.full_description }}
+                  />
                 )}
 
                 {srv.steps && srv.steps.length > 0 && (

@@ -7,6 +7,24 @@
     {% if seo_description %}
     <meta name="description" content="{{ seo_description | e }}" />
     {% endif %}
+    {% if robots_meta %}
+    <meta name="robots" content="{{ robots_meta | e }}" />
+    {% endif %}
+    {% if canonical_url %}
+    <link rel="canonical" href="{{ canonical_url | e }}" />
+    <meta property="og:url" content="{{ canonical_url | e }}" />
+    {% endif %}
+    <meta property="og:title" content="{{ seo_title | e }}" />
+    {% if seo_description %}
+    <meta property="og:description" content="{{ seo_description | e }}" />
+    {% endif %}
+    <meta property="og:type" content="{{ og_type | e }}" />
+    {% if og_image %}
+    <meta property="og:image" content="{{ og_image | e }}" />
+    {% endif %}
+    {% if json_ld_str %}
+    <script type="application/ld+json">{{ json_ld_str }}</script>
+    {% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

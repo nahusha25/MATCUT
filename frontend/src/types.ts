@@ -98,6 +98,7 @@ export interface MatcutService {
   service_name: string;
   slug: string;
   summary?: string;
+  full_description?: string;
   primary_image?: string;
   process_diagram_image?: string;
   display_order: number;
@@ -109,6 +110,7 @@ export interface MatcutIndustry {
   industry_name: string;
   slug: string;
   summary?: string;
+  full_description?: string;
   banner_image?: string;
   is_primary_sector: number;
   display_order: number;
