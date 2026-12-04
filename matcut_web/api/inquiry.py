@@ -34,7 +34,7 @@ ALLOWED_REQUEST_TYPES = {
 	"Service Inquiry",
 }
 
-PHONE_PATTERN = re.compile(r"^[0-9+\-\s().]{7,30}$")
+PHONE_PATTERN = re.compile(r"^\d{10}$")
 IDEMPOTENCY_KEY_PATTERN = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
 FORBIDDEN_MAGIC_PREFIXES = (
@@ -250,7 +250,7 @@ def submit_quote_request(
 			frappe.throw("Please provide a valid email address.", frappe.ValidationError)
 
 	if phone and not PHONE_PATTERN.match(phone):
-		frappe.throw("Please provide a valid phone number.", frappe.ValidationError)
+		frappe.throw("Phone number must be exactly 10 digits.", frappe.ValidationError)
 
 	company_name = (company_name or "").strip()
 	city_state = (city_state or "").strip()

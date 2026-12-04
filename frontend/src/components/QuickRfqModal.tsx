@@ -43,6 +43,10 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (phone && !/^\d{10}$/.test(phone)) {
+      setError("Phone number must be exactly 10 digits.");
+      return;
+    }
     setSubmitting(true);
     try {
       const fd = new FormData();
@@ -191,8 +195,13 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                   </label>
                   <input
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]{10}"
+                    title="Enter a valid 10-digit phone number"
+                    placeholder="10-digit mobile number"
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                     className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>

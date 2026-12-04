@@ -111,6 +111,15 @@ class TestMatcutWebSecurityAndSync(FrappeTestCase):
 				email="not-an-email",
 			)
 
+		# Phone must be exact 10 digits when provided
+		for bad_phone in ("123456789", "12345678901", "+919876543210"):
+			with self.assertRaises(frappe.ValidationError):
+				inquiry_mod.submit_quote_request(
+					contact_name="Bad Phone",
+					request_type="Contact an Engineer",
+					phone=bad_phone,
+				)
+
 		# Fake PDF rejected
 		with self.assertRaises(frappe.ValidationError):
 			inquiry_mod._validate_uploaded_file("evil.pdf", b"<script>alert(1)</script>")
