@@ -102,14 +102,14 @@ def _resolve_category(item_doc) -> str | None:
 
 
 def validate_item_matcut_fields(doc, method=None):
-	"""Validate MAT-CUT diameter fields on ERPNext Item."""
+	"""Validate MATCUT diameter fields on ERPNext Item."""
 	min_d = flt(doc.get("matcut_min_dia"))
 	max_d = flt(doc.get("matcut_max_dia"))
 	if min_d < 0 or max_d < 0:
-		frappe.throw(_("MAT-CUT diameter values cannot be negative."), frappe.ValidationError)
+		frappe.throw(_("MATCUT diameter values cannot be negative."), frappe.ValidationError)
 	if min_d > 0 and max_d > 0 and min_d > max_d:
 		frappe.throw(
-			_("MAT-CUT Min Dia ({0} mm) cannot exceed Max Dia ({1} mm).").format(min_d, max_d),
+			_("MATCUT Min Dia ({0} mm) cannot exceed Max Dia ({1} mm).").format(min_d, max_d),
 			frappe.ValidationError,
 		)
 
@@ -354,7 +354,7 @@ def create_lead_for_quote_request(doc):
 
 	# Build structured inquiry summary with all guest text HTML-escaped
 	lines = [
-		f"<b>MAT-CUT Website Inquiry ({escape_html(doc.request_type or '')})</b>",
+		f"<b>MATCUT Website Inquiry ({escape_html(doc.request_type or '')})</b>",
 		f"<b>Quote Request:</b> {escape_html(doc.name or '')}",
 	]
 	if doc.city_state:

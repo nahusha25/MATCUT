@@ -1,7 +1,7 @@
 app_name = "matcut_web"
 app_title = "Matcut Web"
-app_publisher = "MAT-CUT SOLUTIONS"
-app_description = "Custom ERPNext B2B website and product catalogue for MAT-CUT SOLUTIONS"
+app_publisher = "MATCUT SOLUTIONS"
+app_description = "Custom ERPNext B2B website and product catalogue for MATCUT SOLUTIONS"
 app_email = "info@matcut.com"
 app_license = "mit"
 

@@ -46,7 +46,7 @@
    "fieldname": "company_name",
    "fieldtype": "Data",
    "label": "Company Name",
-   "default": "MAT-CUT SOLUTIONS"
+   "default": "MATCUT SOLUTIONS"
   },
   {
    "fieldname": "former_name",

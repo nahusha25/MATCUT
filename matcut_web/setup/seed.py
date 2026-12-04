@@ -40,14 +40,14 @@ def _ensure_uom(uom: str = "Nos") -> str:
 def _seed_website_settings(overwrite: bool = False):
 	ws = frappe.get_single("Matcut Website Settings")
 	defaults = {
-		"company_name": "MAT-CUT SOLUTIONS",
+		"company_name": "MATCUT SOLUTIONS",
 		"former_name": "SV Tools",
 		"founded_year": 2006,
 		"rebranded_year": 2021,
 		"tagline": "Precision Cutting Tools, Special Gauges, Jigs & Fixtures — ISO 9001:2015 Certified",
 		"about_intro": (
 			"<p>Founded in 2006 under the name <strong>SV Tools</strong> and rebranded as "
-			"<strong>MAT-CUT SOLUTIONS</strong> in 2021, we are an ISO 9001:2015 certified precision "
+			"<strong>MATCUT SOLUTIONS</strong> in 2021, we are an ISO 9001:2015 certified precision "
 			"cutting tool, special gauge, and fixture manufacturer serving over 2,600 industrial "
 			"customers across 23+ Indian states.</p>"
 			"<p>With approximately 20 Cr INR invested in plant installation, building infrastructure, "
@@ -64,7 +64,7 @@ def _seed_website_settings(overwrite: bool = False):
 		"construction_area_sqmtr": "1,750 sq.mtr",
 		"rcc_area_sqft": "28,500 sq.ft",
 		"footer_tagline": "Precision Cutting Tooling & Engineering Solutions Since 2006",
-		"seo_title": "MAT-CUT SOLUTIONS | Precision PCD, Solid Carbide, HSS, CBN Cutting Tools & Gauges",
+		"seo_title": "MATCUT SOLUTIONS | Precision PCD, Solid Carbide, HSS, CBN Cutting Tools & Gauges",
 		"seo_description": (
 			"ISO 9001:2015 certified manufacturer of PCD, Solid Carbide, HSS, CBN cutting tools, "
 			"tool holders, special gauges, jigs & fixtures."
@@ -90,7 +90,7 @@ def _seed_hero_banners(overwrite: bool = False):
 		{
 			"slide_title": "Engineered for Micron-Level Precision.",
 			"eyebrow_label": "ISO 9001:2015 CERTIFIED • EST. 2006",
-			"subtitle": "From SV Tools (2006) to MAT-CUT SOLUTIONS—we manufacture PCD, Solid Carbide (Φ0.1–25 mm), HSS, CBN, Tool Holders, Special Gauges & Fixtures backed by a ₹20 Cr CNC facility.",
+			"subtitle": "From SV Tools (2006) to MATCUT SOLUTIONS—we manufacture PCD, Solid Carbide (Φ0.1–25 mm), HSS, CBN, Tool Holders, Special Gauges & Fixtures backed by a ₹20 Cr CNC facility.",
 			"cta_primary_label": "Explore 8 Product Lines",
 			"cta_primary_route": "/products",
 			"cta_secondary_label": "Request Technical Quote",
@@ -669,7 +669,7 @@ def _seed_clients(inds: dict[str, str], overwrite: bool = False):
 
 
 def run(overwrite: int = 0):
-	"""Idempotent seed script for MAT-CUT SOLUTIONS (non-destructive by default)."""
+	"""Idempotent seed script for MATCUT SOLUTIONS (non-destructive by default)."""
 	is_overwrite = bool(frappe.utils.cint(overwrite))
 	media_dir = frappe.get_site_path("public", "files", "matcut_media")
 	media_res = extract_pdf_media(out_dir=media_dir)

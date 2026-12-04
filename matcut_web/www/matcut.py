@@ -48,7 +48,7 @@ def get_context(context):
 	assets = _get_vite_assets()
 	bootstrap = get_site_bootstrap()
 	settings = bootstrap.get("settings") or {}
-	company_name = settings.get("company_name") or "MAT-CUT SOLUTIONS"
+	company_name = settings.get("company_name") or "MATCUT SOLUTIONS"
 
 	req = getattr(frappe, "request", None)
 	req_path = (getattr(req, "path", None) or "/").strip()

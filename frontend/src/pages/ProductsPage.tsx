@@ -124,7 +124,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       <div className="mb-6 pb-4 border-b border-[#E2E8F0] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-widest text-[#264385]">
-            MAT-CUT Engineering Catalogue
+            MATCUT Engineering Catalogue
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight mt-1">
             Precision Cutting Tools, Gauges & Fixtures

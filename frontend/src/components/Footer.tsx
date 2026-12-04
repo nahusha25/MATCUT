@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({
             </li>
             <li>
               <Link to="/about" className="hover:text-white transition-colors">
-                About MAT-CUT SOLUTIONS
+                About MATCUT SOLUTIONS
               </Link>
             </li>
             <li>

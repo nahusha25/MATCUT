@@ -5,7 +5,7 @@ import { useDocumentSeo } from "../utils/seo";
 
 export const NotFoundPage: React.FC = () => {
   useDocumentSeo({
-    title: "Page Not Found | MAT-CUT SOLUTIONS",
+    title: "Page Not Found | MATCUT SOLUTIONS",
     description: "The requested page could not be found.",
     noindex: true,
   });

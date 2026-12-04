@@ -59,7 +59,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
       name: detail.product_name,
       description: detail.short_summary || detail.product_name,
       category: detail.category_name,
-      brand: { "@type": "Brand", name: "MAT-CUT SOLUTIONS" },
+      brand: { "@type": "Brand", name: "MATCUT SOLUTIONS" },
       url: `${window.location.origin}/products/${detail.slug}`,
     };
     if (detail.item_code) data.sku = detail.item_code;
@@ -71,10 +71,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   useDocumentSeo({
     title: detail
-      ? `${detail.product_name} | MAT-CUT SOLUTIONS`
+      ? `${detail.product_name} | MATCUT SOLUTIONS`
       : error
-        ? "Product Not Found | MAT-CUT SOLUTIONS"
-        : "Loading Tool Specifications | MAT-CUT SOLUTIONS",
+        ? "Product Not Found | MATCUT SOLUTIONS"
+        : "Loading Tool Specifications | MATCUT SOLUTIONS",
     description: detail?.short_summary || undefined,
     canonicalPath: detail ? `/products/${detail.slug}` : undefined,
     ogType: detail ? "product" : "website",

@@ -95,7 +95,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
               RFQ Shortlist ({items.length})
             </h2>
             <p className="text-[11px] text-slate-300">
-              Submit batch tooling inquiry directly to MAT-CUT Engineering
+              Submit batch tooling inquiry directly to MATCUT Engineering
             </p>
           </div>
           <button

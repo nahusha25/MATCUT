@@ -177,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({
             )}
             <div className="leading-none">
               <div className="text-base font-extrabold tracking-tight text-[#1E3A6E] whitespace-nowrap">
-                MAT-CUT
+                MATCUT
               </div>
               <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#475569] mt-0.5 whitespace-nowrap">
                 SOLUTIONS

@@ -74,11 +74,11 @@ function AppShell() {
         });
       })
       .catch((err) => {
-        console.error("Failed to initialize MAT-CUT portal:", err);
+        console.error("Failed to initialize MATCUT portal:", err);
         setLoadError(
           err instanceof Error
             ? err.message
-            : "Unable to load MAT-CUT SOLUTIONS catalogue. Please try again."
+            : "Unable to load MATCUT SOLUTIONS catalogue. Please try again."
         );
       });
   }, []);
@@ -146,7 +146,7 @@ function AppShell() {
   if (!bootstrap) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F4F6F8] text-[#1B365D] text-sm font-semibold">
-        Loading MAT-CUT SOLUTIONS Catalogue...
+        Loading MATCUT SOLUTIONS Catalogue...
       </div>
     );
   }

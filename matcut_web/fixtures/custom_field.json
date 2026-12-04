@@ -5,7 +5,7 @@
   "fieldname": "matcut_section_break",
   "fieldtype": "Tab Break",
   "insert_after": "prices_html",
-  "label": "MAT-CUT Website",
+  "label": "MATCUT Website",
   "module": "Matcut Web",
   "name": "Item-matcut_section_break"
  },
@@ -15,7 +15,7 @@
   "fieldname": "matcut_publish",
   "fieldtype": "Check",
   "insert_after": "matcut_section_break",
-  "label": "Publish on MAT-CUT Website",
+  "label": "Publish on MATCUT Website",
   "module": "Matcut Web",
   "name": "Item-matcut_publish"
  },
@@ -25,7 +25,7 @@
   "fieldname": "matcut_category",
   "fieldtype": "Link",
   "insert_after": "matcut_publish",
-  "label": "MAT-CUT Category",
+  "label": "MATCUT Category",
   "module": "Matcut Web",
   "name": "Item-matcut_category",
   "options": "Matcut Product Category"
@@ -88,7 +88,7 @@
   "fieldname": "matcut_section_break",
   "fieldtype": "Section Break",
   "insert_after": "is_group",
-  "label": "MAT-CUT Website",
+  "label": "MATCUT Website",
   "module": "Matcut Web",
   "name": "Item Group-matcut_section_break"
  },
@@ -98,7 +98,7 @@
   "fieldname": "matcut_publish_category",
   "fieldtype": "Check",
   "insert_after": "matcut_section_break",
-  "label": "Publish Category on MAT-CUT Website",
+  "label": "Publish Category on MATCUT Website",
   "module": "Matcut Web",
   "name": "Item Group-matcut_publish_category"
  },

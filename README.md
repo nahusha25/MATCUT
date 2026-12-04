@@ -1,12 +1,12 @@
-# MAT-CUT SOLUTIONS (`matcut_web`)
+# MATCUT SOLUTIONS (`matcut_web`)
 
-Custom Frappe v16 + ERPNext B2B website, dynamic product catalogue, and RFQ portal for **MAT-CUT SOLUTIONS** (`matcut.localhost`).
+Custom Frappe v16 + ERPNext B2B website, dynamic product catalogue, and RFQ portal for **MATCUT SOLUTIONS** (`matcut.localhost`).
 
 ---
 
 ## Client Staff Handoff Guide (ERPNext Desk)
 
-All website content is managed from the **MAT-CUT Website** workspace in ERPNext Desk (`/desk/mat-cut-website`) with zero code changes required.
+All website content is managed from the **MATCUT Website** workspace in ERPNext Desk (`/desk/mat-cut-website`) with zero code changes required.
 
 ### 1. Updating Contact Details, Address & Google Maps
 1. Open **Matcut Website Settings** (`/desk/matcut-website-settings`).
@@ -20,14 +20,14 @@ All website content is managed from the **MAT-CUT Website** workspace in ERPNext
 
 ### 3. Adding New Cutting Tools via ERPNext `Item` (Auto-Sync)
 1. Open **Item** (`/desk/item`) and create or edit an item.
-2. Under the **MAT-CUT Website** section:
-   - Check **Publish on MAT-CUT Website** (`matcut_publish`).
-   - Select **MAT-CUT Category**, **Min Diameter (mm)**, **Max Diameter (mm)**, and optional **Datasheet PDF**.
+2. Under the **MATCUT Website** section:
+   - Check **Publish on MATCUT Website** (`matcut_publish`).
+   - Select **MATCUT Category**, **Min Diameter (mm)**, **Max Diameter (mm)**, and optional **Datasheet PDF**.
    - Add key-value rows to **Technical Specifications** (`parameter`, `value`, `unit`, `sort_order`) and **Target Industries**.
 3. Save the **Item** — `matcut_web` automatically upserts the linked **Matcut Product** and clears the catalog cache immediately. Unchecking `matcut_publish` unpublishes it from the website.
 
 ### 4. Managing Machines, Services & Client Logos
-Use the **MAT-CUT Website** workspace cards:
+Use the **MATCUT Website** workspace cards:
 - **Hero Banners** (`Matcut Hero Banner`): Update homepage slider copy, images, and CTAs.
 - **Product Categories** (`Matcut Product Category`): Manage the 8 tooling categories and banner images.
 - **Machines & QC Lab** (`Matcut Department` & `Matcut Machine`): Add or update plant machinery, quantities, photos, and technical specs.

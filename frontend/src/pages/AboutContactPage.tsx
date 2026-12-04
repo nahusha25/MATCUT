@@ -132,7 +132,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             {settings.quality_guarantee_text && (
               <div className="bg-[#161D27] text-white rounded-sm p-5 border border-slate-800">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#F5C542]">
-                  MAT-CUT Quality Guarantee
+                  MATCUT Quality Guarantee
                 </div>
                 <p className="text-sm mt-1 text-slate-200">
                   {settings.quality_guarantee_text}
@@ -271,7 +271,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                 <div className="pt-2">
                   <iframe
                     src={settings.google_maps_embed_url}
-                    title="MAT-CUT Factory Location"
+                    title="MATCUT Factory Location"
                     className="w-full h-52 border border-[#D8E0EA] rounded-sm"
                     loading="lazy"
                   />

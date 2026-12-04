@@ -40,7 +40,7 @@ def extract_pdf_media(pdf_path: str = PDF_PATH, out_dir: str = DEFAULT_MEDIA_DIR
 	seen_xrefs = set()
 	extracted = []
 
-	# Render crisp 300-DPI MAT-CUT SOLUTIONS emblem logo (blue M+T mark + lavender triangle + text) from Page 2
+	# Render crisp 300-DPI MATCUT SOLUTIONS emblem logo (blue M+T mark + lavender triangle + text) from Page 2
 	logo_clip = pymupdf.Rect(884, 434, 952, 526)
 	dpi_scale = 300 / 72
 	logo_pix = doc[1].get_pixmap(clip=logo_clip, matrix=pymupdf.Matrix(dpi_scale, dpi_scale), alpha=False)
