@@ -213,11 +213,15 @@ def _seed_categories(overwrite: bool = False) -> dict[str, str]:
 	]
 	out = {}
 	for name, dia_label, desc, img, order in categories:
-		ig_name = _ensure_item_group(name, publish=1, order=order, overwrite=overwrite)
 		slug = slugify(name)
-		if frappe.db.exists("Matcut Product Category", slug) and not overwrite:
-			out[name] = slug
-			continue
+		cat_existed_before = bool(frappe.db.exists("Matcut Product Category", slug))
+		ig_name = _ensure_item_group(name, publish=1, order=order, overwrite=overwrite)
+		if cat_existed_before and not overwrite:
+			# Backfill banner_image / metadata if missing on an auto-created category
+			existing_banner = frappe.db.get_value("Matcut Product Category", slug, "banner_image")
+			if existing_banner:
+				out[name] = slug
+				continue
 		doc = (
 			frappe.get_doc("Matcut Product Category", slug)
 			if frappe.db.exists("Matcut Product Category", slug)
@@ -570,16 +574,16 @@ def _seed_departments_and_machines(overwrite: bool = False):
 		("DynaScan Horizontal Profile Projector", "Quality Check Lab", "DynaScan", "Horizontal", "India", 1, "",
 		 "Optical horizontal profile inspection.", "/files/matcut_media/p29_img01_960x1280.jpeg", 18, []),
 		("Nikon Profile Projector", "Quality Check Lab", "Nikon", "Profile Projector", "Japan", 1, "",
-		 "Precision optical profile measurement.", "/files/matcut_media/p29_img02_728x960.jpeg", 19, []),
+		 "Precision optical profile measurement.", "", 19, []),
 		("Nikon E-Max", "Quality Check Lab", "Nikon", "E-Max", "Japan", 1, "",
-		 "Optical measurement system.", "/files/matcut_media/p29_img01_960x1280.jpeg", 20, []),
+		 "Optical measurement system.", "/files/matcut_media/p29_img03_697x709.jpeg", 20, []),
 		("Nikon Measuring Microscope", "Quality Check Lab", "Nikon", "Measuring Microscope", "Japan", 1, "",
 		 "High-magnification cutting edge inspection.", "/files/matcut_media/p30_img01_690x960.jpeg", 21, []),
 		("Keyence Optical Micrometer Suite", "Quality Check Lab", "Keyence", "LS-7601 / LS-7070M / LS-C3A / LS-C3AM / LS-H1W CCD", "Japan", 1, "",
-		 "High-speed optical laser micrometer suite.", "/files/matcut_media/p29_img01_960x1280.jpeg", 22,
+		 "High-speed optical laser micrometer suite.", "", 22,
 		 [("Models", "LS-7601, LS-7070M, LS-C3A, LS-C3AM, LS-H1W CCD", "", 1)]),
 		("Angel Fibre Laser Marking Machine", "Quality Check Lab", "Angel Machines", "Fibre Laser", "India", 1, "",
-		 "Permanent precision tool marking & traceability.", "/files/matcut_media/p29_img03_697x709.jpeg", 23, []),
+		 "Permanent precision tool marking & traceability.", "/files/matcut_media/p29_img02_728x960.jpeg", 23, []),
 		("Dial & Carbide Slip Gauge Set", "Quality Check Lab", "Standard", "Slip Gauge Set", "", 1, "",
 		 "Dimensional verification.", "/files/matcut_media/machines/slip_gauge_set.jpg", 24, []),
 		("Bench Center", "Quality Check Lab", "Standard", "Bench Center", "", 1, "",
