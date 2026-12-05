@@ -92,7 +92,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/50">
-      <div className="w-full max-w-lg bg-[#EBE4D5] h-full flex flex-col border-l border-[#E2E8F0] shadow-xl">
+      <div className="w-full max-w-lg bg-white h-full flex flex-col border-l border-[#E2E8F0] shadow-xl">
         <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-[#161D27] text-white">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider">

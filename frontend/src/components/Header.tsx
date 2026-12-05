@@ -101,7 +101,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#EBE4D5] shadow-sm">
+    <header className="sticky top-0 z-40 bg-white shadow-sm">
       {/* Tier 0: Slim Dark Utility Bar */}
       <div className="bg-[#161D27] text-slate-300 text-xs border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between gap-4">
@@ -189,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden md:block flex-1 max-w-2xl relative" ref={searchRef}>
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-stretch border border-[#CBD5E1] focus-within:border-[#1E3A6E] rounded-sm overflow-hidden bg-[#EBE4D5]"
+              className="flex items-stretch border border-[#CBD5E1] focus-within:border-[#1E3A6E] rounded-sm overflow-hidden bg-white"
             >
               <div className="flex items-center pl-3 text-[#475569]">
                 <Search className="w-4 h-4 shrink-0" />
@@ -224,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({
             </form>
 
             {searchDropdownOpen && searchQuery.trim() && (
-              <div className="absolute left-0 right-0 top-full mt-1 bg-[#EBE4D5] border border-[#D8E0EA] shadow-xl rounded-sm z-50 max-h-80 overflow-y-auto divide-y divide-[#D8E0EA]">
+              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#D8E0EA] shadow-xl rounded-sm z-50 max-h-80 overflow-y-auto divide-y divide-[#D8E0EA]">
                 {searching ? (
                   <div className="py-4 text-center text-xs text-[#475569]">
                     Searching catalogue...
@@ -242,13 +242,13 @@ export const Header: React.FC<HeaderProps> = ({
                         setSearchDropdownOpen(false);
                         navigate(`/products/${p.slug}`);
                       }}
-                      className="w-full py-2.5 px-3 flex items-center gap-3 text-left hover:bg-[#EBE4D5] transition-colors"
+                      className="w-full py-2.5 px-3 flex items-center gap-3 text-left hover:bg-white transition-colors"
                     >
                       {p.primary_image && (
                         <img
                           src={p.primary_image}
                           alt={p.product_name}
-                          className="w-10 h-10 object-contain bg-[#EBE4D5] border border-[#D8E0EA] rounded-sm shrink-0"
+                          className="w-10 h-10 object-contain bg-white border border-[#D8E0EA] rounded-sm shrink-0"
                         />
                       )}
                       <div className="min-w-0 flex-1">
@@ -278,7 +278,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenShortlist}
-                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-md text-xs font-semibold text-[#111827] hover:bg-[#EBE4D5] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-md text-xs font-semibold text-[#111827] hover:bg-white transition-colors whitespace-nowrap shrink-0"
               >
                 <ClipboardList className="w-4 h-4 text-[#1E3A6E] shrink-0" />
                 <span className="hidden sm:inline">Shortlist</span>
@@ -338,7 +338,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {megaOpen && (
                 <div className="absolute left-0 top-full pt-0.5 w-[640px] z-50">
-                  <div className="bg-[#EBE4D5] border border-[#D8E0EA] shadow-xl rounded-sm p-4">
+                  <div className="bg-white border border-[#D8E0EA] shadow-xl rounded-sm p-4">
                     <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#D8E0EA]">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
                         Tooling &amp; Engineering Categories ({categories.length})
@@ -358,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({
                           key={cat.name}
                           to={`/products?category=${encodeURIComponent(cat.slug)}`}
                           onClick={() => setMegaOpen(false)}
-                          className="flex items-start justify-between gap-3 p-2.5 text-left rounded-sm border border-transparent hover:border-[#D8E0EA] hover:bg-[#EBE4D5] transition-colors"
+                          className="flex items-start justify-between gap-3 p-2.5 text-left rounded-sm border border-transparent hover:border-[#D8E0EA] hover:bg-white transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-sm font-semibold text-[#111827] truncate">
@@ -370,7 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                               </div>
                             )}
                           </div>
-                          <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-[#EBE4D5] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
+                          <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-white border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
                             {cat.product_count}
                           </span>
                         </Link>

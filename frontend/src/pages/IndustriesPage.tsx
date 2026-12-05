@@ -43,14 +43,14 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
           return (
             <div
               key={ind.slug}
-              className="bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm p-5 flex flex-col justify-between space-y-4"
+              className="bg-white border border-[#E2E8F0] rounded-sm p-5 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="p-2 bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm text-[#1B365D]">
+                  <div className="p-2 bg-white border border-[#E2E8F0] rounded-sm text-[#1B365D]">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-[#EBE4D5] border border-[#E2E8F0] text-[#264385] rounded-sm">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-white border border-[#E2E8F0] text-[#264385] rounded-sm">
                     {ind.is_primary_sector === 1 ? "Primary Sector" : "Specialty Capability"}
                   </span>
                 </div>
@@ -78,7 +78,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                         <Link
                           key={t.slug}
                           to={`/products/${t.slug}`}
-                          className="text-[11px] px-2 py-0.5 bg-[#EBE4D5] border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm text-[#0F172A]"
+                          className="text-[11px] px-2 py-0.5 bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm text-[#0F172A]"
                         >
                           {t.product_name}
                         </Link>

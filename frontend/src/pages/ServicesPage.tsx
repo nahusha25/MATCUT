@@ -37,9 +37,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         {bootstrap.services.map((srv) => (
           <section
             key={srv.slug}
-            className="bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+            className="bg-white border border-[#E2E8F0] rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
           >
-            <div className="lg:col-span-5 bg-[#EBE4D5] border-b lg:border-b-0 lg:border-r border-[#E2E8F0] p-6 flex flex-col items-center justify-center gap-4">
+            <div className="lg:col-span-5 bg-white border-b lg:border-b-0 lg:border-r border-[#E2E8F0] p-6 flex flex-col items-center justify-center gap-4">
               <SafeImage
                 src={srv.primary_image}
                 alt={srv.service_name}
@@ -52,7 +52,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   src={srv.process_diagram_image}
                   alt={`${srv.service_name} process`}
                   loading="lazy"
-                  className="max-h-40 object-contain border border-[#E2E8F0] bg-[#EBE4D5] p-2 rounded-sm"
+                  className="max-h-40 object-contain border border-[#E2E8F0] bg-white p-2 rounded-sm"
                   fallbackClassName="hidden"
                 />
               )}
@@ -84,7 +84,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       {srv.steps.map((st) => (
                         <div
                           key={st.step_no}
-                          className="p-3.5 bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm flex items-start gap-3"
+                          className="p-3.5 bg-white border border-[#E2E8F0] rounded-sm flex items-start gap-3"
                         >
                           <span className="inline-flex items-center justify-center w-6 h-6 bg-[#1B365D] text-white font-mono text-xs font-bold rounded-sm shrink-0 tabular-nums">
                             {st.step_no}
