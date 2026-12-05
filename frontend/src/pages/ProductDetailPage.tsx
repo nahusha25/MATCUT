@@ -179,7 +179,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         <div className="lg:col-span-7 space-y-5">
           <div className="bg-white border border-[#E2E8F0] rounded-sm p-6 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider bg-white border border-[#E2E8F0] text-[#264385] rounded-sm">
+              <span className="px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider bg-[#F4F6F8] border border-[#E2E8F0] text-[#264385] rounded-sm">
                 {detail.category_name}
               </span>
               {detail.tool_material && (
@@ -204,7 +204,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
               {(detail.min_diameter_mm || detail.max_diameter_mm) ? (
-                <div className="p-3 bg-white border border-[#E2E8F0] rounded-sm">
+                <div className="p-3 bg-[#F4F6F8] border border-[#E2E8F0] rounded-sm">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
                     Diameter Range
                   </div>
@@ -214,7 +214,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 </div>
               ) : null}
               {detail.moq && (
-                <div className="p-3 bg-white border border-[#E2E8F0] rounded-sm">
+                <div className="p-3 bg-[#F4F6F8] border border-[#E2E8F0] rounded-sm">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
                     MOQ
                   </div>
@@ -224,7 +224,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 </div>
               )}
               {detail.lead_time && (
-                <div className="p-3 bg-white border border-[#E2E8F0] rounded-sm">
+                <div className="p-3 bg-[#F4F6F8] border border-[#E2E8F0] rounded-sm">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-[#475569]">
                     Lead Time
                   </div>
@@ -249,7 +249,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider border rounded-sm transition-colors ${
                   inShortlist
                     ? "bg-emerald-700 text-white border-emerald-700"
-                    : "bg-white text-[#1B365D] border-[#1B365D] hover:bg-white"
+                    : "bg-white text-[#1B365D] border-[#1B365D] hover:bg-[#F4F6F8]"
                 }`}
               >
                 {inShortlist ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -272,14 +272,14 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           {/* Technical Specs Table */}
           {detail.specs && detail.specs.length > 0 && (
             <div className="bg-white border border-[#E2E8F0] rounded-sm overflow-hidden">
-              <div className="px-5 py-3 bg-white border-b border-[#E2E8F0] text-xs font-bold uppercase tracking-wider text-[#1B365D]">
+              <div className="px-5 py-3 bg-[#F4F6F8] border-b border-[#E2E8F0] text-xs font-bold uppercase tracking-wider text-[#1B365D]">
                 Technical Specifications
               </div>
               <table className="w-full text-xs border-collapse">
                 <tbody className="divide-y divide-[#E2E8F0]">
                   {detail.specs.map((s, idx) => (
                     <tr key={idx}>
-                      <td className="p-3 font-medium text-[#475569] w-1/2 bg-white">
+                      <td className="p-3 font-medium text-[#475569] w-1/2 bg-[#F8FAFC]">
                         {s.parameter}
                       </td>
                       <td className="p-3 font-mono font-semibold text-[#0F172A] tabular-nums">
@@ -304,7 +304,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   <Link
                     key={ind}
                     to={`/products?industry=${encodeURIComponent(ind)}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm text-xs font-medium text-[#0F172A]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#F4F6F8] border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm text-xs font-medium text-[#0F172A]"
                   >
                     <ShieldCheck className="w-3.5 h-3.5 text-[#1B365D]" />
                     <span className="capitalize">{ind.replace(/-/g, " ")}</span>

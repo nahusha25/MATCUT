@@ -164,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Tier 1: Main Brand, Prominent B2B Search & RFQ Actions */}
-      <div className="bg-[#EBE4D5] border-b border-[#D8E0EA]">
+      <div className="bg-white border-b border-[#D8E0EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Left: Emblem + Stacked Brand */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
@@ -189,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden md:block flex-1 max-w-2xl relative" ref={searchRef}>
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-stretch border border-[#CBD5E1] focus-within:border-[#1E3A6E] rounded-sm overflow-hidden bg-white"
+              className="flex items-stretch border border-[#CBD5E1] focus-within:border-[#1E3A6E] rounded-sm overflow-hidden bg-[#F8FAFC]"
             >
               <div className="flex items-center pl-3 text-[#475569]">
                 <Search className="w-4 h-4 shrink-0" />
@@ -242,7 +242,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setSearchDropdownOpen(false);
                         navigate(`/products/${p.slug}`);
                       }}
-                      className="w-full py-2.5 px-3 flex items-center gap-3 text-left hover:bg-white transition-colors"
+                      className="w-full py-2.5 px-3 flex items-center gap-3 text-left hover:bg-[#F3F5F8] transition-colors"
                     >
                       {p.primary_image && (
                         <img
@@ -278,7 +278,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={onOpenShortlist}
-                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-md text-xs font-semibold text-[#111827] hover:bg-white transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-md text-xs font-semibold text-[#111827] hover:bg-[#F3F5F8] transition-colors whitespace-nowrap shrink-0"
               >
                 <ClipboardList className="w-4 h-4 text-[#1E3A6E] shrink-0" />
                 <span className="hidden sm:inline">Shortlist</span>
@@ -309,7 +309,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Tier 2: Dedicated Navigation Bar */}
-      <div className="hidden lg:block bg-[#EBE4D5] border-b border-[#D8E0EA]">
+      <div className="hidden lg:block bg-white border-b border-[#D8E0EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
           <nav className="flex items-center gap-6">
             <Link to="/" className={navLinkClass("/")}>
@@ -358,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({
                           key={cat.name}
                           to={`/products?category=${encodeURIComponent(cat.slug)}`}
                           onClick={() => setMegaOpen(false)}
-                          className="flex items-start justify-between gap-3 p-2.5 text-left rounded-sm border border-transparent hover:border-[#D8E0EA] hover:bg-white transition-colors"
+                          className="flex items-start justify-between gap-3 p-2.5 text-left rounded-sm border border-transparent hover:border-[#D8E0EA] hover:bg-[#F3F5F8] transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-sm font-semibold text-[#111827] truncate">
@@ -370,7 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                               </div>
                             )}
                           </div>
-                          <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-white border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
+                          <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-[#F3F5F8] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
                             {cat.product_count}
                           </span>
                         </Link>
@@ -403,7 +403,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-b border-[#D8E0EA] bg-[#EBE4D5] px-4 py-3 space-y-2.5">
+        <div className="lg:hidden border-b border-[#D8E0EA] bg-white px-4 py-3 space-y-2.5">
           <form onSubmit={handleSearchSubmit} className="flex gap-1.5">
             <input
               type="text"
