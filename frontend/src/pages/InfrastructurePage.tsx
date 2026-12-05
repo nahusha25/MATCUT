@@ -73,7 +73,7 @@ export const InfrastructurePage: React.FC = () => {
       </section>
 
       {/* Department Tabs */}
-      <div className="bg-[#F5F1E9] border-b border-[#D8E0EA] sticky top-[136px] z-30">
+      <div className="bg-[#EBE4D5] border-b border-[#D8E0EA] sticky top-[136px] z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-nowrap sm:flex-wrap overflow-x-auto items-center gap-2">
           <button
             type="button"
@@ -81,7 +81,7 @@ export const InfrastructurePage: React.FC = () => {
             className={`shrink-0 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${
               activeDept === "all"
                 ? "bg-[#1B365D] text-white border-[#1B365D]"
-                : "bg-[#F5F1E9] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
+                : "bg-[#EBE4D5] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
             }`}
           >
             All Departments ({data.total_machines})
@@ -94,7 +94,7 @@ export const InfrastructurePage: React.FC = () => {
               className={`shrink-0 px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
                 activeDept === dept.slug
                   ? "bg-[#1B365D] text-white border-[#1B365D]"
-                  : "bg-[#F5F1E9] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
+                  : "bg-[#EBE4D5] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
               }`}
             >
               {dept.department_name} ({dept.machines.length})
@@ -123,7 +123,7 @@ export const InfrastructurePage: React.FC = () => {
             </div>
 
             {dept.machines.length === 0 ? (
-              <div className="bg-[#F5F1E9] border border-[#E2E8F0] rounded-sm p-6 text-xs text-[#475569] flex items-center gap-3">
+              <div className="bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm p-6 text-xs text-[#475569] flex items-center gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#1B365D] shrink-0" />
                 <span>{dept.summary}</span>
               </div>
@@ -132,7 +132,7 @@ export const InfrastructurePage: React.FC = () => {
                 {dept.machines.map((m) => (
                   <div
                     key={m.name}
-                    className="bg-[#F5F1E9] border border-[#E2E8F0] rounded-sm overflow-hidden flex flex-col sm:flex-row"
+                    className="bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm overflow-hidden flex flex-col sm:flex-row"
                   >
                     <div className="sm:w-48 h-48 sm:h-auto bg-slate-100 border-b sm:border-b-0 sm:border-r border-[#E2E8F0] shrink-0 flex items-center justify-center">
                       {m.photo ? (

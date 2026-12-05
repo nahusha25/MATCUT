@@ -87,7 +87,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-      <div className="w-full max-w-lg bg-[#F5F1E9] border border-[#E2E8F0] rounded-sm shadow-xl overflow-hidden">
+      <div className="w-full max-w-lg bg-[#EBE4D5] border border-[#E2E8F0] rounded-sm shadow-xl overflow-hidden">
         <div className="px-5 py-4 bg-[#161D27] text-white flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider">
