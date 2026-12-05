@@ -127,7 +127,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <main>
       {/* 1. HIGH-IMPACT ASYMMETRIC SPLIT HERO */}
-      <section className="relative overflow-hidden border-b border-[#b8bec5] bg-[#eceef1]">
+      <section className="relative overflow-hidden border-b border-[#b8bec5] bg-[#E4ECF5]">
         {/* Diagonal Navy Block */}
         <div
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] bg-[#1c4e80] lg:block"
@@ -340,7 +340,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 5. FEATURED PRECISION CUTTING TOOLS */}
-      <section className="py-12 sm:py-14 bg-white border-b border-[#D8E0EA]">
+      <section className="py-12 sm:py-14 bg-[#E4ECF5] border-b border-[#D8E0EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#D8E0EA]">
             <div>
@@ -661,7 +661,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 8. INDUSTRIES SERVED GRID */}
-      <section className="py-12 sm:py-14 bg-white">
+      <section className="py-12 sm:py-14 bg-[#E4ECF5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#D8E0EA]">
             <div>
@@ -689,9 +689,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Link
                 key={ind.slug}
                 to={`/products?industry=${encodeURIComponent(ind.slug)}`}
-                className="bg-[#E4ECF5] border border-[#D8E0EA] hover:border-[#1E3A6E] hover:bg-white rounded-sm p-4 flex items-start gap-3 transition-colors"
+                className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-sm p-4 flex items-start gap-3 transition-colors"
               >
-                <div className="p-2 bg-white border border-[#D8E0EA] rounded-sm text-[#1E3A6E] shrink-0">
+                <div className="p-2 bg-[#E4ECF5] border border-[#D8E0EA] rounded-sm text-[#1E3A6E] shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -700,7 +700,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {ind.industry_name}
                     </h3>
                     {ind.is_primary_sector === 1 && (
-                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-white border border-[#D8E0EA] text-[#1E3A6E] rounded-sm">
+                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm">
                         Primary
                       </span>
                     )}
