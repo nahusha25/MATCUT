@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div>
           <div className="flex items-center gap-3 mb-4">
             {settings.brand_logo && (
-              <div className="bg-white p-1.5 rounded-sm">
+              <div className="bg-white p-1.5 rounded-lg">
                 <img
                   src={settings.brand_logo}
                   alt={settings.company_name}
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
             {settings.footer_tagline ||
               "Precision Cutting Tooling & Engineering Solutions."}
           </p>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-[#161D27] border border-slate-700 rounded-sm text-xs text-slate-100">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-[#161D27] border border-slate-700 rounded-lg text-xs text-slate-100">
             <ShieldCheck className="w-4 h-4 text-[#F5C542] shrink-0" />
             <span>{settings.iso_certification_label || "ISO 9001:2015 Certified"}</span>
           </div>
@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenQuickRfq("Product RFQ")}
-                className="inline-flex items-center px-3.5 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors"
+                className="inline-flex items-center px-3.5 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
               >
                 Submit Technical RFQ
               </button>

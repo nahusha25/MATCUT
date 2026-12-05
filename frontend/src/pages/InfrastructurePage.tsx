@@ -50,19 +50,19 @@ export const InfrastructurePage: React.FC = () => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 max-w-2xl">
-            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-sm">
+            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-lg">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">Plant Investment</div>
               <div className="text-base font-bold font-mono text-[#F5C542] tabular-nums mt-0.5">
                 {data.plant_summary.plant_investment_text || "Approx. 20 Cr INR"}
               </div>
             </div>
-            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-sm">
+            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-lg">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">Construction Area</div>
               <div className="text-base font-bold font-mono tabular-nums mt-0.5">
                 {data.plant_summary.construction_area_sqmtr || "1,750 sq.mtr"}
               </div>
             </div>
-            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-sm">
+            <div className="p-3.5 bg-[#0F1620] border border-white/15 rounded-lg">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">RCC Facility</div>
               <div className="text-base font-bold font-mono tabular-nums mt-0.5">
                 {data.plant_summary.rcc_area_sqft || "28,500 sq.ft"}
@@ -78,7 +78,7 @@ export const InfrastructurePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setSearchParams({})}
-            className={`shrink-0 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${
+            className={`shrink-0 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
               activeDept === "all"
                 ? "bg-[#1B365D] text-white border-[#1B365D]"
                 : "bg-[#E4ECF5] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
@@ -91,7 +91,7 @@ export const InfrastructurePage: React.FC = () => {
               key={dept.slug}
               type="button"
               onClick={() => setSearchParams({ dept: dept.slug })}
-              className={`shrink-0 px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors ${
+              className={`shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                 activeDept === dept.slug
                   ? "bg-[#1B365D] text-white border-[#1B365D]"
                   : "bg-white text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
@@ -123,7 +123,7 @@ export const InfrastructurePage: React.FC = () => {
             </div>
 
             {dept.machines.length === 0 ? (
-              <div className="bg-white border border-[#E2E8F0] rounded-sm p-6 text-xs text-[#475569] flex items-center gap-3">
+              <div className="bg-white border border-[#E2E8F0] rounded-xl p-6 text-xs text-[#475569] flex items-center gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#1B365D] shrink-0" />
                 <span>{dept.summary}</span>
               </div>
@@ -132,7 +132,7 @@ export const InfrastructurePage: React.FC = () => {
                 {dept.machines.map((m) => (
                   <div
                     key={m.name}
-                    className="bg-white border border-[#E2E8F0] rounded-sm overflow-hidden flex flex-col sm:flex-row"
+                    className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col sm:flex-row"
                   >
                     <div className="sm:w-48 h-48 sm:h-auto bg-slate-100 border-b sm:border-b-0 sm:border-r border-[#E2E8F0] shrink-0 flex items-center justify-center">
                       {m.photo ? (
@@ -151,7 +151,7 @@ export const InfrastructurePage: React.FC = () => {
                           {m.machine_name}
                         </h3>
                         {m.quantity > 1 && (
-                          <span className="shrink-0 px-1.5 py-0.5 text-[10px] font-mono font-bold bg-[#1B365D] text-white rounded-sm tabular-nums">
+                          <span className="shrink-0 px-1.5 py-0.5 text-[10px] font-mono font-bold bg-[#1B365D] text-white rounded-lg tabular-nums">
                             Qty: {m.quantity}
                           </span>
                         )}

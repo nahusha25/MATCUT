@@ -99,7 +99,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             <h1 className="text-3xl font-bold text-[#111827] tracking-tight mt-1">
               About {settings.company_name}
             </h1>
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#D8E0EA] rounded-sm text-xs font-semibold text-[#1E3A6E]">
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#D8E0EA] rounded-lg text-xs font-semibold text-[#1E3A6E]">
               <ShieldCheck className="w-4 h-4 text-[#F5C542]" />
               <span>{settings.iso_certification_label}</span>
             </div>
@@ -108,14 +108,14 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           <div className="flex flex-wrap gap-2.5">
             <Link
               to="/infrastructure"
-              className="px-4 py-2 bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] text-[#111827] text-xs font-semibold uppercase tracking-wider rounded-sm inline-flex items-center gap-1.5"
+              className="px-4 py-2 bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] text-[#111827] text-xs font-semibold uppercase tracking-wider rounded-lg inline-flex items-center gap-1.5"
             >
               <Factory className="w-3.5 h-3.5 text-[#1E3A6E]" />
               <span>Machinery &amp; QC Lab</span>
             </Link>
             <Link
               to="/contact"
-              className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm inline-flex items-center gap-1.5"
+              className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg inline-flex items-center gap-1.5"
             >
               <span>Contact an Engineer</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -128,13 +128,13 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           <div className="lg:col-span-7 space-y-5">
             {settings.about_intro && (
               <div
-                className="prose prose-sm max-w-none text-[#475569] leading-relaxed bg-white border border-[#D8E0EA] rounded-sm p-6"
+                className="prose prose-sm max-w-none text-[#475569] leading-relaxed bg-white border border-[#D8E0EA] rounded-xl p-6"
                 dangerouslySetInnerHTML={{ __html: settings.about_intro }}
               />
             )}
 
             {settings.quality_guarantee_text && (
-              <div className="bg-[#161D27] text-white rounded-sm p-5 border border-slate-800">
+              <div className="bg-[#161D27] text-white rounded-xl p-5 border border-slate-800">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#F5C542]">
                   MATCUT Quality Guarantee
                 </div>
@@ -146,7 +146,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white border border-[#D8E0EA] rounded-sm p-5">
+            <div className="bg-white border border-[#D8E0EA] rounded-xl p-5">
               <div className="text-xs font-mono font-bold text-[#1E3A6E] tabular-nums">
                 {settings.founded_year || 2006}
               </div>
@@ -157,7 +157,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                 Established precision cutting tool manufacturing operations.
               </p>
             </div>
-            <div className="bg-white border border-[#D8E0EA] rounded-sm p-5">
+            <div className="bg-white border border-[#D8E0EA] rounded-xl p-5">
               <div className="text-xs font-mono font-bold text-[#1E3A6E] tabular-nums">
                 {settings.rebranded_year || 2021}
               </div>
@@ -182,7 +182,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             {highlights.map((h) => (
               <div
                 key={h.name}
-                className="bg-white border border-[#D8E0EA] rounded-sm p-4"
+                className="bg-white border border-[#D8E0EA] rounded-xl p-4"
               >
                 <div className="text-lg font-bold font-mono text-[#1E3A6E] tabular-nums">
                   {h.value_display}
@@ -224,7 +224,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
         {/* Left: Plant & Contact Details */}
         <div className="lg:col-span-5 space-y-5">
           {hasAnyContact ? (
-            <div className="bg-white border border-[#D8E0EA] rounded-sm p-6 space-y-4">
+            <div className="bg-white border border-[#D8E0EA] rounded-xl p-6 space-y-4">
               <h2 className="text-sm font-bold uppercase tracking-wider text-[#1E3A6E]">
                 Plant &amp; Direct Contact
               </h2>
@@ -276,14 +276,14 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                   <iframe
                     src={settings.google_maps_embed_url}
                     title="MATCUT Factory Location"
-                    className="w-full h-52 border border-[#D8E0EA] rounded-sm"
+                    className="w-full h-52 border border-[#D8E0EA] rounded-lg"
                     loading="lazy"
                   />
                 </div>
               )}
             </div>
           ) : (
-            <div className="bg-[#161D27] text-white border border-slate-800 rounded-sm p-6 space-y-3">
+            <div className="bg-[#161D27] text-white border border-slate-800 rounded-xl p-6 space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#F5C542]">
                 <ShieldCheck className="w-4 h-4" />
                 <span>{settings.iso_certification_label || "ISO 9001:2015 Certified"}</span>
@@ -299,7 +299,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             </div>
           )}
 
-          <div className="bg-white border border-[#D8E0EA] rounded-sm p-5 space-y-2.5">
+          <div className="bg-white border border-[#D8E0EA] rounded-xl p-5 space-y-2.5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#111827]">
               Quick Navigation
             </div>
@@ -319,7 +319,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
 
         {/* Right: Contact an Engineer / Technical RFQ Form */}
         <div className="lg:col-span-7">
-          <div className="bg-white border border-[#D8E0EA] rounded-sm overflow-hidden">
+          <div className="bg-white border border-[#D8E0EA] rounded-xl overflow-hidden">
             <div className="px-6 py-4 bg-[#161D27] text-white border-b border-slate-800">
               <h2 className="text-sm font-bold uppercase tracking-wider">
                 Contact an Application Engineer / Technical RFQ
@@ -331,7 +331,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
 
             <div className="p-6">
               {successId ? (
-                <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-sm space-y-2">
+                <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
                   <div className="flex items-center gap-2 text-emerald-800 font-semibold text-sm">
                     <CheckCircle2 className="w-5 h-5" />
                     <span>Inquiry Submitted</span>
@@ -343,7 +343,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setSuccessId("")}
-                    className="mt-2 px-3.5 py-1.5 bg-[#1E3A6E] text-white text-xs font-semibold rounded-sm"
+                    className="mt-2 px-3.5 py-1.5 bg-[#1E3A6E] text-white text-xs font-semibold rounded-lg"
                   >
                     Submit Another Inquiry
                   </button>
@@ -361,7 +361,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                     className="hidden"
                   />
                   {error && (
-                    <div className="p-3 bg-red-50 border border-red-200 rounded-sm flex items-start gap-2 text-xs text-red-700">
+                    <div className="p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-2 text-xs text-red-700">
                       <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                       <span>{error}</span>
                     </div>
@@ -374,7 +374,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                     <select
                       value={requestType}
                       onChange={(e) => setRequestType(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm bg-white focus:border-[#1E3A6E] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg bg-white focus:border-[#1E3A6E] focus:outline-none"
                     >
                       <option value="Contact an Engineer">Contact an Engineer</option>
                       <option value="Product RFQ">Product RFQ</option>
@@ -392,7 +392,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -403,7 +403,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                         type="text"
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -418,7 +418,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                         required={!phone}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -434,7 +434,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                         placeholder="10-digit mobile number"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+                        className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -447,7 +447,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                       type="text"
                       value={cityState}
                       onChange={(e) => setCityState(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
                     />
                   </div>
 
@@ -460,12 +460,12 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Specify tool material (PCD, Solid Carbide, HSS, CBN), diameter range, tolerance, or workpiece material..."
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="flex items-center gap-2 px-3 py-2.5 border border-dashed border-[#CBD5E1] rounded-sm text-xs text-[#475569] hover:border-[#1E3A6E] cursor-pointer">
+                    <label className="flex items-center gap-2 px-3 py-2.5 border border-dashed border-[#CBD5E1] rounded-lg text-xs text-[#475569] hover:border-[#1E3A6E] cursor-pointer">
                       <Upload className="w-4 h-4 shrink-0" />
                       <span className="truncate">
                         {drawing ? drawing.name : "Attach CAD / Drawing (max 10 MB)"}
@@ -482,7 +482,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
+                    className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors"
                   >
                     {submitting ? "Submitting..." : "Submit Technical Inquiry"}
                   </button>

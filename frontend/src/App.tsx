@@ -122,8 +122,8 @@ function AppShell() {
   if (loadError && !bootstrap) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#E4ECF5] px-4">
-        <div className="max-w-md w-full bg-white border border-[#E2E8F0] rounded-sm p-6 text-center space-y-4 shadow-sm">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-red-50 text-red-600 border border-red-200">
+        <div className="max-w-md w-full bg-white border border-[#E2E8F0] rounded-xl p-6 text-center space-y-4 shadow-sm">
+          <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-50 text-red-600 border border-red-200">
             <AlertCircle className="w-5 h-5" />
           </div>
           <div className="space-y-1">
@@ -133,7 +133,7 @@ function AppShell() {
           <button
             type="button"
             onClick={loadPortalData}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B365D] hover:bg-[#264385] text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B365D] hover:bg-[#264385] text-white text-xs font-semibold uppercase tracking-wider rounded-lg"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Retry</span>
@@ -267,7 +267,7 @@ function AppShell() {
       <button
         type="button"
         onClick={() => openQuickRfq("Product RFQ")}
-        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm shadow-lg border border-[#EAB308] transition-colors"
+        className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-xl shadow-lg border border-[#EAB308] transition-colors"
       >
         <MessageSquarePlus className="w-4 h-4" />
         <span>Quick Quote</span>

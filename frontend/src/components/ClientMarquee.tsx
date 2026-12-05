@@ -19,7 +19,7 @@ export const ClientMarquee: React.FC<ClientMarqueeProps> = ({ clients }) => {
             {clients.map((client) => (
               <div
                 key={`${dupIdx}-${client.name}`}
-                className="w-48 shrink-0 bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm p-4 h-24 flex flex-col items-center justify-center gap-1.5 transition-colors"
+                className="w-48 shrink-0 bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-xl p-4 h-24 flex flex-col items-center justify-center gap-1.5 transition-colors"
                 title={client.client_name}
               >
                 {client.logo ? (

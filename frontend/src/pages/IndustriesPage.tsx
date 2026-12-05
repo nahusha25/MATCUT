@@ -28,7 +28,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenQuickRfq("Product RFQ")}
-          className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm shrink-0"
+          className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg shrink-0"
         >
           Request Sector Tooling Consultation
         </button>
@@ -43,14 +43,14 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
           return (
             <div
               key={ind.slug}
-              className="bg-white border border-[#E2E8F0] rounded-sm p-5 flex flex-col justify-between space-y-4"
+              className="bg-white border border-[#E2E8F0] rounded-xl p-5 flex flex-col justify-between space-y-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="p-2 bg-[#E4ECF5] border border-[#E2E8F0] rounded-sm text-[#1B365D]">
+                  <div className="p-2 bg-[#E4ECF5] border border-[#E2E8F0] rounded-lg text-[#1B365D]">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-[#E4ECF5] border border-[#E2E8F0] text-[#264385] rounded-sm">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-[#E4ECF5] border border-[#E2E8F0] text-[#264385] rounded-lg">
                     {ind.is_primary_sector === 1 ? "Primary Sector" : "Specialty Capability"}
                   </span>
                 </div>
@@ -78,7 +78,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({
                         <Link
                           key={t.slug}
                           to={`/products/${t.slug}`}
-                          className="text-[11px] px-2 py-0.5 bg-[#E4ECF5] border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm text-[#0F172A]"
+                          className="text-[11px] px-2 py-0.5 bg-[#E4ECF5] border border-[#E2E8F0] hover:border-[#1B365D] rounded-lg text-[#0F172A]"
                         >
                           {t.product_name}
                         </Link>

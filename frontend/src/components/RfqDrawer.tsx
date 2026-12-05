@@ -105,7 +105,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 hover:bg-[#264385] rounded-sm transition-colors"
+            className="p-1.5 hover:bg-[#264385] rounded-lg transition-colors"
             aria-label="Close drawer"
           >
             <X className="w-4 h-4" />
@@ -114,7 +114,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
 
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {successId ? (
-            <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-sm space-y-2">
+            <div className="p-5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
               <div className="flex items-center gap-2 text-emerald-800 font-semibold text-sm">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>RFQ Submitted Successfully</span>
@@ -130,7 +130,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                   setSuccessId("");
                   onClose();
                 }}
-                className="mt-2 px-3 py-1.5 bg-[#1B365D] text-white text-xs font-semibold rounded-sm"
+                className="mt-2 px-3 py-1.5 bg-[#1B365D] text-white text-xs font-semibold rounded-lg"
               >
                 Done
               </button>
@@ -155,12 +155,12 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                 </div>
 
                 {items.length === 0 ? (
-                  <div className="p-4 border border-dashed border-[#CBD5E1] rounded-sm text-center text-xs text-[#475569]">
+                  <div className="p-4 border border-dashed border-[#CBD5E1] rounded-xl text-center text-xs text-[#475569]">
                     No tools in your shortlist yet. Click &ldquo;+ Add to RFQ&rdquo; on
                     any product card, or submit a custom drawing inquiry below.
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-sm">
+                  <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-lg">
                     {items.map((item) => {
                       const itemKey = getShortlistItemKey(item);
                       return (
@@ -189,7 +189,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                                 Math.max(1, parseInt(e.target.value || "1", 10))
                               )
                             }
-                            className="w-16 px-2 py-1 text-xs font-mono border border-[#CBD5E1] rounded-sm text-center tabular-nums"
+                            className="w-16 px-2 py-1 text-xs font-mono border border-[#CBD5E1] rounded-lg text-center tabular-nums"
                           />
                           <button
                             type="button"
@@ -220,7 +220,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                   className="hidden"
                 />
                 {error && (
-                  <div className="p-3 bg-red-50 border border-red-200 rounded-sm flex items-start gap-2 text-xs text-red-700">
+                  <div className="p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-2 text-xs text-red-700">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{error}</span>
                   </div>
@@ -236,7 +236,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                       required
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -247,7 +247,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                       type="text"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                       required={!phone}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -278,7 +278,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                       placeholder="10-digit mobile number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -292,7 +292,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                     value={cityState}
                     onChange={(e) => setCityState(e.target.value)}
                     placeholder="e.g., Chennai, Tamil Nadu"
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
 
@@ -305,7 +305,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Specify workpiece material, diameter, tolerance, or coating requirements..."
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
 
@@ -313,7 +313,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                   <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-1">
                     Attach Part Drawing / CAD (Optional, max 10 MB)
                   </label>
-                  <label className="flex items-center gap-2 px-3 py-2 border border-dashed border-[#CBD5E1] rounded-sm text-xs text-[#475569] hover:border-[#1B365D] cursor-pointer">
+                  <label className="flex items-center gap-2 px-3 py-2 border border-dashed border-[#CBD5E1] rounded-lg text-xs text-[#475569] hover:border-[#1B365D] cursor-pointer">
                     <Upload className="w-4 h-4 shrink-0" />
                     <span className="truncate">
                       {drawing
@@ -332,7 +332,7 @@ export const RfqDrawer: React.FC<RfqDrawerProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
+                  className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors"
                 >
                   {submitting ? "Submitting RFQ..." : "Submit Quote Request"}
                 </button>

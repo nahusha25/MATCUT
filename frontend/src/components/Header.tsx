@@ -189,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="hidden md:block flex-1 max-w-2xl relative" ref={searchRef}>
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-stretch border border-[#CBD5E1] focus-within:border-[#1E3A6E] rounded-sm overflow-hidden bg-[#E4ECF5]"
+              className="flex items-stretch border border-[#CBD5E1] focus-within:border-[#1E3A6E] rounded-xl overflow-hidden bg-[#E4ECF5]"
             >
               <div className="flex items-center pl-3 text-[#475569]">
                 <Search className="w-4 h-4 shrink-0" />
@@ -224,7 +224,7 @@ export const Header: React.FC<HeaderProps> = ({
             </form>
 
             {searchDropdownOpen && searchQuery.trim() && (
-              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#D8E0EA] shadow-xl rounded-sm z-50 max-h-80 overflow-y-auto divide-y divide-[#D8E0EA]">
+              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-[#D8E0EA] shadow-xl rounded-xl z-50 max-h-80 overflow-y-auto divide-y divide-[#D8E0EA]">
                 {searching ? (
                   <div className="py-4 text-center text-xs text-[#475569]">
                     Searching catalogue...
@@ -248,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
                         <img
                           src={p.primary_image}
                           alt={p.product_name}
-                          className="w-10 h-10 object-contain bg-white border border-[#D8E0EA] rounded-sm shrink-0"
+                          className="w-10 h-10 object-contain bg-white border border-[#D8E0EA] rounded-lg shrink-0"
                         />
                       )}
                       <div className="min-w-0 flex-1">
@@ -282,7 +282,7 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <ClipboardList className="w-4 h-4 text-[#1E3A6E] shrink-0" />
                 <span className="hidden sm:inline">Shortlist</span>
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-mono font-bold bg-[#1E3A6E] text-white rounded-sm tabular-nums">
+                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-mono font-bold bg-[#1E3A6E] text-white rounded-lg tabular-nums">
                   {shortlistCount}
                 </span>
               </button>
@@ -299,7 +299,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden p-2 border border-[#D8E0EA] rounded-sm text-[#111827]"
+              className="lg:hidden p-2 border border-[#D8E0EA] rounded-lg text-[#111827]"
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -338,7 +338,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {megaOpen && (
                 <div className="absolute left-0 top-full pt-0.5 w-[640px] z-50">
-                  <div className="bg-white border border-[#D8E0EA] shadow-xl rounded-sm p-4">
+                  <div className="bg-white border border-[#D8E0EA] shadow-xl rounded-xl p-4">
                     <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-[#D8E0EA]">
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
                         Tooling &amp; Engineering Categories ({categories.length})
@@ -358,7 +358,7 @@ export const Header: React.FC<HeaderProps> = ({
                           key={cat.name}
                           to={`/products?category=${encodeURIComponent(cat.slug)}`}
                           onClick={() => setMegaOpen(false)}
-                          className="flex items-start justify-between gap-3 p-2.5 text-left rounded-sm border border-transparent hover:border-[#D8E0EA] hover:bg-[#E4ECF5] transition-colors"
+                          className="flex items-start justify-between gap-3 p-2.5 text-left rounded-lg border border-transparent hover:border-[#D8E0EA] hover:bg-[#E4ECF5] transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-sm font-semibold text-[#111827] truncate">
@@ -370,7 +370,7 @@ export const Header: React.FC<HeaderProps> = ({
                               </div>
                             )}
                           </div>
-                          <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
+                          <span className="shrink-0 text-[11px] font-mono font-semibold px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-lg tabular-nums">
                             {cat.product_count}
                           </span>
                         </Link>
@@ -410,11 +410,11 @@ export const Header: React.FC<HeaderProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search PCD, Carbide, HSS, CBN..."
-              className="flex-1 px-3 py-1.5 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1E3A6E] focus:outline-none"
+              className="flex-1 px-3 py-1.5 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1E3A6E] focus:outline-none"
             />
             <button
               type="submit"
-              className="px-3 py-1.5 bg-[#1E3A6E] text-white text-xs font-semibold uppercase rounded-sm"
+              className="px-3 py-1.5 bg-[#1E3A6E] text-white text-xs font-semibold uppercase rounded-lg"
             >
               Search
             </button>
@@ -450,7 +450,7 @@ export const Header: React.FC<HeaderProps> = ({
               setMobileOpen(false);
               onOpenQuickRfq("Product RFQ");
             }}
-            className="w-full py-2.5 bg-[#1E3A6E] text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
+            className="w-full py-2.5 bg-[#1E3A6E] text-white text-xs font-semibold uppercase tracking-wider rounded-lg"
           >
             Request Quote
           </button>

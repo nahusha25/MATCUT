@@ -26,7 +26,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenQuickRfq("Service Inquiry")}
-          className="px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm inline-flex items-center gap-2 shrink-0"
+          className="px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg inline-flex items-center gap-2 shrink-0"
         >
           <span>Request Service Quote</span>
           <ArrowRight className="w-4 h-4" />
@@ -37,7 +37,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         {bootstrap.services.map((srv) => (
           <section
             key={srv.slug}
-            className="bg-white border border-[#E2E8F0] rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+            className="bg-white border border-[#E2E8F0] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12"
           >
             <div className="lg:col-span-5 bg-[#E4ECF5] border-b lg:border-b-0 lg:border-r border-[#E2E8F0] p-6 flex flex-col items-center justify-center gap-4">
               <SafeImage
@@ -52,7 +52,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                   src={srv.process_diagram_image}
                   alt={`${srv.service_name} process`}
                   loading="lazy"
-                  className="max-h-40 object-contain border border-[#E2E8F0] bg-white p-2 rounded-sm"
+                  className="max-h-40 object-contain border border-[#E2E8F0] bg-white p-2 rounded-lg"
                   fallbackClassName="hidden"
                 />
               )}
@@ -84,9 +84,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       {srv.steps.map((st) => (
                         <div
                           key={st.step_no}
-                          className="p-3.5 bg-[#E4ECF5] border border-[#E2E8F0] rounded-sm flex items-start gap-3"
+                          className="p-3.5 bg-[#E4ECF5] border border-[#E2E8F0] rounded-lg flex items-start gap-3"
                         >
-                          <span className="inline-flex items-center justify-center w-6 h-6 bg-[#1B365D] text-white font-mono text-xs font-bold rounded-sm shrink-0 tabular-nums">
+                          <span className="inline-flex items-center justify-center w-6 h-6 bg-[#1B365D] text-white font-mono text-xs font-bold rounded-lg shrink-0 tabular-nums">
                             {st.step_no}
                           </span>
                           <div>
@@ -110,7 +110,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenQuickRfq("Service Inquiry")}
-                  className="px-4 py-2 bg-[#1B365D] hover:bg-[#122643] text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
+                  className="px-4 py-2 bg-[#1B365D] hover:bg-[#122643] text-white text-xs font-semibold uppercase tracking-wider rounded-lg"
                 >
                   Schedule {srv.service_name} Batch
                 </button>

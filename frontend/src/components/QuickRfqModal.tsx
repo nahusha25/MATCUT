@@ -87,7 +87,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-      <div className="w-full max-w-lg bg-white border border-[#E2E8F0] rounded-sm shadow-xl overflow-hidden">
+      <div className="w-full max-w-lg bg-white border border-[#E2E8F0] rounded-xl shadow-xl overflow-hidden">
         <div className="px-5 py-4 bg-[#161D27] text-white flex items-center justify-between border-b border-slate-800">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wider">
@@ -102,7 +102,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 hover:bg-[#264385] rounded-sm"
+            className="p-1 hover:bg-[#264385] rounded-lg"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -111,7 +111,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
 
         <div className="p-5">
           {successId ? (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-sm space-y-2">
+            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
               <div className="flex items-center gap-2 text-emerald-800 font-semibold text-sm">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>Inquiry Received</span>
@@ -126,7 +126,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                   setSuccessId("");
                   onClose();
                 }}
-                className="px-3 py-1.5 bg-[#1B365D] text-white text-xs font-semibold rounded-sm"
+                className="px-3 py-1.5 bg-[#1B365D] text-white text-xs font-semibold rounded-lg"
               >
                 Close
               </button>
@@ -144,7 +144,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                 className="hidden"
               />
               {error && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-sm flex items-start gap-2 text-xs text-red-700">
+                <div className="p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-2 text-xs text-red-700">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
@@ -160,7 +160,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                     required
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -171,7 +171,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                     type="text"
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
               </div>
@@ -186,7 +186,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                     required={!phone}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -202,7 +202,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                     placeholder="10-digit mobile number"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
               </div>
@@ -216,7 +216,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                     type="text"
                     value={cityState}
                     onChange={(e) => setCityState(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                   />
                 </div>
                 {product && (
@@ -231,7 +231,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                       onChange={(e) =>
                         setQuantity(Math.max(1, parseInt(e.target.value || "1", 10)))
                       }
-                      className="w-full px-3 py-2 text-xs font-mono border border-[#CBD5E1] rounded-sm tabular-nums focus:border-[#1B365D] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs font-mono border border-[#CBD5E1] rounded-lg tabular-nums focus:border-[#1B365D] focus:outline-none"
                     />
                   </div>
                 )}
@@ -245,7 +245,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                  className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#475569] mb-1">
                   Part Drawing / CAD (Optional, max 10 MB)
                 </label>
-                <label className="flex items-center gap-2 px-3 py-2 border border-dashed border-[#CBD5E1] rounded-sm text-xs text-[#475569] hover:border-[#1B365D] cursor-pointer">
+                <label className="flex items-center gap-2 px-3 py-2 border border-dashed border-[#CBD5E1] rounded-lg text-xs text-[#475569] hover:border-[#1B365D] cursor-pointer">
                   <Upload className="w-4 h-4 shrink-0" />
                   <span className="truncate">
                     {drawing ? drawing.name : "PDF, STEP, IGES, DXF, DWG, PNG, JPG"}
@@ -270,7 +270,7 @@ export const QuickRfqModal: React.FC<QuickRfqModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
+                className="w-full py-2.5 bg-[#1E3A6E] hover:bg-[#254785] disabled:opacity-60 text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors"
               >
                 {submitting ? "Submitting..." : "Submit Request"}
               </button>

@@ -294,7 +294,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Link
                 key={cat.slug}
                 to={`/products?category=${encodeURIComponent(cat.slug)}`}
-                className="group text-left bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] hover:shadow-md rounded-sm overflow-hidden transition-all flex flex-col"
+                className="group text-left bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] hover:shadow-md rounded-xl overflow-hidden transition-all flex flex-col"
               >
                 <div className="h-36 bg-white border-b border-[#D8E0EA] p-3 flex items-center justify-center overflow-hidden">
                   {cat.banner_image ? (
@@ -313,12 +313,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#1E3A6E]">
                         {cat.category_name}
                       </h3>
-                      <span className="shrink-0 text-[11px] font-mono font-bold px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
+                      <span className="shrink-0 text-[11px] font-mono font-bold px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-lg tabular-nums">
                         {cat.product_count}
                       </span>
                     </div>
                     {cat.diameter_range_label && (
-                      <div className="mt-1.5 inline-block text-[11px] font-mono font-semibold text-[#1E3A6E] bg-[#E4ECF5] border border-[#D8E0EA] px-1.5 py-0.5 rounded-sm tabular-nums">
+                      <div className="mt-1.5 inline-block text-[11px] font-mono font-semibold text-[#1E3A6E] bg-[#E4ECF5] border border-[#D8E0EA] px-1.5 py-0.5 rounded-lg tabular-nums">
                         {cat.diameter_range_label}
                       </div>
                     )}
@@ -359,7 +359,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedCategory("")}
-                className={`px-2.5 py-1 text-xs font-semibold rounded-sm border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-lg border transition-colors ${
                   selectedCategory === ""
                     ? "bg-[#1E3A6E] text-white border-[#1E3A6E]"
                     : "bg-[#E4ECF5] text-[#475569] border-[#D8E0EA] hover:border-[#1E3A6E]"
@@ -372,7 +372,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={cat.slug}
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-sm border transition-colors ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors ${
                     selectedCategory === cat.slug
                       ? "bg-[#1E3A6E] text-white border-[#1E3A6E]"
                       : "bg-white text-[#475569] border-[#D8E0EA] hover:border-[#1E3A6E]"
@@ -391,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               return (
                 <div
                   key={p.slug}
-                  className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] hover:shadow-md rounded-sm flex flex-col overflow-hidden transition-all"
+                  className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] hover:shadow-md rounded-xl flex flex-col overflow-hidden transition-all"
                 >
                   <Link
                     to={`/products/${p.slug}`}
@@ -405,7 +405,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       fallbackClassName="flex items-center justify-center text-slate-300"
                     />
                     {p.tool_material && (
-                      <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-[#161D27] text-[#F5C542] rounded-sm">
+                      <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase bg-[#161D27] text-[#F5C542] rounded-lg">
                         {p.tool_material}
                       </span>
                     )}
@@ -423,7 +423,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {p.product_name}
                       </Link>
                       {p.min_diameter_mm || p.max_diameter_mm ? (
-                        <div className="mt-1.5 text-xs font-mono font-semibold text-[#111827] bg-[#E4ECF5] border border-[#D8E0EA] px-2 py-0.5 rounded-sm inline-block tabular-nums">
+                        <div className="mt-1.5 text-xs font-mono font-semibold text-[#111827] bg-[#E4ECF5] border border-[#D8E0EA] px-2 py-0.5 rounded-lg inline-block tabular-nums">
                           Ø {p.min_diameter_mm} – {p.max_diameter_mm} mm
                         </div>
                       ) : null}
@@ -458,7 +458,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <button
                           type="button"
                           onClick={() => onAddToShortlist(p)}
-                          className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 text-[11px] font-bold uppercase tracking-wider rounded-sm transition-colors ${
+                          className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-colors ${
                             inShortlist
                               ? "bg-emerald-700 text-white"
                               : "bg-[#1E3A6E] hover:bg-[#254785] text-white"
@@ -479,7 +479,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleCompare(p.slug)}
-                          className={`px-2.5 py-1.5 text-[11px] font-semibold border rounded-sm transition-colors ${
+                          className={`px-2.5 py-1.5 text-[11px] font-semibold border rounded-lg transition-colors ${
                             inCompare
                               ? "bg-[#161D27] text-[#F5C542] border-[#161D27]"
                               : "bg-white text-[#475569] border-[#CBD5E1] hover:border-[#1E3A6E]"
@@ -530,7 +530,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
             <Link
               to="/infrastructure"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg transition-colors shrink-0"
             >
               <span>Explore Machinery Directory (26)</span>
               <ArrowRight className="w-4 h-4" />
@@ -542,7 +542,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Link
                 key={dept.slug}
                 to={`/infrastructure?dept=${encodeURIComponent(dept.slug)}`}
-                className="bg-[#0F1620] border border-white/15 hover:border-[#F5C542] rounded-sm overflow-hidden flex flex-col transition-colors"
+                className="bg-[#0F1620] border border-white/15 hover:border-[#F5C542] rounded-xl overflow-hidden flex flex-col transition-colors"
               >
                 <div className="h-36 bg-slate-900 overflow-hidden">
                   {dept.banner_image ? (
@@ -603,7 +603,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {services.map((srv) => (
               <div
                 key={srv.slug}
-                className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-sm overflow-hidden flex flex-col transition-colors"
+                className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-xl overflow-hidden flex flex-col transition-colors"
               >
                 <div className="h-44 bg-white border-b border-[#D8E0EA] p-3 flex items-center justify-center">
                   <img
@@ -627,7 +627,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <ol className="mt-4 space-y-2 border-t border-[#D8E0EA] pt-3">
                         {srv.steps.map((st) => (
                           <li key={st.step_no} className="flex items-start gap-2.5 text-xs">
-                            <span className="inline-flex items-center justify-center w-5 h-5 bg-[#161D27] text-[#F5C542] font-mono text-[10px] font-bold rounded-sm shrink-0 tabular-nums">
+                            <span className="inline-flex items-center justify-center w-5 h-5 bg-[#161D27] text-[#F5C542] font-mono text-[10px] font-bold rounded-lg shrink-0 tabular-nums">
                               {st.step_no}
                             </span>
                             <div>
@@ -649,7 +649,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenQuickRfq("Service Inquiry")}
-                    className="mt-4 w-full py-2 bg-[#1E3A6E] hover:bg-[#254785] text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors"
+                    className="mt-4 w-full py-2 bg-[#1E3A6E] hover:bg-[#254785] text-white text-xs font-semibold uppercase tracking-wider rounded-lg transition-colors"
                   >
                     Inquire About {srv.service_name}
                   </button>
@@ -689,9 +689,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Link
                 key={ind.slug}
                 to={`/products?industry=${encodeURIComponent(ind.slug)}`}
-                className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-sm p-4 flex items-start gap-3 transition-colors"
+                className="bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] rounded-xl p-4 flex items-start gap-3 transition-colors"
               >
-                <div className="p-2 bg-[#E4ECF5] border border-[#D8E0EA] rounded-sm text-[#1E3A6E] shrink-0">
+                <div className="p-2 bg-[#E4ECF5] border border-[#D8E0EA] rounded-lg text-[#1E3A6E] shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -700,7 +700,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       {ind.industry_name}
                     </h3>
                     {ind.is_primary_sector === 1 && (
-                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm">
+                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-lg">
                         Primary
                       </span>
                     )}
@@ -717,7 +717,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* FLOATING SPEC COMPARE BAR */}
       {compareProducts.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] sm:w-auto max-w-md bg-[#161D27] text-white border border-slate-700 shadow-xl rounded-sm px-4 py-2.5 flex items-center justify-between gap-4">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] sm:w-auto max-w-md bg-[#161D27] text-white border border-slate-700 shadow-xl rounded-xl px-4 py-2.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs">
             <Scale className="w-4 h-4 text-[#F5C542]" />
             <span className="font-semibold tabular-nums">
@@ -728,7 +728,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => setCompareOpen(true)}
-              className="px-3 py-1 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm"
+              className="px-3 py-1 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg"
             >
               Compare
             </button>
@@ -746,7 +746,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* SPEC COMPARE MODAL */}
       {compareOpen && compareProducts.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60">
-          <div className="w-full max-w-4xl bg-white border border-[#D8E0EA] rounded-sm shadow-xl overflow-hidden max-h-[85vh] flex flex-col">
+          <div className="w-full max-w-4xl bg-white border border-[#D8E0EA] rounded-xl shadow-xl overflow-hidden max-h-[85vh] flex flex-col">
             <div className="px-5 py-3.5 bg-[#161D27] text-white flex items-center justify-between">
               <h3 className="text-sm font-bold uppercase tracking-wider">
                 Side-by-Side Technical Spec Comparison
@@ -754,7 +754,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => setCompareOpen(false)}
-                className="p-1 hover:bg-slate-800 rounded-sm"
+                className="p-1 hover:bg-slate-800 rounded-lg"
               >
                 <X className="w-4 h-4" />
               </button>

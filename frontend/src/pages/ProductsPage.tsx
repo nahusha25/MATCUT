@@ -133,7 +133,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenQuickRfq("Product RFQ")}
-          className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-sm shrink-0"
+          className="px-4 py-2 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold uppercase tracking-wider rounded-lg shrink-0"
         >
           Custom Tool / Drawing RFQ
         </button>
@@ -145,7 +145,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
-            className="w-full py-2.5 px-4 bg-white border border-[#E2E8F0] rounded-sm flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1B365D]"
+            className="w-full py-2.5 px-4 bg-white border border-[#E2E8F0] rounded-lg flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#1B365D]"
           >
             <span className="inline-flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4" />
@@ -159,7 +159,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         <aside
           className={`${
             mobileFiltersOpen ? "block" : "hidden"
-          } lg:block lg:sticky lg:top-28 bg-white border border-[#E2E8F0] rounded-sm p-4 space-y-5`}
+          } lg:block lg:sticky lg:top-28 bg-white border border-[#E2E8F0] rounded-xl p-4 space-y-5`}
         >
           <div className="flex items-center justify-between pb-2.5 border-b border-[#E2E8F0]">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1B365D]">
@@ -189,7 +189,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 value={searchQuery}
                 onChange={(e) => updateParam("search", e.target.value)}
                 placeholder="PCD, Carbide, MC-PCD..."
-                className="w-full pl-8 pr-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-sm focus:border-[#1B365D] focus:outline-none"
+                className="w-full pl-8 pr-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-lg focus:border-[#1B365D] focus:outline-none"
               />
             </div>
           </div>
@@ -215,7 +215,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           activeCategory === cat.slug ? "" : cat.slug
                         )
                       }
-                      className="rounded-sm border-[#CBD5E1] text-[#1B365D]"
+                      className="rounded-lg border-[#CBD5E1] text-[#1B365D]"
                     />
                     <span className="truncate text-[#0F172A]">{cat.category_name}</span>
                   </span>
@@ -240,7 +240,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 placeholder="Min Ø"
                 value={minDiaParam}
                 onChange={(e) => updateParam("min_dia", e.target.value)}
-                className="px-2.5 py-1.5 text-xs font-mono border border-[#CBD5E1] rounded-sm tabular-nums focus:border-[#1B365D] focus:outline-none"
+                className="px-2.5 py-1.5 text-xs font-mono border border-[#CBD5E1] rounded-lg tabular-nums focus:border-[#1B365D] focus:outline-none"
               />
               <input
                 type="number"
@@ -249,7 +249,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 placeholder="Max Ø"
                 value={maxDiaParam}
                 onChange={(e) => updateParam("max_dia", e.target.value)}
-                className="px-2.5 py-1.5 text-xs font-mono border border-[#CBD5E1] rounded-sm tabular-nums focus:border-[#1B365D] focus:outline-none"
+                className="px-2.5 py-1.5 text-xs font-mono border border-[#CBD5E1] rounded-lg tabular-nums focus:border-[#1B365D] focus:outline-none"
               />
             </div>
           </div>
@@ -262,7 +262,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <select
               value={activeIndustry}
               onChange={(e) => updateParam("industry", e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-sm bg-white focus:border-[#1B365D] focus:outline-none"
+              className="w-full px-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-lg bg-white focus:border-[#1B365D] focus:outline-none"
             >
               <option value="">All Industries ({bootstrap.industries.length})</option>
               {bootstrap.industries.map((ind) => (
@@ -277,7 +277,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         {/* Right Results Pane */}
         <div className="lg:col-span-3 space-y-4">
           {/* Toolbar */}
-          <div className="bg-white border border-[#E2E8F0] rounded-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white border border-[#E2E8F0] rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-[#475569] tabular-nums">
               Showing <span className="font-bold text-[#0F172A]">{filtered.length}</span> of{" "}
               {products.length} products
@@ -287,14 +287,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as "featured" | "name" | "diameter")}
-                className="px-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-sm bg-white"
+                className="px-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-lg bg-white"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="name">Sort: Name (A–Z)</option>
                 <option value="diameter">Sort: Diameter</option>
               </select>
 
-              <div className="flex border border-[#CBD5E1] rounded-sm overflow-hidden">
+              <div className="flex border border-[#CBD5E1] rounded-xl overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setViewMode("grid")}
@@ -320,14 +320,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="bg-white border border-[#E2E8F0] rounded-sm p-10 text-center space-y-3">
+            <div className="bg-white border border-[#E2E8F0] rounded-lg p-10 text-center space-y-3">
               <p className="text-sm font-semibold text-[#0F172A]">
                 No tooling items match the selected filters.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="px-4 py-2 bg-[#1B365D] text-white text-xs font-semibold uppercase tracking-wider rounded-sm"
+                className="px-4 py-2 bg-[#1B365D] text-white text-xs font-semibold uppercase tracking-wider rounded-lg"
               >
                 Clear All Filters
               </button>
@@ -340,7 +340,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 return (
                   <div
                     key={p.slug}
-                    className="bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm flex flex-col overflow-hidden transition-colors"
+                    className="bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-xl flex flex-col overflow-hidden transition-colors"
                   >
                     <Link
                       to={`/products/${p.slug}`}
@@ -354,7 +354,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         fallbackClassName="flex items-center justify-center text-slate-300"
                       />
                       {p.tool_material && (
-                        <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-[#1B365D] text-white rounded-sm">
+                        <span className="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-[#1B365D] text-white rounded-lg">
                           {p.tool_material}
                         </span>
                       )}
@@ -372,7 +372,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           {p.product_name}
                         </Link>
                         {(p.min_diameter_mm || p.max_diameter_mm) ? (
-                          <div className="mt-1.5 text-xs font-mono text-[#0F172A] bg-[#E4ECF5] border border-[#E2E8F0] px-2 py-0.5 rounded-sm inline-block tabular-nums">
+                          <div className="mt-1.5 text-xs font-mono text-[#0F172A] bg-[#E4ECF5] border border-[#E2E8F0] px-2 py-0.5 rounded-lg inline-block tabular-nums">
                             Ø {p.min_diameter_mm} – {p.max_diameter_mm} mm
                           </div>
                         ) : null}
@@ -387,7 +387,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onAddToShortlist(p)}
-                          className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 text-[11px] font-bold uppercase tracking-wider rounded-sm transition-colors ${
+                          className={`flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-colors ${
                             inShortlist
                               ? "bg-emerald-700 text-white"
                               : "bg-[#1E3A6E] hover:bg-[#254785] text-white"
@@ -399,7 +399,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleCompare(p.slug)}
-                          className={`px-2.5 py-1.5 text-[11px] font-semibold border rounded-sm ${
+                          className={`px-2.5 py-1.5 text-[11px] font-semibold border rounded-lg ${
                             inCompare
                               ? "bg-[#1B365D] text-white border-[#1B365D]"
                               : "bg-white text-[#475569] border-[#CBD5E1]"
@@ -415,7 +415,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               })}
             </div>
           ) : (
-            <div className="bg-white border border-[#E2E8F0] rounded-sm overflow-x-auto">
+            <div className="bg-white border border-[#E2E8F0] rounded-lg overflow-x-auto">
               <table className="w-full text-xs border-collapse">
                 <thead>
                   <tr className="bg-[#E4ECF5] border-b border-[#E2E8F0] text-left">
@@ -448,7 +448,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           <button
                             type="button"
                             onClick={() => onAddToShortlist(p)}
-                            className={`px-2.5 py-1 text-[11px] font-semibold uppercase rounded-sm ${
+                            className={`px-2.5 py-1 text-[11px] font-semibold uppercase rounded-lg ${
                               inShortlist ? "bg-emerald-700 text-white" : "bg-[#D97706] text-white"
                             }`}
                           >
@@ -477,14 +477,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
       {/* Compare Bar & Modal */}
       {compareProducts.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] sm:w-auto max-w-md bg-[#1B365D] text-white border border-slate-600 shadow-xl rounded-sm px-4 py-2.5 flex items-center justify-between gap-4">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] sm:w-auto max-w-md bg-[#1B365D] text-white border border-slate-600 shadow-xl rounded-xl px-4 py-2.5 flex items-center justify-between gap-4">
           <span className="text-xs font-semibold tabular-nums">
             {compareProducts.length} selected for Compare
           </span>
           <button
             type="button"
             onClick={() => setCompareOpen(true)}
-            className="px-3 py-1 bg-[#D97706] text-white text-xs font-semibold uppercase rounded-sm"
+            className="px-3 py-1 bg-[#D97706] text-white text-xs font-semibold uppercase rounded-lg"
           >
             Compare Specs
           </button>
@@ -500,7 +500,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
       {compareOpen && compareProducts.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50">
-          <div className="w-full max-w-4xl bg-white border border-[#E2E8F0] rounded-sm shadow-xl overflow-hidden max-h-[85vh] flex flex-col">
+          <div className="w-full max-w-4xl bg-white border border-[#E2E8F0] rounded-xl shadow-xl overflow-hidden max-h-[85vh] flex flex-col">
             <div className="px-5 py-3.5 bg-[#1B365D] text-white flex items-center justify-between">
               <h3 className="text-sm font-bold uppercase tracking-wider">
                 Side-by-Side Technical Spec Comparison
