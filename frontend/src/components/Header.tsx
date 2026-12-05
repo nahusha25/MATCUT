@@ -86,8 +86,8 @@ export const Header: React.FC<HeaderProps> = ({
   const navLinkClass = (path: string) =>
     `px-1 py-2.5 text-[13px] whitespace-nowrap border-b-2 transition-colors focus:outline-none ${
       location.pathname === path
-        ? "border-[#1E3A6E] text-[#1E3A6E] font-semibold"
-        : "border-transparent text-[#111827] font-medium hover:text-[#1E3A6E]"
+        ? "border-[#F5C542] text-[#F5C542] font-semibold"
+        : "border-transparent text-white/90 font-medium hover:text-[#F5C542]"
     }`;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -309,7 +309,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* Tier 2: Dedicated Navigation Bar */}
-      <div className="hidden lg:block bg-white border-b border-[#D8E0EA]">
+      <div className="hidden lg:block bg-[#1c4e80] border-b border-[#153b61]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
           <nav className="flex items-center gap-6">
             <Link to="/" className={navLinkClass("/")}>
@@ -328,12 +328,12 @@ export const Header: React.FC<HeaderProps> = ({
                 to="/products"
                 className={`inline-flex items-center gap-1 px-1 py-2.5 text-[13px] whitespace-nowrap border-b-2 transition-colors focus:outline-none ${
                   location.pathname.startsWith("/products")
-                    ? "border-[#1E3A6E] text-[#1E3A6E] font-semibold"
-                    : "border-transparent text-[#111827] font-medium hover:text-[#1E3A6E]"
+                    ? "border-[#F5C542] text-[#F5C542] font-semibold"
+                    : "border-transparent text-white/90 font-medium hover:text-[#F5C542]"
                 }`}
               >
                 <span>Products</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#475569]" />
+                <ChevronDown className="w-3.5 h-3.5 text-white/75" />
               </Link>
 
               {megaOpen && (
@@ -395,7 +395,7 @@ export const Header: React.FC<HeaderProps> = ({
             </Link>
           </nav>
 
-          <div className="text-[11px] font-mono text-[#475569] tabular-nums whitespace-nowrap">
+          <div className="text-[11px] font-mono text-blue-100/90 tabular-nums whitespace-nowrap">
             ISO 9001:2015 • {settings.rcc_area_sqft || "28,500 sq.ft"} RCC Plant
           </div>
         </div>
