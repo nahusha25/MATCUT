@@ -29,7 +29,7 @@ export const NotFoundPage: React.FC = () => {
         </Link>
         <Link
           to="/products"
-          className="px-4 py-2 bg-white border border-[#CBD5E1] hover:border-[#1B365D] text-[#0F172A] text-xs font-semibold uppercase tracking-wider rounded-sm"
+          className="px-4 py-2 bg-[#F5F1E9] border border-[#CBD5E1] hover:border-[#1B365D] text-[#0F172A] text-xs font-semibold uppercase tracking-wider rounded-sm"
         >
           Browse Catalogue
         </Link>

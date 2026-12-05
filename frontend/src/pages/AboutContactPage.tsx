@@ -99,7 +99,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             <h1 className="text-3xl font-bold text-[#111827] tracking-tight mt-1">
               About {settings.company_name}
             </h1>
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-white border border-[#D8E0EA] rounded-sm text-xs font-semibold text-[#1E3A6E]">
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm text-xs font-semibold text-[#1E3A6E]">
               <ShieldCheck className="w-4 h-4 text-[#F5C542]" />
               <span>{settings.iso_certification_label}</span>
             </div>
@@ -108,7 +108,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           <div className="flex flex-wrap gap-2.5">
             <Link
               to="/infrastructure"
-              className="px-4 py-2 bg-white border border-[#D8E0EA] hover:border-[#1E3A6E] text-[#111827] text-xs font-semibold uppercase tracking-wider rounded-sm inline-flex items-center gap-1.5"
+              className="px-4 py-2 bg-[#F5F1E9] border border-[#D8E0EA] hover:border-[#1E3A6E] text-[#111827] text-xs font-semibold uppercase tracking-wider rounded-sm inline-flex items-center gap-1.5"
             >
               <Factory className="w-3.5 h-3.5 text-[#1E3A6E]" />
               <span>Machinery &amp; QC Lab</span>
@@ -128,7 +128,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           <div className="lg:col-span-7 space-y-5">
             {settings.about_intro && (
               <div
-                className="prose prose-sm max-w-none text-[#475569] leading-relaxed bg-white border border-[#D8E0EA] rounded-sm p-6"
+                className="prose prose-sm max-w-none text-[#475569] leading-relaxed bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm p-6"
                 dangerouslySetInnerHTML={{ __html: settings.about_intro }}
               />
             )}
@@ -146,7 +146,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
           </div>
 
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white border border-[#D8E0EA] rounded-sm p-5">
+            <div className="bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm p-5">
               <div className="text-xs font-mono font-bold text-[#1E3A6E] tabular-nums">
                 {settings.founded_year || 2006}
               </div>
@@ -157,7 +157,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                 Established precision cutting tool manufacturing operations.
               </p>
             </div>
-            <div className="bg-white border border-[#D8E0EA] rounded-sm p-5">
+            <div className="bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm p-5">
               <div className="text-xs font-mono font-bold text-[#1E3A6E] tabular-nums">
                 {settings.rebranded_year || 2021}
               </div>
@@ -182,7 +182,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             {highlights.map((h) => (
               <div
                 key={h.name}
-                className="bg-white border border-[#D8E0EA] rounded-sm p-4"
+                className="bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm p-4"
               >
                 <div className="text-lg font-bold font-mono text-[#1E3A6E] tabular-nums">
                   {h.value_display}
@@ -224,7 +224,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
         {/* Left: Plant & Contact Details */}
         <div className="lg:col-span-5 space-y-5">
           {hasAnyContact ? (
-            <div className="bg-white border border-[#D8E0EA] rounded-sm p-6 space-y-4">
+            <div className="bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm p-6 space-y-4">
               <h2 className="text-sm font-bold uppercase tracking-wider text-[#1E3A6E]">
                 Plant &amp; Direct Contact
               </h2>
@@ -299,7 +299,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
             </div>
           )}
 
-          <div className="bg-white border border-[#D8E0EA] rounded-sm p-5 space-y-2.5">
+          <div className="bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm p-5 space-y-2.5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#111827]">
               Quick Navigation
             </div>
@@ -319,7 +319,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
 
         {/* Right: Contact an Engineer / Technical RFQ Form */}
         <div className="lg:col-span-7">
-          <div className="bg-white border border-[#D8E0EA] rounded-sm overflow-hidden">
+          <div className="bg-[#F5F1E9] border border-[#D8E0EA] rounded-sm overflow-hidden">
             <div className="px-6 py-4 bg-[#161D27] text-white border-b border-slate-800">
               <h2 className="text-sm font-bold uppercase tracking-wider">
                 Contact an Application Engineer / Technical RFQ
@@ -374,7 +374,7 @@ export const AboutContactPage: React.FC<AboutContactPageProps> = ({
                     <select
                       value={requestType}
                       onChange={(e) => setRequestType(e.target.value)}
-                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm bg-white focus:border-[#1E3A6E] focus:outline-none"
+                      className="w-full px-3 py-2 text-xs border border-[#CBD5E1] rounded-sm bg-[#F5F1E9] focus:border-[#1E3A6E] focus:outline-none"
                     >
                       <option value="Contact an Engineer">Contact an Engineer</option>
                       <option value="Product RFQ">Product RFQ</option>

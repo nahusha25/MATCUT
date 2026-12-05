@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({
         <div>
           <div className="flex items-center gap-3 mb-4">
             {settings.brand_logo && (
-              <div className="bg-white p-1.5 rounded-sm">
+              <div className="bg-[#F5F1E9] p-1.5 rounded-sm">
                 <img
                   src={settings.brand_logo}
                   alt={settings.company_name}

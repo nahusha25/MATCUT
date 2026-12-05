@@ -121,8 +121,8 @@ function AppShell() {
 
   if (loadError && !bootstrap) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6F8] px-4">
-        <div className="max-w-md w-full bg-white border border-[#E2E8F0] rounded-sm p-6 text-center space-y-4 shadow-sm">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F1E9] px-4">
+        <div className="max-w-md w-full bg-[#F5F1E9] border border-[#E2E8F0] rounded-sm p-6 text-center space-y-4 shadow-sm">
           <div className="inline-flex items-center justify-center w-10 h-10 rounded-sm bg-red-50 text-red-600 border border-red-200">
             <AlertCircle className="w-5 h-5" />
           </div>
@@ -145,7 +145,7 @@ function AppShell() {
 
   if (!bootstrap) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F4F6F8] text-[#1B365D] text-sm font-semibold">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F1E9] text-[#1B365D] text-sm font-semibold">
         Loading MATCUT SOLUTIONS Catalogue...
       </div>
     );
@@ -155,7 +155,7 @@ function AppShell() {
     setQuickModal({ open: true, type, product: product || null });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6F8] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F5F1E9] text-[#0F172A]">
       <ScrollToTop />
       <Header
         settings={bootstrap.settings}

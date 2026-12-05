@@ -10,8 +10,8 @@ export const ClientMarquee: React.FC<ClientMarqueeProps> = ({ clients }) => {
 
   return (
     <div className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#F5F1E9] to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 bg-gradient-to-l from-[#F5F1E9] to-transparent z-10" />
 
       <div className="matcut-marquee-track py-1">
         {[0, 1].map((dupIdx) => (
@@ -19,7 +19,7 @@ export const ClientMarquee: React.FC<ClientMarqueeProps> = ({ clients }) => {
             {clients.map((client) => (
               <div
                 key={`${dupIdx}-${client.name}`}
-                className="w-48 shrink-0 bg-white border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm p-4 h-24 flex flex-col items-center justify-center gap-1.5 transition-colors"
+                className="w-48 shrink-0 bg-[#F5F1E9] border border-[#E2E8F0] hover:border-[#1B365D] rounded-sm p-4 h-24 flex flex-col items-center justify-center gap-1.5 transition-colors"
                 title={client.client_name}
               >
                 {client.logo ? (
