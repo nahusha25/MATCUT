@@ -372,7 +372,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                           {p.product_name}
                         </Link>
                         {(p.min_diameter_mm || p.max_diameter_mm) ? (
-                          <div className="mt-1.5 text-xs font-mono text-[#0F172A] bg-[#F4F6F8] border border-[#E2E8F0] px-2 py-0.5 rounded-sm inline-block tabular-nums">
+                          <div className="mt-1.5 text-xs font-mono text-[#0F172A] bg-[#E4ECF5] border border-[#E2E8F0] px-2 py-0.5 rounded-sm inline-block tabular-nums">
                             Ø {p.min_diameter_mm} – {p.max_diameter_mm} mm
                           </div>
                         ) : null}
@@ -418,7 +418,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div className="bg-white border border-[#E2E8F0] rounded-sm overflow-x-auto">
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#F4F6F8] border-b border-[#E2E8F0] text-left">
+                  <tr className="bg-[#E4ECF5] border-b border-[#E2E8F0] text-left">
                     <th className="p-3 font-semibold uppercase tracking-wider text-[#475569]">Tool</th>
                     <th className="p-3 font-semibold uppercase tracking-wider text-[#475569]">Category</th>
                     <th className="p-3 font-semibold uppercase tracking-wider text-[#475569]">Material</th>
@@ -430,7 +430,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   {filtered.map((p) => {
                     const inShortlist = shortlistSet.has(getShortlistItemKey(p));
                     return (
-                      <tr key={p.slug} className="hover:bg-[#F8FAFC]">
+                      <tr key={p.slug} className="hover:bg-[#E4ECF5]">
                         <td className="p-3 font-semibold text-[#0F172A]">
                           <Link to={`/products/${p.slug}`} className="hover:text-[#1B365D] hover:underline">
                             {p.product_name}
@@ -512,7 +512,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             <div className="overflow-auto p-5">
               <table className="w-full text-xs border-collapse border border-[#E2E8F0]">
                 <thead>
-                  <tr className="bg-[#F4F6F8]">
+                  <tr className="bg-[#E4ECF5]">
                     <th className="border border-[#E2E8F0] p-2.5 text-left">Parameter</th>
                     {compareProducts.map((p) => (
                       <th key={p.slug} className="border border-[#E2E8F0] p-2.5 text-left font-bold">

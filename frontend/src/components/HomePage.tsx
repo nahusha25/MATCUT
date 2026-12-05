@@ -267,7 +267,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 4. PRECISION TOOLING CATEGORIES (8 CARDS) */}
-      <section className="py-12 sm:py-14 bg-[#F3F5F8] border-b border-[#D8E0EA]">
+      <section className="py-12 sm:py-14 bg-[#E4ECF5] border-b border-[#D8E0EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#D8E0EA]">
             <div>
@@ -313,12 +313,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <h3 className="text-sm font-bold text-[#111827] group-hover:text-[#1E3A6E]">
                         {cat.category_name}
                       </h3>
-                      <span className="shrink-0 text-[11px] font-mono font-bold px-1.5 py-0.5 bg-[#F3F5F8] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
+                      <span className="shrink-0 text-[11px] font-mono font-bold px-1.5 py-0.5 bg-[#E4ECF5] border border-[#D8E0EA] text-[#1E3A6E] rounded-sm tabular-nums">
                         {cat.product_count}
                       </span>
                     </div>
                     {cat.diameter_range_label && (
-                      <div className="mt-1.5 inline-block text-[11px] font-mono font-semibold text-[#1E3A6E] bg-[#F3F5F8] border border-[#D8E0EA] px-1.5 py-0.5 rounded-sm tabular-nums">
+                      <div className="mt-1.5 inline-block text-[11px] font-mono font-semibold text-[#1E3A6E] bg-[#E4ECF5] border border-[#D8E0EA] px-1.5 py-0.5 rounded-sm tabular-nums">
                         {cat.diameter_range_label}
                       </div>
                     )}
@@ -362,7 +362,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className={`px-2.5 py-1 text-xs font-semibold rounded-sm border transition-colors ${
                   selectedCategory === ""
                     ? "bg-[#1E3A6E] text-white border-[#1E3A6E]"
-                    : "bg-[#F3F5F8] text-[#475569] border-[#D8E0EA] hover:border-[#1E3A6E]"
+                    : "bg-[#E4ECF5] text-[#475569] border-[#D8E0EA] hover:border-[#1E3A6E]"
                 }`}
               >
                 Featured
@@ -395,7 +395,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 >
                   <Link
                     to={`/products/${p.slug}`}
-                    className="h-44 bg-[#F8FAFC] border-b border-[#D8E0EA] p-4 flex items-center justify-center relative"
+                    className="h-44 bg-[#E4ECF5] border-b border-[#D8E0EA] p-4 flex items-center justify-center relative"
                   >
                     <SafeImage
                       src={p.primary_image}
@@ -423,7 +423,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {p.product_name}
                       </Link>
                       {p.min_diameter_mm || p.max_diameter_mm ? (
-                        <div className="mt-1.5 text-xs font-mono font-semibold text-[#111827] bg-[#F3F5F8] border border-[#D8E0EA] px-2 py-0.5 rounded-sm inline-block tabular-nums">
+                        <div className="mt-1.5 text-xs font-mono font-semibold text-[#111827] bg-[#E4ECF5] border border-[#D8E0EA] px-2 py-0.5 rounded-sm inline-block tabular-nums">
                           Ø {p.min_diameter_mm} – {p.max_diameter_mm} mm
                         </div>
                       ) : null}
@@ -579,7 +579,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 7. RE-LAPPING, RE-TIPPING & RE-GRINDING SERVICES STRIP */}
-      <section className="py-12 sm:py-14 bg-[#F3F5F8] border-b border-[#D8E0EA]">
+      <section className="py-12 sm:py-14 bg-[#E4ECF5] border-b border-[#D8E0EA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-3 border-b border-[#D8E0EA]">
             <div>
@@ -689,7 +689,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <Link
                 key={ind.slug}
                 to={`/products?industry=${encodeURIComponent(ind.slug)}`}
-                className="bg-[#F8FAFC] border border-[#D8E0EA] hover:border-[#1E3A6E] hover:bg-white rounded-sm p-4 flex items-start gap-3 transition-colors"
+                className="bg-[#E4ECF5] border border-[#D8E0EA] hover:border-[#1E3A6E] hover:bg-white rounded-sm p-4 flex items-start gap-3 transition-colors"
               >
                 <div className="p-2 bg-white border border-[#D8E0EA] rounded-sm text-[#1E3A6E] shrink-0">
                   <ShieldCheck className="w-4 h-4" />
@@ -762,7 +762,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="overflow-auto p-5">
               <table className="w-full text-xs border-collapse border border-[#D8E0EA]">
                 <thead>
-                  <tr className="bg-[#F3F5F8]">
+                  <tr className="bg-[#E4ECF5]">
                     <th className="border border-[#D8E0EA] p-2.5 text-left font-semibold text-[#475569] uppercase tracking-wider">
                       Parameter
                     </th>

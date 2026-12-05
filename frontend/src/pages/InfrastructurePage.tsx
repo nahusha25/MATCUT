@@ -81,7 +81,7 @@ export const InfrastructurePage: React.FC = () => {
             className={`shrink-0 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors ${
               activeDept === "all"
                 ? "bg-[#1B365D] text-white border-[#1B365D]"
-                : "bg-[#F4F6F8] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
+                : "bg-[#E4ECF5] text-[#475569] border-[#E2E8F0] hover:border-[#1B365D]"
             }`}
           >
             All Departments ({data.total_machines})
