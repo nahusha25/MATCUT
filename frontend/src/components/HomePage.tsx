@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
+  CheckCircle2,
   Calendar,
   Wrench,
   Building2,
@@ -57,28 +56,26 @@ function resolveCtaRoute(route?: string): string {
   return route;
 }
 
-function renderTwoToneHeadline(title: string) {
-  if (title.includes("Micron-Level")) {
-    const [before, after] = title.split("Micron-Level");
+function renderSplitHeadline(title: string) {
+  if (title.includes("Plant-Floor Tolerances")) {
+    const [before, after] = title.split("Plant-Floor Tolerances");
     return (
       <>
-        <span className="text-white">{before}</span>
-        <span className="text-[#F5C542]">Micron-Level</span>
-        <span className="text-white">{after}</span>
+        {before}
+        <span className="text-[#1c4e80]">Plant-Floor Tolerances{after}</span>
       </>
     );
   }
   const words = title.trim().split(/\s+/);
   if (words.length <= 3) {
-    return <span className="text-white">{title}</span>;
+    return title;
   }
   const splitIdx = Math.max(2, words.length - 3);
   const lead = words.slice(0, splitIdx).join(" ");
   const accent = words.slice(splitIdx).join(" ");
   return (
     <>
-      <span className="text-white">{lead} </span>
-      <span className="text-[#F5C542]">{accent}</span>
+      {lead} <span className="text-[#1c4e80]">{accent}</span>
     </>
   );
 }
@@ -101,20 +98,11 @@ export const HomePage: React.FC<HomePageProps> = ({
     clients,
   } = bootstrap;
 
-  const [slideIdx, setSlideIdx] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
-  useEffect(() => {
-    if (banners.length <= 1) return;
-    const id = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % banners.length);
-    }, 6500);
-    return () => clearInterval(id);
-  }, [banners.length]);
-
-  const activeBanner = banners[slideIdx] || banners[0];
+  const activeBanner = banners[0];
 
   const displayedProducts = selectedCategory
     ? products.filter((p) => p.category === selectedCategory)
@@ -139,191 +127,105 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <main>
       {/* 1. HIGH-IMPACT ASYMMETRIC SPLIT HERO */}
-      {activeBanner && (
-        <section className="relative bg-[#141B24] border-b border-slate-800 overflow-hidden">
-          {/* Subtle CNC shop-floor texture + 40px CAD grid */}
-          <img
-            src="/files/matcut_media/p23_img01_598x724.jpeg"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-cover opacity-15 grayscale pointer-events-none"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#141B24]/95 via-[#141B24]/85 to-[#1C2533]/85 pointer-events-none" />
-          <div className="absolute inset-0 bg-cad-grid pointer-events-none" />
+      <section className="relative overflow-hidden border-b border-[#b8bec5] bg-[#eceef1]">
+        {/* Diagonal Navy Block */}
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] bg-[#1c4e80] lg:block"
+          style={{ clipPath: "polygon(14% 0, 100% 0, 100% 100%, 0% 100%)" }}
+        />
+        {/* Gold Corner Triangle */}
+        <div
+          className="pointer-events-none absolute bottom-0 right-0 hidden h-40 w-40 xl:h-48 xl:w-48 bg-[#f4cb63] lg:block"
+          style={{ clipPath: "polygon(100% 0, 100% 100%, 0 100%)" }}
+        />
 
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Column (~54%) */}
-            <div className="lg:col-span-7 space-y-5">
-              {activeBanner.eyebrow_label && (
-                <div className="inline-flex items-center gap-2 border-l-2 border-[#F5C542] pl-3 text-[11px] font-bold uppercase tracking-widest text-[#F5C542]">
-                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                  <span>{activeBanner.eyebrow_label}</span>
-                </div>
-              )}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-9 xl:py-12">
+          <div className="grid items-center gap-8 lg:gap-10 lg:grid-cols-12">
+            {/* Left Copy */}
+            <div className="space-y-4 lg:space-y-5 lg:col-span-6">
+              <div className="inline-flex items-center gap-2 border-l-4 border-[#1c4e80] pl-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#1c4e80]">
+                <ShieldCheck className="h-4 w-4 shrink-0" />
+                <span>
+                  {activeBanner?.eyebrow_label ||
+                    `${settings.iso_certification_label || "ISO 9001:2015 Certified"} · ${
+                      settings.former_name || "SV Tools"
+                    } (${settings.founded_year || 2006}) → ${settings.company_name}`}
+                </span>
+              </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.1]">
-                {renderTwoToneHeadline(activeBanner.slide_title)}
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#1e2126] sm:text-3xl lg:text-[40px] xl:text-[44px] lg:leading-[1.1]">
+                {renderSplitHeadline(
+                  activeBanner?.slide_title ||
+                    "Precision Cutting Tools, Gauges & Fixtures Built to Plant-Floor Tolerances."
+                )}
               </h1>
 
-              {activeBanner.subtitle && (
-                <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed max-w-2xl">
-                  {activeBanner.subtitle}
-                </p>
-              )}
+              <p className="max-w-xl text-sm leading-relaxed text-[#3b3f45] sm:text-base">
+                {activeBanner?.subtitle ||
+                  `Serving ~2,600 customers across 23+ Indian states with ~1,000 standard and custom tools—backed by ${
+                    settings.plant_investment_text || "₹20 Cr"
+                  } in all-new CNC machinery across a ${
+                    settings.rcc_area_sqft || "28,500 sq.ft"
+                  } RCC facility.`}
+              </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to={resolveCtaRoute(activeBanner.cta_primary_route)}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#F5C542] hover:bg-[#EAB308] text-[#111827] text-xs font-bold rounded-md transition-colors shadow"
+                  to={resolveCtaRoute(activeBanner?.cta_primary_route || "/products")}
+                  className="inline-flex items-center gap-2 rounded-md bg-[#1c4e80] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#153b61]"
                 >
                   <span>
-                    {activeBanner.cta_primary_label ||
-                      `Explore ${categories.length} Product Lines`}
+                    {activeBanner?.cta_primary_label || "Explore Interactive Catalogue"}
                   </span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => onOpenQuickRfq("Product RFQ")}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#1F2937]/80 hover:bg-[#1F2937] border border-white/20 hover:border-[#F5C542] text-white text-xs font-semibold rounded-md transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border-2 border-[#1c4e80] bg-transparent px-5 py-2.5 text-sm font-bold text-[#1c4e80] transition-colors hover:bg-[#1c4e80] hover:text-white"
                 >
-                  <span>
-                    {activeBanner.cta_secondary_label || "Request Technical Quote"}
-                  </span>
+                  {activeBanner?.cta_secondary_label || "Request Quote"}
                 </button>
               </div>
-
-              {/* Inline 3-Column Engineering Proof Strip */}
-              <div className="pt-5 mt-2 border-t border-white/10 grid grid-cols-3 gap-4 max-w-xl">
-                <div>
-                  <div className="text-sm sm:text-base font-bold font-mono text-[#F5C542] tabular-nums">
-                    Φ0.1–25 mm
-                  </div>
-                  <div className="text-[11px] text-slate-300">
-                    Solid Carbide Range
-                  </div>
-                </div>
-                <div>
-                  <div className="text-sm sm:text-base font-bold font-mono text-white tabular-nums">
-                    {settings.rcc_area_sqft || "28,500 sq.ft"}
-                  </div>
-                  <div className="text-[11px] text-slate-300">
-                    RCC Plant Facility
-                  </div>
-                </div>
-                <div>
-                  <div className="text-sm sm:text-base font-bold font-mono text-white tabular-nums">
-                    Zoller 450 QC
-                  </div>
-                  <div className="text-[11px] text-slate-300">
-                    100% Optical Check
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Right Column (~46%): Framed Visual Showcase Card */}
-            <div className="lg:col-span-5 space-y-3">
-              <div className="bg-[#0F1620] border border-white/15 rounded-md shadow-2xl overflow-hidden">
-                <div className="relative h-64 sm:h-72 bg-[#0F1620] flex items-center justify-center overflow-hidden">
-                  {activeBanner.background_image && (
-                    <SafeImage
-                      src={activeBanner.background_image}
-                      alt={activeBanner.slide_title}
-                      loading="eager"
-                      className="w-full h-full object-cover object-right contrast-110 brightness-90"
-                      fallbackClassName="w-full h-full flex items-center justify-center text-slate-600 bg-[#0F1620]"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F1620]/80 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#F5C542] text-[#111827] text-[10px] font-bold uppercase tracking-wider rounded-sm shadow">
-                    ISO 9001:2015
+            {/* Right Standard Static Black Tooling Showcase */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-xl border border-[#153b61] bg-[#1e2126] shadow-2xl">
+                <div className="relative">
+                  <img
+                    src="/assets/matcut_web/images/hero-tools.jpg"
+                    alt={`${settings.company_name} Precision Cutting Tools`}
+                    className="h-56 w-full object-cover object-center sm:h-64 lg:h-[280px] xl:h-[310px]"
+                    loading="eager"
+                  />
+                  <span className="absolute left-4 top-4 rounded bg-[#f4cb63] px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1e2126]">
+                    Φ0.1 – 25 mm Carbide &amp; PCD
                   </span>
                 </div>
-
-                {/* Attached Dark 3-Column Capability Strip */}
-                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#141B24] text-left">
-                  <div className="p-3">
-                    <div className="text-[11px] font-bold text-[#F5C542]">
-                      PCD &amp; CBN
-                    </div>
-                    <div className="text-[10px] text-slate-300 mt-0.5">
-                      Wire EDM Profiled
-                    </div>
-                  </div>
-                  <div className="p-3">
-                    <div className="text-[11px] font-bold text-white">
-                      Solid Carbide
-                    </div>
-                    <div className="text-[10px] font-mono text-slate-300 tabular-nums mt-0.5">
-                      Φ0.1 mm – 25 mm
-                    </div>
-                  </div>
-                  <div className="p-3">
-                    <div className="text-[11px] font-bold text-white">
-                      Gauges &amp; Fixtures
-                    </div>
-                    <div className="text-[10px] text-slate-300 mt-0.5">
-                      5-Axis &amp; Zoller QC
-                    </div>
-                  </div>
-                </div>
               </div>
 
-              {banners.length > 1 && (
-                <div className="flex items-center justify-between px-1">
-                  <div className="flex items-center gap-2">
-                    {banners.map((b, idx) => (
-                      <button
-                        key={b.name}
-                        type="button"
-                        onClick={() => setSlideIdx(idx)}
-                        aria-label={`Slide ${idx + 1}`}
-                        className={`h-1.5 transition-all rounded-sm ${
-                          idx === slideIdx
-                            ? "w-8 bg-[#F5C542]"
-                            : "w-4 bg-slate-600 hover:bg-slate-400"
-                        }`}
-                      />
-                    ))}
-                    <span className="ml-1 text-[11px] font-mono text-slate-400 tabular-nums">
-                      {String(slideIdx + 1).padStart(2, "0")}/
-                      {String(banners.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIdx((prev) => (prev - 1 + banners.length) % banners.length)
-                      }
-                      className="p-1.5 border border-white/15 text-slate-200 hover:border-[#F5C542] rounded-sm"
-                      aria-label="Previous slide"
-                    >
-                      <ChevronLeft className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % banners.length)}
-                      className="p-1.5 border border-white/15 text-slate-200 hover:border-[#F5C542] rounded-sm"
-                      aria-label="Next slide"
-                    >
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              )}
+              <div className="mt-3 flex flex-wrap items-center justify-end gap-4 text-xs font-semibold text-[#1e2126] lg:text-white">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#f4cb63]" />
+                  All products sold as advertised
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#f4cb63]" />
+                  Zoller 450 &amp; Nikon QC
+                </span>
+              </div>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* 2. TRUST & PLANT SCALE METRICS STRIP (DARK GRAPHITE) */}
       <section className="bg-[#161D27] border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-white/10">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-white/10">
             {highlights.map((h, idx) => (
-              <div key={h.name} className="py-5 px-4">
+              <div key={h.name} className="py-3.5 px-3 sm:py-4 sm:px-4">
                 <div
                   className={`text-lg sm:text-xl font-bold tabular-nums leading-tight ${
                     idx === 0 ? "text-[#F5C542]" : "text-white"
@@ -335,7 +237,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {h.label}
                 </div>
                 {h.sublabel && (
-                  <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                  <div className="text-[11px] text-slate-400 leading-snug mt-0.5">
                     {h.sublabel}
                   </div>
                 )}
